@@ -22,35 +22,40 @@ const sidebarNavItems = isProjectCatalog
   <div class="h-full px-6 lg:px-10 pt-40 pb-28 flex flex-col justify-between">
     <div class="space-y-8">
       <div class="space-y-5">
-        <div class="logo-mark" data-logo-mark>
-          <img
-            src={principalLogo.src}
-            alt=""
-            class="logo-mark__glow"
-            loading="eager"
-            decoding="async"
-            aria-hidden="true"
-          />
-          <img
-            src={principalLogo.src}
-            alt="Edwd3v logo"
-            class="logo-mark__core"
-            loading="eager"
-            decoding="async"
-          />
+        <div class="space-y-5" data-persisted-brand transition:name="sidebar-brand" transition:persist>
+          <div class="logo-mark" data-logo-mark>
+            <img
+              src={principalLogo.src}
+              alt=""
+              class="logo-mark__glow"
+              loading="eager"
+              decoding="async"
+              aria-hidden="true"
+            />
+            <img
+              src={principalLogo.src}
+              alt="Edwd3v logo"
+              class="logo-mark__core"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <p
+            class="font-heading text-5xl lg:text-6xl tracking-[0.18em] uppercase text-text/95"
+            data-logo-decode
+            data-logo-final={name.toUpperCase()}
+            data-logo-cycle='["EDWD3V","EDWARD"]'
+          >
+            {name.toUpperCase()}
+          </p>
         </div>
-        <p
-          class="font-heading text-5xl lg:text-6xl tracking-[0.18em] uppercase text-text/95"
-          data-logo-decode
-          data-logo-final={name.toUpperCase()}
-          data-logo-cycle='["EDWD3V","EDWARD"]'
-        >
-          {name.toUpperCase()}
-        </p>
         <p
           class="font-heading text-lg lg:text-xl tracking-[0.34em] uppercase text-accent/90"
           data-logo-decode
           data-logo-final={role.toUpperCase()}
+          data-persisted-brand
+          transition:name={`sidebar-role-${locale}`}
+          transition:persist
         >
           {role.toUpperCase()}
         </p>

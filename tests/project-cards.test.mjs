@@ -388,6 +388,21 @@ test("Astro ClientRouter slides only the main panel without a delayed entrance",
   assert.match(layout, /<main\b[^>]*id="main"[^>]*transition:name="main"/);
   assert.match(layout, /import\s*\{[^}]*\bslide\b[^}]*\}\s*from\s*"astro:transitions"/);
   assert.match(layout, /transition:animate=\{slide\(\{ duration: "280ms" \}\)\}/);
+  const sidebar = readFileSync(resolve(root, "src/components/layout/Sidebar.astro"), "utf8");
+  assert.match(sidebar, /<div\b[^>]*data-persisted-brand[^>]*transition:persist[^>]*>/);
+  assert.match(sidebar, /transition:name=\{`sidebar-role-\$\{locale\}`\}\s+transition:persist/);
+  assert.equal((sidebar.match(/transition:persist/g) ?? []).length, 2);
+  for (const [locale, other] of [["es", "en"], ["en", "es"]]) {
+    const home = readHtml(locale);
+    const catalog = readHtml(locale, locale === "es" ? "proyectos" : "projects");
+    const otherCatalog = readHtml(other, other === "es" ? "proyectos" : "projects");
+    const role = `data-astro-transition-persist="sidebar-role-${locale}"`;
+    assert.match(home, new RegExp(role));
+    assert.match(catalog, new RegExp(role));
+    assert.doesNotMatch(otherCatalog, new RegExp(role));
+  }
   assert.doesNotMatch(layout, /transition:persist/);
+  assert.match(layout, /document\.addEventListener\("astro:after-swap",[\s\S]*?sidebarBrandReady = "true"/);
+  assert.doesNotMatch(layout, /function initPageEffects\(\) \{[\s\S]*?sidebarBrandReady = "false"/);
   assert.doesNotMatch(layout, /main-entrance|1\.8s/);
 });

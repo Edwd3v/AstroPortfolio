@@ -168,7 +168,6 @@ const alternateUrls = baseUrl
 
       function initPageEffects() {
         runCleanup();
-        document.body.dataset.sidebarBrandReady = "false";
         document.body.dataset.sidebarFooterReady = "false";
         trackCleanup(initLogoDecode());
         requestAnimationFrame(() => {
@@ -183,6 +182,10 @@ const alternateUrls = baseUrl
       }
 
       initPageEffects();
+
+      document.addEventListener("astro:after-swap", () => {
+        document.body.dataset.sidebarBrandReady = "true";
+      });
 
       document.addEventListener("astro:page-load", () => {
         if (!handledInitialPageLoad) {

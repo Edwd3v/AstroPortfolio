@@ -138,7 +138,7 @@ test("default logo decode duration is close to one and a half seconds", () => {
   assert.equal(DEFAULT_DURATION, 1500);
 });
 
-test("initLogoDecode keeps character decoding when reduced motion is requested", () => {
+test("initLogoDecode stabilizes text and mark immediately when reduced motion is requested", () => {
   const logo = createLogo();
   const logoMark = createLogoMark();
   const callbacks = [];
@@ -160,21 +160,41 @@ test("initLogoDecode keeps character decoding when reduced motion is requested",
   };
 
   assert.equal(typeof initLogoDecode(doc, win), "function");
-  assert.equal(logo.classList.contains("is-decoding"), true);
-  assert.equal(logo.dataset.logoDecodeState, "active");
-  assert.equal(logoMark.classList.contains("is-decoding"), true);
-  assert.equal(logoMark.dataset.logoMarkState, "active");
-  assert.notEqual(logo.textContent, "EDWD3V");
-
-  currentTime = 1500;
-  callbacks.shift()(currentTime);
-  callbacks.shift()(currentTime);
+  assert.equal(logo.classList.contains("is-decoding"), false);
+  assert.equal(logo.dataset.logoDecodeState, "done");
+  assert.equal(logoMark.classList.contains("is-decoding"), false);
+  assert.equal(logoMark.dataset.logoMarkState, "done");
+  assert.equal(callbacks.length, 0);
 
   assert.equal(logo.textContent, "EDWD3V");
   assert.equal(logo.dataset.logoDecodeState, "done");
   assert.equal(logo.classList.contains("is-decoded"), true);
   assert.equal(logoMark.dataset.logoMarkState, "done");
   assert.equal(logoMark.classList.contains("is-decoded"), true);
+});
+
+test("initLogoDecode does not start recurring brand cycles with reduced motion", () => {
+  const logo = createLogo();
+  logo.dataset.logoCycle = '["EDWD3V","EDWARD"]';
+  const callbacks = [];
+  const timers = [];
+  let currentTime = 0;
+  const win = {
+    matchMedia: () => ({ matches: true }),
+    performance: { now: () => currentTime },
+    requestAnimationFrame(callback) {
+      callbacks.push(callback);
+    },
+    setTimeout(callback, delay) {
+      timers.push({ callback, delay });
+    },
+  };
+
+  initLogoDecode(createLogoDocument([logo]), win);
+
+  assert.equal(logo.dataset.logoDecodeState, "done");
+  assert.equal(callbacks.length, 0);
+  assert.equal(timers.some(({ delay }) => delay === 3000), false);
 });
 
 test("initLogoDecode decodes the logo and stabilizes at the final text", () => {
@@ -297,6 +317,81 @@ test("initLogoDecode ignores stale callbacks after a second init", () => {
   assert.equal(logo.dataset.logoDecodeRun, "2");
   assert.equal(logoMark.dataset.logoMarkState, "done");
   assert.equal(logoMark.dataset.logoDecodeRun, "2");
+});
+
+test("initLogoDecode preserves persisted brand state and cycle while decoding new navigation", () => {
+  const brand = createLogo();
+  brand.dataset.logoCycle = '["EDWD3V","EDWARD"]';
+  brand.closest = (selector) => selector === "[data-persisted-brand]" ? {} : null;
+  const mark = createLogoMark();
+  mark.closest = brand.closest;
+  const nav = createLogo("Projects");
+  const timers = [];
+  const callbacks = [];
+  let now = 0;
+  const win = {
+    matchMedia: () => ({ matches: false }),
+    performance: { now: () => now },
+    requestAnimationFrame(callback) {
+      callbacks.push(callback);
+      return callbacks.length;
+    },
+    setTimeout(callback, delay) {
+      timers.push({ callback, delay, cleared: false });
+      return timers.length;
+    },
+    clearTimeout(id) {
+      timers[id - 1].cleared = true;
+    },
+  };
+
+  const firstCleanup = initLogoDecode(createLogoDocument([brand], [mark]), win);
+  timers.find(({ delay }) => delay === 130).callback();
+  now = 1500;
+  callbacks.shift()(now);
+  timers.find(({ delay }) => delay === 1630).callback();
+  const cycleTimer = timers.find(({ delay }) => delay === 3000);
+  assert.ok(cycleTimer);
+  const brandRun = brand.dataset.logoDecodeRun;
+  const markRun = mark.dataset.logoDecodeRun;
+
+  firstCleanup();
+  initLogoDecode(createLogoDocument([brand, nav], [mark]), win);
+
+  assert.equal(brand.dataset.logoDecodeRun, brandRun);
+  assert.equal(mark.dataset.logoDecodeRun, markRun);
+  assert.equal(brand.dataset.logoDecodeState, "done");
+  assert.equal(mark.dataset.logoMarkState, "done");
+  assert.equal(cycleTimer.cleared, false);
+  assert.equal(nav.dataset.logoDecodeState, "active");
+  assert.equal(nav.dataset.logoDecodeRun, "2");
+});
+
+test("initLogoDecode stops callbacks on a locale-specific role removed by a navigation", () => {
+  const role = createLogo("Ingeniero de software");
+  role.closest = () => role;
+  role.isConnected = true;
+  const callbacks = [];
+  const timers = [];
+  const win = {
+    matchMedia: () => ({ matches: false }),
+    performance: { now: () => 0 },
+    requestAnimationFrame(callback) {
+      callbacks.push(callback);
+    },
+    setTimeout(callback) {
+      timers.push(callback);
+    },
+  };
+  const cleanup = initLogoDecode(createLogoDocument([role]), win);
+  const originalText = role.textContent;
+
+  role.isConnected = false;
+  cleanup();
+  timers[0]();
+  callbacks[0](1600);
+
+  assert.equal(role.textContent, originalText);
 });
 
 test("initLogoDecode stabilizes text and mark when requestAnimationFrame stalls", () => {

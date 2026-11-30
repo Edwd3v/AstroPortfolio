@@ -10,6 +10,11 @@ const CYCLE_INTERVAL = 3000;
 const CYCLE_SCRAMBLE_DURATION = 400;
 const LOGO_MARK_SELECTOR = "[data-logo-mark]";
 const TEXT_LOGO_SELECTOR = "[data-logo-decode]";
+const PERSISTED_BRAND_SELECTOR = "[data-persisted-brand]";
+
+function isPersistedBrand(element) {
+  return element.isConnected !== false && Boolean(element.closest?.(PERSISTED_BRAND_SELECTOR));
+}
 
 function isDebugEnabled(win) {
   try {
@@ -101,6 +106,8 @@ function cycleWithScramble(element, values, win) {
   if (values.length < 2) return null;
 
   const reduceMotion = typeof win.matchMedia === "function" && win.matchMedia(MOTION_QUERY).matches;
+  if (reduceMotion) return null;
+
   let index = 0;
   let handle = null;
   let active = true;
@@ -313,11 +320,25 @@ export function initLogoDecode(doc = document, win = window) {
   }
 
   for (const logoMark of logoMarks) {
+    if (isPersistedBrand(logoMark) && logoMark.dataset.logoMarkState) {
+      continue;
+    }
+
+    if (reduceMotion) {
+      markRun(logoMark, runId);
+      stabilizeLogoMark(logoMark, runId);
+      continue;
+    }
+
     activateLogoMark(logoMark, runId);
     scheduleLogoMark(logoMark, win, startDelay + DEFAULT_DURATION, runId);
   }
 
   for (const logo of logos) {
+    if (isPersistedBrand(logo) && logo.dataset.logoDecodeState) {
+      continue;
+    }
+
     const target = String(logo.dataset.logoFinal || logo.textContent || "").trim().toUpperCase();
 
     if (!target) {
@@ -326,6 +347,11 @@ export function initLogoDecode(doc = document, win = window) {
 
     markRun(logo, runId);
     logo.textContent = target;
+
+    if (reduceMotion) {
+      stabilizeLogo(logo, target, win, runId, debug);
+      continue;
+    }
 
     if (typeof win.requestAnimationFrame !== "function") {
       stabilizeLogo(logo, target, win, runId, debug);
@@ -355,11 +381,20 @@ export function initLogoDecode(doc = document, win = window) {
   }
 
   return function cleanup() {
-    const cycling = doc.querySelectorAll("[data-logo-cycle]");
-    for (const el of cycling) {
-      if (typeof el.__logoCycleCleanup === "function") {
-        el.__logoCycleCleanup();
-        el.__logoCycleCleanup = null;
+    for (const logo of logos) {
+      if (!isPersistedBrand(logo)) {
+        if (typeof logo.__logoCycleCleanup === "function") {
+          logo.__logoCycleCleanup();
+          logo.__logoCycleCleanup = null;
+        }
+        if (isCurrentRun(logo, runId)) {
+          markRun(logo, `stopped-${runId}`);
+        }
+      }
+    }
+    for (const logoMark of logoMarks) {
+      if (!isPersistedBrand(logoMark) && isCurrentRun(logoMark, runId)) {
+        markRun(logoMark, `stopped-${runId}`);
       }
     }
   };
