@@ -303,6 +303,30 @@ test("catalog header aligns with the desktop hero and brand without shifting mob
   }
 });
 
+test("catalog uses one divider before featured projects and keeps later group separators", () => {
+  for (const [locale, page] of [["es", "proyectos"], ["en", "projects"]]) {
+    const html = readHtml(locale, page);
+    const headerClass = html.match(/<header class="([^"]*)">\s*<a\s+href="\/(?:es|en)\/#projects"/)?.[1];
+    const sectionClasses = [...html.matchAll(/<section class="([^"]*)">/g)].map(([, className]) => className);
+
+    assert.ok(headerClass, `Expected ${locale} catalog header`);
+    assert.doesNotMatch(
+      headerClass,
+      /(?:^|\s)border-b(?:\s|$)/,
+      `Expected ${locale} catalog header to avoid duplicating the first group divider`,
+    );
+    assert.equal(sectionClasses.length, 3, `Expected three project groups in ${locale}`);
+
+    for (const [index, className] of sectionClasses.entries()) {
+      assert.match(
+        className,
+        /(?:^|\s)border-t(?:\s|$)/,
+        `Expected ${locale} project group ${index + 1} to retain its separator`,
+      );
+    }
+  }
+});
+
 function getAnchorByHrefAndText(html, href, text) {
   const matches = [
     ...html.matchAll(
