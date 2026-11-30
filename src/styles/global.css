@@ -69,14 +69,25 @@ body::before {
   will-change: transform;
 }
 
-.neural-network {
+.circuit-traces {
   position: fixed;
   inset: 0;
   z-index: 1;
   width: 100%;
   height: 100%;
-  opacity: 1;
+  background-image: url("/circuit-traces.svg");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.52;
   pointer-events: none;
+  -webkit-mask-image:
+    radial-gradient(ellipse at 52% 44%, transparent 4%, #000 82%),
+    radial-gradient(ellipse 14rem 56vh at calc(100% - 4rem) 50%, transparent 96%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse at 52% 44%, transparent 4%, #000 82%),
+    radial-gradient(ellipse 14rem 56vh at calc(100% - 4rem) 50%, transparent 96%, #000 100%);
+  mask-composite: intersect;
 }
 
 .brand-watermark {
@@ -96,7 +107,8 @@ body[data-spotlight="active"] .cursor-spotlight {
   opacity: 0.44;
 }
 
-body > :not(.ambient-background):not(.brand-watermark):not(script) {
+body
+  > :not(.ambient-background):not(.brand-watermark):not(script) {
   position: relative;
   z-index: 1;
 }
