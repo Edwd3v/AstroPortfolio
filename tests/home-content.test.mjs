@@ -27,3 +27,13 @@ test("English home uses the shorter hero positioning and copy-email contact butt
   assert.match(html, /Problem first/);
   assert.doesNotMatch(html, /A selection of real projects focused on software/);
 });
+
+test("both locales link to the confirmed LinkedIn profile and retain GitHub", () => {
+  for (const locale of ["es", "en"]) {
+    const html = readHtml(locale);
+
+    assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/edwd3v\/"/);
+    assert.doesNotMatch(html, /href="https:\/\/www\.linkedin\.com\/in\/edward-torres-b12b5b417\/"/);
+    assert.match(html, /href="https:\/\/github\.com\/Edwd3v"/);
+  }
+});

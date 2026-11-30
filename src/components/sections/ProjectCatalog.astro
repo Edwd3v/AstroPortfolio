@@ -1,0 +1,48 @@
+---
+import ProjectCard from "../ui/ProjectCard.astro";
+import { localizedSite, type Locale } from "../../config/site";
+import { localizedProjects } from "../../data/projects";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props as Props;
+const copy = localizedSite[locale].projectCatalog;
+const projects = localizedProjects[locale];
+const groups = [
+  { title: copy.featuredTitle, items: projects.featured },
+  { title: copy.inDevelopmentTitle, items: projects.inDevelopment },
+  { title: copy.academicTitle, items: projects.academic },
+];
+---
+
+<div class="mx-auto max-w-6xl space-y-12 pb-20">
+  <header class="space-y-5 border-b border-text/10 pb-8 md:pt-24">
+    <a
+      href={`/${locale}/#projects`}
+      class="inline-flex min-h-10 items-center gap-2 rounded-md px-2 font-heading text-xs uppercase tracking-[0.12em] text-text/75 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:text-sm"
+    >
+      <span aria-hidden="true">←</span>
+      {copy.backToHome}
+    </a>
+    <h1 class="font-heading text-2xl tracking-[0.2em] uppercase text-accent/90 md:text-3xl">
+      {copy.pageTitle}
+    </h1>
+  </header>
+
+  {
+    groups.map((group) => (
+      <section class="border-t border-text/10 pt-8">
+        <h2 class="font-heading text-lg tracking-[0.18em] uppercase text-accent/85 md:text-xl">
+          {group.title}
+        </h2>
+        <ul class="mt-6 space-y-4">
+          {group.items.map((project) => (
+            <ProjectCard {...project} locale={locale} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

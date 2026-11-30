@@ -7,7 +7,7 @@ export type SocialLink = {
 
 export const defaultLocale: Locale = "es";
 
-const linkedInUrl = "https://www.linkedin.com/in/edward-torres-b12b5b417/";
+const linkedInUrl = "https://www.linkedin.com/in/edwd3v/";
 
 const sharedSocialLinks: ReadonlyArray<SocialLink> = (() => {
   const links: SocialLink[] = [{ label: "GitHub", href: "https://github.com/Edwd3v" }];
@@ -81,6 +81,7 @@ export const localizedSite = {
       },
       projects: {
         title: "Proyectos",
+        allProjectsLabel: "Ver todos los proyectos",
         emptyStatus: "En preparación",
         emptyText:
           "Estoy seleccionando proyectos reales que representen mejor mi enfoque técnico. Esta sección quedará lista para publicarlos sin cambiar la estructura del sitio.",
@@ -121,6 +122,13 @@ export const localizedSite = {
       footer: {
         tagline: "Construyo con Python, datos e IA.",
       },
+    },
+    projectCatalog: {
+      pageTitle: "Todos los proyectos",
+      backToHome: "Volver al inicio",
+      featuredTitle: "Proyectos destacados",
+      inDevelopmentTitle: "En desarrollo",
+      academicTitle: "Proyectos universitarios",
     },
   },
   en: {
@@ -184,6 +192,7 @@ export const localizedSite = {
       },
       projects: {
         title: "Projects",
+        allProjectsLabel: "View all projects",
         emptyStatus: "In progress",
         emptyText:
           "I am selecting real projects that best represent my technical focus. This section is ready to publish them without changing the site structure.",
@@ -224,6 +233,13 @@ export const localizedSite = {
       footer: {
         tagline: "Built with Python, data, and AI.",
       },
+    },
+    projectCatalog: {
+      pageTitle: "All projects",
+      backToHome: "Back to home",
+      featuredTitle: "Featured projects",
+      inDevelopmentTitle: "In development",
+      academicTitle: "University projects",
     },
   },
 } as const;

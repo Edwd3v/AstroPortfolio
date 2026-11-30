@@ -5,8 +5,12 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 
-function readHtml(locale) {
-  return readFileSync(resolve(root, `dist/${locale}/index.html`), "utf8");
+function readHtml(locale, page = "") {
+  const route = page
+    ? `dist/${locale}/${page}/index.html`
+    : `dist/${locale}/index.html`;
+
+  return readFileSync(resolve(root, route), "utf8");
 }
 
 function readCssBundle(html) {
@@ -14,13 +18,32 @@ function readCssBundle(html) {
 
   assert.ok(match, "Expected built HTML to reference a CSS bundle");
 
-  return readFileSync(resolve(root, `dist${match[1]}`), "utf8");
+  const bundledCss = readFileSync(resolve(root, `dist${match[1]}`), "utf8");
+  const inlineCss = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)]
+    .map(([, css]) => css)
+    .join("\n");
+
+  return `${inlineCss}\n${bundledCss}`;
 }
 
 function getProjectCardBlocks(html) {
   return [...html.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)].filter(
     ([, attributes]) => /class="[^"]*\bproject-card\b[^"]*"/.test(attributes),
   );
+}
+
+function getProjectCardsBetweenHeadings(html, heading, nextHeading) {
+  const headingIndex = html.indexOf(heading);
+
+  assert.notEqual(headingIndex, -1, `Expected ${heading} section`);
+
+  const nextHeadingIndex = nextHeading
+    ? html.indexOf(nextHeading, headingIndex + heading.length)
+    : html.length;
+
+  assert.ok(nextHeadingIndex > headingIndex, `Expected ${nextHeading} after ${heading}`);
+
+  return getProjectCardBlocks(html.slice(headingIndex, nextHeadingIndex));
 }
 
 function hasBooleanAttribute(attributes, name) {
@@ -38,7 +61,8 @@ function getSummaryHtml(cardHtml) {
 }
 
 function getReducedMotionCss(css) {
-  const match = css.match(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*?)\}\}/);
+  const match = [...css.matchAll(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*?)\}\}/g)]
+    .find(([, content]) => content.includes(".project-card"));
 
   assert.ok(match, "Expected reduced-motion CSS block");
 
@@ -49,8 +73,8 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function assertProjectCards(locale, cueText, labels, expectedCards) {
-  const html = readHtml(locale);
+function assertProjectCards(locale, cueText, labels, expectedCards, page = "") {
+  const html = readHtml(locale, page);
   const css = readCssBundle(html);
   const reducedMotionCss = getReducedMotionCss(css);
   const cards = getProjectCardBlocks(html);
@@ -143,15 +167,6 @@ test("Spanish project cards render closed details with localized summary cues", 
     ["Problema", "Solución", "Resultado"],
     [
       {
-        title: "Mensajes Masivos por WhatsApp",
-        snippets: [
-          "Había que contactar cerca de 400 personas para depurar errores del SISBÉN",
-          "Construí una automatización sobre WhatsApp Web",
-        ],
-        status: "Funcional / Mantenimiento",
-        stack: ["Python", "Selenium", "PyAutoGUI"],
-      },
-      {
         title: "Automatización de Indicadores SISBEN",
         snippets: [
           "no mostraba tiempos de respuesta, pendientes, rechazos ni evolución de gestión",
@@ -161,13 +176,23 @@ test("Spanish project cards render closed details with localized summary cues", 
         stack: ["Python", "Pandas", "OpenPyXL"],
       },
       {
-        title: "Dashboard de Portafolio de Inversión",
+        title: "Envío de Mensajes por WhatsApp",
         snippets: [
-          "La app del bróker no segmentaba la información como se necesitaba",
-          "Estoy construyendo un dashboard en Django",
+          "Había que contactar cerca de 400 personas para depurar errores del SISBÉN",
+          "Construí una automatización sobre WhatsApp Web",
         ],
-        status: "Beta / Desarrollo activo",
-        stack: ["Django", "PostgreSQL", "HTMX"],
+        status: "Funcional / Mantenimiento",
+        stack: ["Python", "Selenium", "PyAutoGUI"],
+      },
+      {
+        title: "Newmann — Agente personal de notas",
+        snippets: [
+          "OpenClaw",
+          "Termux",
+          "Telegram",
+        ],
+        status: "Proyecto personal / Android",
+        stack: ["OpenClaw", "Termux", "Android"],
       },
     ],
   );
@@ -180,15 +205,6 @@ test("English project cards render closed details with localized summary cues", 
     ["Problem", "Solution", "Result"],
     [
       {
-        title: "Mass WhatsApp Messaging",
-        snippets: [
-          "I needed to contact around 400 people to clean SISBÉN data errors",
-          "I built a WhatsApp Web automation",
-        ],
-        status: "Functional / Maintenance",
-        stack: ["Python", "Selenium", "PyAutoGUI"],
-      },
-      {
         title: "SISBEN Indicators Automation",
         snippets: [
           "it did not show response times, pending work, rejections, or process evolution",
@@ -198,14 +214,154 @@ test("English project cards render closed details with localized summary cues", 
         stack: ["Python", "Pandas", "OpenPyXL"],
       },
       {
-        title: "Investment Portfolio Dashboard",
+        title: "WhatsApp Message Automation",
         snippets: [
-          "The broker app did not segment information the way we needed",
-          "each participant signs in to see only their own data",
+          "I needed to contact around 400 people to clean SISBÉN data errors",
+          "I built a WhatsApp Web automation",
         ],
-        status: "Beta / Active development",
-        stack: ["Django", "PostgreSQL", "HTMX"],
+        status: "Functional / Maintenance",
+        stack: ["Python", "Selenium", "PyAutoGUI"],
+      },
+      {
+        title: "Newmann — Personal Notes Agent",
+        snippets: [
+          "OpenClaw",
+          "Termux",
+          "Telegram",
+        ],
+        status: "Personal project / Android",
+        stack: ["OpenClaw", "Termux", "Android"],
       },
     ],
   );
+});
+
+test("Spanish project catalog renders featured, in-development, and university projects", () => {
+  const html = readHtml("es", "proyectos");
+  const cards = getProjectCardBlocks(html);
+
+  assert.equal(cards.length, 6);
+  assert.match(html, />\s*Proyectos destacados\s*</);
+  assert.match(html, />\s*En desarrollo\s*</);
+  assert.match(html, />\s*Proyectos universitarios\s*</);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos destacados", "En desarrollo").length, 3);
+  assert.equal(getProjectCardsBetweenHeadings(html, "En desarrollo", "Proyectos universitarios").length, 1);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios").length, 2);
+  for (const title of [
+    "Automatización de Indicadores SISBEN",
+    "Envío de Mensajes por WhatsApp",
+    "Newmann — Agente personal de notas",
+    "Dashboard de Portafolio de Inversión",
+    "LogiExpress",
+    "Simulador de Parqueadero Inteligente",
+  ]) {
+    assert.match(html, new RegExp(escapeRegExp(title)));
+  }
+  assert.match(html, /href="\/es\/#about"/);
+  assert.match(html, /href="\/es\/#contact"/);
+  assert.match(html, /href="\/en\/projects\/"/);
+  assert.doesNotMatch(html, /data-nav-section="\/es\/#/);
+});
+
+test("English project catalog renders six projects and localized navigation", () => {
+  const html = readHtml("en", "projects");
+
+  assert.equal(getProjectCardBlocks(html).length, 6);
+  assert.match(html, />\s*Featured projects\s*</);
+  assert.match(html, />\s*In development\s*</);
+  assert.match(html, />\s*University projects\s*</);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Featured projects", "In development").length, 3);
+  assert.equal(getProjectCardsBetweenHeadings(html, "In development", "University projects").length, 1);
+  assert.equal(getProjectCardsBetweenHeadings(html, "University projects").length, 2);
+  assert.match(html, /href="\/en\/#about"/);
+  assert.match(html, /href="\/en\/#contact"/);
+  assert.match(html, /href="\/es\/proyectos\/"/);
+  assert.doesNotMatch(html, /data-nav-section="\/en\/#/);
+});
+
+test("home project sections link to their localized project catalogs", () => {
+  assert.match(readHtml("es"), /href="\/es\/proyectos\/"[^>]*>[\s\S]*?Ver todos los proyectos/);
+  assert.match(readHtml("en"), /href="\/en\/projects\/"[^>]*>[\s\S]*?View all projects/);
+});
+
+test("catalog header aligns with the desktop hero and brand without shifting mobile or home", () => {
+  const hero = readFileSync(resolve(root, "src/components/sections/Hero.astro"), "utf8");
+  const sidebar = readFileSync(resolve(root, "src/components/layout/Sidebar.astro"), "utf8");
+  const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
+
+  assert.match(hero, /max-w-5xl pt-16 md:pt-24/);
+  assert.match(sidebar, /h-full px-6 lg:px-10 pt-40/);
+  assert.match(layout, /class="px-4 md:px-4 pt-12 md:pt-16"/);
+
+  for (const [locale, page] of [["es", "proyectos"], ["en", "projects"]]) {
+    const html = readHtml(locale, page);
+    const headerClass = html.match(/<header class="([^"]*)">\s*<a\s+href="\/(?:es|en)\/#projects"/)?.[1];
+
+    assert.ok(headerClass, `Expected ${locale} catalog header`);
+    assert.match(headerClass, /(?:^|\s)md:pt-24(?:\s|$)/);
+    assert.doesNotMatch(headerClass, /(?:^|\s)pt-24(?:\s|$)/);
+  }
+});
+
+function getAnchorByHrefAndText(html, href, text) {
+  const matches = [
+    ...html.matchAll(
+      new RegExp(`<a\\b[^>]*href="${escapeRegExp(href)}"[^>]*>[\\s\\S]*?<\\/a>`, "g"),
+    ),
+  ];
+  const match = matches.find(([markup]) => markup.includes(text));
+
+  assert.ok(match, `Expected an anchor for ${href} containing ${text}`);
+
+  return match[0];
+}
+
+function getClassName(markup) {
+  return markup.match(/\bclass="([^"]*)"/)?.[1] ?? "";
+}
+
+test("localized project catalog actions have clear hit areas and omit redundant intro copy", () => {
+  for (const [locale, catalogPath, backHref, ctaLabel, intro] of [
+    [
+      "es",
+      "/es/proyectos/",
+      "/es/#projects",
+      "Ver todos los proyectos",
+      "Proyectos destacados, en desarrollo y universitarios.",
+    ],
+    [
+      "en",
+      "/en/projects/",
+      "/en/#projects",
+      "View all projects",
+      "Featured, in-development, and university projects.",
+    ],
+  ]) {
+    const homeHtml = readHtml(locale);
+    const catalogHtml = readHtml(locale, locale === "es" ? "proyectos" : "projects");
+    const ctaClass = getClassName(getAnchorByHrefAndText(homeHtml, catalogPath, ctaLabel));
+    const backLabel = locale === "es" ? "Volver al inicio" : "Back to home";
+    const backClass = getClassName(
+      getAnchorByHrefAndText(catalogHtml, backHref, backLabel),
+    );
+
+    assert.match(ctaClass, /(?:^|\s)min-h-11(?:\s|$)/);
+    assert.match(ctaClass, /(?:^|\s)px-5(?:\s|$)/);
+    assert.match(ctaClass, /(?:^|\s)border-accent\/35(?:\s|$)/);
+    assert.match(ctaClass, /(?:^|\s)bg-accent\/5(?:\s|$)/);
+    assert.match(backClass, /(?:^|\s)min-h-10(?:\s|$)/);
+    assert.match(backClass, /(?:^|\s)text-xs(?:\s|$)/);
+    assert.doesNotMatch(catalogHtml, new RegExp(escapeRegExp(intro)));
+    assert.match(homeHtml, new RegExp(escapeRegExp(ctaLabel)));
+  }
+});
+
+test("Astro ClientRouter animates only the main panel without a delayed entrance", () => {
+  const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
+
+  assert.match(layout, /<ClientRouter\s*\/>/);
+  assert.match(layout, /<html\b[^>]*transition:animate="none"/);
+  assert.match(layout, /<main\b[^>]*id="main"[^>]*transition:name="main"/);
+  assert.match(layout, /transition:animate=\{fade\(\{ duration: "180ms" \}\)\}/);
+  assert.doesNotMatch(layout, /main-entrance|1\.8s/);
 });

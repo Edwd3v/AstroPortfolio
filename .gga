@@ -40,6 +40,9 @@ RULES_FILE="AGENTS.md"
 # Default: true
 STRICT_MODE="true"
 
+# Use a dedicated tool-free reviewer so GGA receives only the final STATUS verdict.
+OPENCODE_AGENT="gga-reviewer"
+
 # Timeout in seconds for AI provider response
 # Default: 300 (5 minutes)
 # Increase for large changesets or slow connections

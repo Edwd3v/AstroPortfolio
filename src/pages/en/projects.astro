@@ -1,0 +1,13 @@
+---
+import ProjectCatalog from "../../components/sections/ProjectCatalog.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { localizedSite } from "../../config/site";
+
+const locale = "en";
+const copy = localizedSite[locale].projectCatalog;
+const siteName = localizedSite[locale].siteConfig.name;
+---
+
+<BaseLayout locale={locale} page="projects" pageTitle={`${copy.pageTitle} | ${siteName}`}>
+  <ProjectCatalog locale={locale} />
+</BaseLayout>

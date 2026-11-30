@@ -5,12 +5,17 @@ import { defaultLocale, localizedSite, type Locale } from "../../config/site";
 
 type Props = {
   locale?: Locale;
+  page?: "home" | "projects";
 };
 
-const { locale = defaultLocale } = Astro.props as Props;
+const { locale = defaultLocale, page = "home" } = Astro.props as Props;
 const { labels, navItems, siteConfig } = localizedSite[locale];
 const name = siteConfig.name ?? "Tu Nombre";
 const role = siteConfig.role ?? "Frontend Developer";
+const isProjectCatalog = page === "projects";
+const sidebarNavItems = isProjectCatalog
+  ? navItems.map((item) => ({ ...item, href: `/${locale}/${item.href}` }))
+  : navItems;
 ---
 
 <aside class="hidden md:block md:sticky md:top-0 h-screen">
@@ -52,12 +57,12 @@ const role = siteConfig.role ?? "Frontend Developer";
       </div>
 
       <nav aria-label={labels.sectionsNavigation} class="pt-6 space-y-4">
-        {navItems.map((item) => (
+        {sidebarNavItems.map((item) => (
           <a
             class="nav-signal block rounded-md font-heading text-base tracking-[0.28em] uppercase text-text/75 transition-colors hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             href={item.href}
             data-label={item.label}
-            data-nav-section={item.href.replace("#", "")}
+            data-nav-section={isProjectCatalog ? undefined : item.href.replace("#", "")}
           >
             <span class="nav-signal__text">
               <span data-logo-decode data-logo-final={item.label.toUpperCase()}>{item.label}</span>
@@ -69,7 +74,7 @@ const role = siteConfig.role ?? "Frontend Developer";
     </div>
 
     <div class="sidebar-footer-controls space-y-4">
-      <LanguageSwitch locale={locale} />
+      <LanguageSwitch locale={locale} page={page} />
     </div>
   </div>
 </aside>

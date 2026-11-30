@@ -61,6 +61,8 @@ El proyecto ya tiene una base funcional y no debe tratarse como una exploración
 - No agregar JavaScript de cliente si HTML/CSS o atributos nativos resuelven bien el problema.
 - No publicar metadata falsa: si no hay `siteUrl`, imagen OG o URL pública real, dejar esos campos vacíos o condicionales.
 - No exponer enlaces, repositorios, demos, assets o datos sensibles sin revisión explícita.
+- Owner-reviewed publication scope (2026-11-30): The site owner explicitly approved the existing SISBÉN and WhatsApp operational descriptions as written and confirmed `https://www.linkedin.com/in/edwd3v/` as the LinkedIn profile. The contact email and GitHub link were already public in the committed site; this note does not approve changing them. Any new public links, repositories, demos, assets, or sensitive details still require explicit review.
+- Commit-review baseline: GitHub `https://github.com/Edwd3v` is unchanged from committed HEAD. The owner requested Newmann with OpenClaw, Termux, Android, and Telegram and approved including that described project in the portfolio. These exact facts do not approve additional endpoints, accounts, credentials, or operational details; a changed GitHub URL still requires explicit review.
 - No hacer refactors grandes para resolver problemas de contenido, copy, spacing o configuración.
 
 ## Criterios de diseño

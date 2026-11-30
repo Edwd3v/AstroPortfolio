@@ -4,11 +4,19 @@ import { defaultLocale, type Locale } from "../../config/site";
 type Props = {
   class?: string;
   locale?: Locale;
+  page?: "home" | "projects";
 };
 
-const { class: className = "", locale = defaultLocale } = Astro.props as Props;
+const { class: className = "", locale = defaultLocale, page = "home" } = Astro.props as Props;
 const isSpanish = locale === "es";
-const targetHref = isSpanish ? "/en/" : "/es/";
+const targetHref =
+  page === "projects"
+    ? isSpanish
+      ? "/en/projects/"
+      : "/es/proyectos/"
+    : isSpanish
+      ? "/en/"
+      : "/es/";
 const spanishState = isSpanish ? "is-active" : "is-idle";
 const englishState = isSpanish ? "is-idle" : "is-active";
 const spanishLabel = "ES";

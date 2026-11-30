@@ -9,8 +9,9 @@ type Props = {
 };
 
 const { config = siteConfig, locale = "es" } = Astro.props as Props;
-const projects = localizedProjects[locale];
+const projects = localizedProjects[locale].featured;
 const hasProjects = projects.length > 0;
+const catalogHref = locale === "es" ? "/es/proyectos/" : "/en/projects/";
 ---
 
 <section id="projects" class="border-t border-text/10 pt-16 md:pt-20">
@@ -37,5 +38,14 @@ const hasProjects = projects.length > 0;
         </div>
       )
     }
+    <div class="flex justify-end">
+      <a
+        href={catalogHref}
+        class="inline-flex min-h-11 items-center gap-3 rounded-lg border border-accent/35 bg-accent/5 px-5 font-heading text-xs uppercase tracking-[0.16em] text-accent transition-colors hover:border-accent/60 hover:bg-accent/10 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:text-sm"
+      >
+        {config.projects.allProjectsLabel}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>

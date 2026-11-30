@@ -4,11 +4,17 @@ import { defaultLocale, localizedSite, type Locale } from "../../config/site";
 
 type Props = {
   locale?: Locale;
+  page?: "home" | "projects";
 };
 
-const { locale = defaultLocale } = Astro.props as Props;
+const { locale = defaultLocale, page = "home" } = Astro.props as Props;
 const { labels, navItems, siteConfig } = localizedSite[locale];
 const name = siteConfig.name ?? "Tu Nombre";
+const isProjectCatalog = page === "projects";
+const headerNavItems = isProjectCatalog
+  ? navItems.map((item) => ({ ...item, href: `/${locale}/${item.href}` }))
+  : navItems;
+const homeHref = isProjectCatalog ? `/${locale}/#top` : "#top";
 ---
 
 <header class="sticky top-0 z-50 md:hidden">
@@ -16,7 +22,7 @@ const name = siteConfig.name ?? "Tu Nombre";
     <div class="mx-auto max-w-6xl px-6">
       <div class="flex h-16 items-center justify-between">
         <a
-          href="#top"
+          href={homeHref}
           class="group inline-flex items-center gap-3 font-heading text-xs tracking-[0.35em] uppercase text-text/90
                  focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md"
           aria-label={labels.goHome}
@@ -29,11 +35,11 @@ const name = siteConfig.name ?? "Tu Nombre";
         </a>
 
         <nav aria-label={labels.mainNavigation} class="flex items-center gap-3">
-          {navItems.map((item) => (
+          {headerNavItems.map((item) => (
             <a
               href={item.href}
               data-label={item.label}
-              data-nav-section={item.href.replace("#", "")}
+              data-nav-section={isProjectCatalog ? undefined : item.href.replace("#", "")}
               class="nav-signal font-heading text-[10px] tracking-[0.35em] uppercase text-text/75 transition-colors
                      hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md"
             >
@@ -45,6 +51,6 @@ const name = siteConfig.name ?? "Tu Nombre";
     </div>
   </div>
   <div class="border-b border-text/10 bg-bg/70 px-6 py-3 backdrop-blur">
-    <LanguageSwitch locale={locale} />
+      <LanguageSwitch locale={locale} page={page} />
   </div>
 </header>
