@@ -380,12 +380,14 @@ test("localized project catalog actions have clear hit areas and omit redundant 
   }
 });
 
-test("Astro ClientRouter animates only the main panel without a delayed entrance", () => {
+test("Astro ClientRouter slides only the main panel without a delayed entrance", () => {
   const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
 
   assert.match(layout, /<ClientRouter\s*\/>/);
   assert.match(layout, /<html\b[^>]*transition:animate="none"/);
   assert.match(layout, /<main\b[^>]*id="main"[^>]*transition:name="main"/);
-  assert.match(layout, /transition:animate=\{fade\(\{ duration: "180ms" \}\)\}/);
+  assert.match(layout, /import\s*\{[^}]*\bslide\b[^}]*\}\s*from\s*"astro:transitions"/);
+  assert.match(layout, /transition:animate=\{slide\(\{ duration: "280ms" \}\)\}/);
+  assert.doesNotMatch(layout, /transition:persist/);
   assert.doesNotMatch(layout, /main-entrance|1\.8s/);
 });

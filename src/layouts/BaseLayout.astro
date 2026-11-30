@@ -1,5 +1,5 @@
 ---
-import { ClientRouter, fade } from "astro:transitions";
+import { ClientRouter, slide } from "astro:transitions";
 import Header from "../components/layout/Header.astro";
 import Sidebar from "../components/layout/Sidebar.astro";
 import brandVertical from "../assets/brand/edwd3v-vertical.png";
@@ -135,7 +135,7 @@ const alternateUrls = baseUrl
           id="main"
           class="px-4 md:px-4 pt-12 md:pt-16"
           transition:name="main"
-          transition:animate={fade({ duration: "180ms" })}
+          transition:animate={slide({ duration: "280ms" })}
         >
           <slot />
         </main>
