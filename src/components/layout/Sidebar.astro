@@ -1,7 +1,12 @@
 ---
 import principalLogo from "../../assets/brand/edwd3v_principal_logo.png";
 import LanguageSwitch from "../ui/LanguageSwitch.astro";
-import { defaultLocale, localizedSite, type Locale } from "../../config/site";
+import {
+  defaultLocale,
+  localizedSite,
+  projectCatalogSectionIds,
+  type Locale,
+} from "../../config/site";
 
 type Props = {
   locale?: Locale;
@@ -10,16 +15,24 @@ type Props = {
 
 const { locale = defaultLocale, page = "home" } = Astro.props as Props;
 const { labels, navItems, siteConfig } = localizedSite[locale];
+const catalogCopy = localizedSite[locale].projectCatalog;
 const name = siteConfig.name ?? "Tu Nombre";
 const role = siteConfig.role ?? "Frontend Developer";
 const isProjectCatalog = page === "projects";
+const catalogNavItems = [
+  { href: `#${projectCatalogSectionIds.featured}`, label: catalogCopy.featuredTitle },
+  { href: `#${projectCatalogSectionIds.inDevelopment}`, label: catalogCopy.inDevelopmentTitle },
+  { href: `#${projectCatalogSectionIds.academic}`, label: catalogCopy.academicTitle },
+];
 const sidebarNavItems = isProjectCatalog
-  ? navItems.map((item) => ({ ...item, href: `/${locale}/${item.href}` }))
+  ? catalogNavItems
   : navItems;
 ---
 
 <aside class="hidden md:block md:sticky md:top-0 h-screen">
-  <div class="h-full px-6 lg:px-10 pt-40 pb-28 flex flex-col justify-between">
+  <div
+    class={`h-full px-6 lg:px-10 ${isProjectCatalog ? "pt-16" : "pt-40"} pb-28 flex flex-col justify-between`}
+  >
     <div class="space-y-8">
       <div class="space-y-5">
         <div class="space-y-5" data-persisted-brand transition:name="sidebar-brand" transition:persist>
@@ -61,20 +74,22 @@ const sidebarNavItems = isProjectCatalog
         </p>
       </div>
 
-      <nav aria-label={labels.sectionsNavigation} class="pt-6 space-y-4">
-        {sidebarNavItems.map((item) => (
-          <a
-            class="nav-signal block rounded-md font-heading text-base tracking-[0.28em] uppercase text-text/75 transition-colors hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-            href={item.href}
-            data-label={item.label}
-            data-nav-section={isProjectCatalog ? undefined : item.href.replace("#", "")}
-          >
-            <span class="nav-signal__text">
-              <span data-logo-decode data-logo-final={item.label.toUpperCase()}>{item.label}</span>
-            </span>
-          </a>
-        ))}
-      </nav>
+      <div class="pt-6">
+        <nav aria-label={labels.sectionsNavigation} class="space-y-4">
+          {sidebarNavItems.map((item) => (
+            <a
+              class="nav-signal block rounded-md font-heading text-base tracking-[0.28em] uppercase text-text/75 transition-colors hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              href={item.href}
+              data-label={item.label}
+              data-nav-section={item.href.replace("#", "")}
+            >
+              <span class="nav-signal__text">
+                <span data-logo-decode data-logo-final={item.label.toUpperCase()}>{item.label}</span>
+              </span>
+            </a>
+          ))}
+        </nav>
+      </div>
 
     </div>
 

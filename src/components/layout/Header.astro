@@ -1,6 +1,11 @@
 ---
 import LanguageSwitch from "../ui/LanguageSwitch.astro";
-import { defaultLocale, localizedSite, type Locale } from "../../config/site";
+import {
+  defaultLocale,
+  localizedSite,
+  projectCatalogSectionIds,
+  type Locale,
+} from "../../config/site";
 
 type Props = {
   locale?: Locale;
@@ -9,10 +14,16 @@ type Props = {
 
 const { locale = defaultLocale, page = "home" } = Astro.props as Props;
 const { labels, navItems, siteConfig } = localizedSite[locale];
+const catalogCopy = localizedSite[locale].projectCatalog;
 const name = siteConfig.name ?? "Tu Nombre";
 const isProjectCatalog = page === "projects";
+const catalogNavItems = [
+  { href: `#${projectCatalogSectionIds.featured}`, label: catalogCopy.featuredTitle },
+  { href: `#${projectCatalogSectionIds.inDevelopment}`, label: catalogCopy.inDevelopmentTitle },
+  { href: `#${projectCatalogSectionIds.academic}`, label: catalogCopy.academicTitle },
+];
 const headerNavItems = isProjectCatalog
-  ? navItems.map((item) => ({ ...item, href: `/${locale}/${item.href}` }))
+  ? catalogNavItems
   : navItems;
 const homeHref = isProjectCatalog ? `/${locale}/#top` : "#top";
 ---
@@ -34,22 +45,46 @@ const homeHref = isProjectCatalog ? `/${locale}/#top` : "#top";
           <span>{name.toUpperCase()}</span>
         </a>
 
-        <nav aria-label={labels.mainNavigation} class="flex items-center gap-3">
+        {!isProjectCatalog && (
+          <nav aria-label={labels.mainNavigation} class="flex items-center gap-3">
+            {headerNavItems.map((item) => (
+              <a
+                href={item.href}
+                data-label={item.label}
+                data-nav-section={item.href.replace("#", "")}
+                class="nav-signal font-heading text-[10px] tracking-[0.35em] uppercase text-text/75 transition-colors
+                       hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md"
+              >
+                <span class="nav-signal__text">{item.label}</span>
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </div>
+  </div>
+  {
+    isProjectCatalog && (
+      <div class="border-b border-text/10 bg-bg/70 px-6 py-2 backdrop-blur">
+        <nav
+          aria-label={labels.sectionsNavigation}
+          class="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-1 py-2"
+        >
           {headerNavItems.map((item) => (
             <a
               href={item.href}
               data-label={item.label}
-              data-nav-section={isProjectCatalog ? undefined : item.href.replace("#", "")}
-              class="nav-signal font-heading text-[10px] tracking-[0.35em] uppercase text-text/75 transition-colors
-                     hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-md"
+              data-nav-section={item.href.replace("#", "")}
+              class="nav-signal shrink-0 rounded-md font-heading text-[10px] tracking-[0.16em] uppercase text-text/75 transition-colors
+                     hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <span class="nav-signal__text">{item.label}</span>
             </a>
           ))}
         </nav>
       </div>
-    </div>
-  </div>
+    )
+  }
   <div class="border-b border-text/10 bg-bg/70 px-6 py-3 backdrop-blur">
       <LanguageSwitch locale={locale} page={page} />
   </div>

@@ -7,6 +7,12 @@ export type SocialLink = {
 
 export const defaultLocale: Locale = "es";
 
+export const projectCatalogSectionIds = {
+  featured: "featured-projects",
+  inDevelopment: "in-development",
+  academic: "university-projects",
+} as const;
+
 const linkedInUrl = "https://www.linkedin.com/in/edwd3v/";
 
 const sharedSocialLinks: ReadonlyArray<SocialLink> = (() => {
@@ -125,7 +131,6 @@ export const localizedSite = {
     },
     projectCatalog: {
       pageTitle: "Todos los proyectos",
-      backToHome: "Volver al inicio",
       featuredTitle: "Proyectos destacados",
       inDevelopmentTitle: "En desarrollo",
       academicTitle: "Proyectos universitarios",
@@ -236,7 +241,6 @@ export const localizedSite = {
     },
     projectCatalog: {
       pageTitle: "All projects",
-      backToHome: "Back to home",
       featuredTitle: "Featured projects",
       inDevelopmentTitle: "In development",
       academicTitle: "University projects",

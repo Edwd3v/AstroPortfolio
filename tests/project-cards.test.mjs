@@ -33,17 +33,26 @@ function getProjectCardBlocks(html) {
 }
 
 function getProjectCardsBetweenHeadings(html, heading, nextHeading) {
-  const headingIndex = html.indexOf(heading);
+  const headingPattern = new RegExp(`<h[12]\\b[^>]*>\\s*${escapeRegExp(heading)}\\s*</h[12]>`);
+  const headingMatch = headingPattern.exec(html);
 
-  assert.notEqual(headingIndex, -1, `Expected ${heading} section`);
+  assert.ok(headingMatch, `Expected ${heading} section`);
 
-  const nextHeadingIndex = nextHeading
-    ? html.indexOf(nextHeading, headingIndex + heading.length)
+  const sectionStart = headingMatch.index;
+  const nextHeadingMatch = nextHeading
+    ? new RegExp(`<h[12]\\b[^>]*>\\s*${escapeRegExp(nextHeading)}\\s*</h[12]>`).exec(
+        html.slice(sectionStart + headingMatch[0].length),
+      )
+    : null;
+  const sectionEnd = nextHeadingMatch
+    ? sectionStart + headingMatch[0].length + nextHeadingMatch.index
     : html.length;
 
-  assert.ok(nextHeadingIndex > headingIndex, `Expected ${nextHeading} after ${heading}`);
+  if (nextHeading) {
+    assert.ok(sectionEnd > sectionStart, `Expected ${nextHeading} after ${heading}`);
+  }
 
-  return getProjectCardBlocks(html.slice(headingIndex, nextHeadingIndex));
+  return getProjectCardBlocks(html.slice(sectionStart, sectionEnd));
 }
 
 function hasBooleanAttribute(attributes, name) {
@@ -236,7 +245,7 @@ test("English project cards render closed details with localized summary cues", 
   );
 });
 
-test("Spanish project catalog renders featured, in-development, and university projects", () => {
+test("Spanish project catalog renders localized groups and contextual navigation", () => {
   const html = readHtml("es", "proyectos");
   const cards = getProjectCardBlocks(html);
 
@@ -257,13 +266,22 @@ test("Spanish project catalog renders featured, in-development, and university p
   ]) {
     assert.match(html, new RegExp(escapeRegExp(title)));
   }
-  assert.match(html, /href="\/es\/#about"/);
-  assert.match(html, /href="\/es\/#contact"/);
+  assert.ok(/<h1\b[^>]*>\s*Proyectos destacados\s*<\/h1>/.test(html));
+  assert.equal(/<h1\b[^>]*>\s*Todos los proyectos\s*<\/h1>/.test(html), false);
+  assert.match(html, /id="featured-projects"/);
+  assert.match(html, /id="in-development"/);
+  assert.match(html, /id="university-projects"/);
+  for (const href of ["#featured-projects", "#in-development", "#university-projects"]) {
+    assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
+    assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
+  }
+  assert.equal([...html.matchAll(/href="\/es\/#projects"/g)].length, 1);
+  assert.match(html, /href="\/es\/#top"/);
   assert.match(html, /href="\/en\/projects\/"/);
-  assert.doesNotMatch(html, /data-nav-section="\/es\/#/);
+  assert.doesNotMatch(html, /href="\/es\/#(?:about|contact)"/);
 });
 
-test("English project catalog renders six projects and localized navigation", () => {
+test("English project catalog renders six projects with localized section navigation", () => {
   const html = readHtml("en", "projects");
 
   assert.equal(getProjectCardBlocks(html).length, 6);
@@ -273,10 +291,19 @@ test("English project catalog renders six projects and localized navigation", ()
   assert.equal(getProjectCardsBetweenHeadings(html, "Featured projects", "In development").length, 3);
   assert.equal(getProjectCardsBetweenHeadings(html, "In development", "University projects").length, 1);
   assert.equal(getProjectCardsBetweenHeadings(html, "University projects").length, 2);
-  assert.match(html, /href="\/en\/#about"/);
-  assert.match(html, /href="\/en\/#contact"/);
+  assert.ok(/<h1\b[^>]*>\s*Featured projects\s*<\/h1>/.test(html));
+  assert.equal(/<h1\b[^>]*>\s*All projects\s*<\/h1>/.test(html), false);
+  assert.match(html, /id="featured-projects"/);
+  assert.match(html, /id="in-development"/);
+  assert.match(html, /id="university-projects"/);
+  for (const href of ["#featured-projects", "#in-development", "#university-projects"]) {
+    assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
+    assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
+  }
+  assert.equal([...html.matchAll(/href="\/en\/#projects"/g)].length, 1);
+  assert.match(html, /href="\/en\/#top"/);
   assert.match(html, /href="\/es\/proyectos\/"/);
-  assert.doesNotMatch(html, /data-nav-section="\/en\/#/);
+  assert.doesNotMatch(html, /href="\/en\/#(?:about|contact)"/);
 });
 
 test("home project sections link to their localized project catalogs", () => {
@@ -284,37 +311,42 @@ test("home project sections link to their localized project catalogs", () => {
   assert.match(readHtml("en"), /href="\/en\/projects\/"[^>]*>[\s\S]*?View all projects/);
 });
 
-test("catalog header aligns with the desktop hero and brand without shifting mobile or home", () => {
+test("catalog starts with its featured section instead of a separate page-title block", () => {
   const hero = readFileSync(resolve(root, "src/components/sections/Hero.astro"), "utf8");
   const sidebar = readFileSync(resolve(root, "src/components/layout/Sidebar.astro"), "utf8");
   const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
+  const catalog = readFileSync(resolve(root, "src/components/sections/ProjectCatalog.astro"), "utf8");
 
   assert.match(hero, /max-w-5xl pt-16 md:pt-24/);
-  assert.match(sidebar, /h-full px-6 lg:px-10 pt-40/);
+  assert.match(sidebar, /isProjectCatalog \? "pt-16" : "pt-40"/);
   assert.match(layout, /class="px-4 md:px-4 pt-12 md:pt-16"/);
+  assert.doesNotMatch(catalog, /<header\b|copy\.pageTitle|copy\.backToHome/);
 
   for (const [locale, page] of [["es", "proyectos"], ["en", "projects"]]) {
     const html = readHtml(locale, page);
-    const headerClass = html.match(/<header class="([^"]*)">\s*<a\s+href="\/(?:es|en)\/#projects"/)?.[1];
+    const homeHtml = readHtml(locale);
+    const featuredTitle = locale === "es" ? "Proyectos destacados" : "Featured projects";
+    const sidebarClass = html.match(/<aside\b[\s\S]*?<div class="([^"]*h-full[^"]*)"/)?.[1] ?? "";
+    const homeSidebarClass =
+      homeHtml.match(/<aside\b[\s\S]*?<div class="([^"]*h-full[^"]*)"/)?.[1] ?? "";
 
-    assert.ok(headerClass, `Expected ${locale} catalog header`);
-    assert.match(headerClass, /(?:^|\s)md:pt-24(?:\s|$)/);
-    assert.doesNotMatch(headerClass, /(?:^|\s)pt-24(?:\s|$)/);
+    assert.match(
+      html,
+      new RegExp(`<h1\\b[^>]*>\\s*${escapeRegExp(featuredTitle)}\\s*</h1>`),
+      `Expected ${locale} featured projects to be the page heading`,
+    );
+    assert.match(sidebarClass, /(?:^|\s)pt-16(?:\s|$)/);
+    assert.match(homeSidebarClass, /(?:^|\s)pt-40(?:\s|$)/);
   }
 });
 
-test("catalog uses one divider before featured projects and keeps later group separators", () => {
+test("catalog keeps one divider before featured projects and later group separators", () => {
   for (const [locale, page] of [["es", "proyectos"], ["en", "projects"]]) {
     const html = readHtml(locale, page);
-    const headerClass = html.match(/<header class="([^"]*)">\s*<a\s+href="\/(?:es|en)\/#projects"/)?.[1];
-    const sectionClasses = [...html.matchAll(/<section class="([^"]*)">/g)].map(([, className]) => className);
-
-    assert.ok(headerClass, `Expected ${locale} catalog header`);
-    assert.doesNotMatch(
-      headerClass,
-      /(?:^|\s)border-b(?:\s|$)/,
-      `Expected ${locale} catalog header to avoid duplicating the first group divider`,
+    const sectionClasses = [...html.matchAll(/<section\b([^>]*)>/g)].map(
+      ([, attributes]) => attributes.match(/\bclass="([^"]*)"/)?.[1] ?? "",
     );
+
     assert.equal(sectionClasses.length, 3, `Expected three project groups in ${locale}`);
 
     for (const [index, className] of sectionClasses.entries()) {
@@ -323,19 +355,24 @@ test("catalog uses one divider before featured projects and keeps later group se
         /(?:^|\s)border-t(?:\s|$)/,
         `Expected ${locale} project group ${index + 1} to retain its separator`,
       );
+      assert.match(
+        className,
+        /(?:^|\s)scroll-mt-40(?:\s|$)/,
+        `Expected ${locale} project group ${index + 1} to clear the mobile sticky header`,
+      );
     }
   }
 });
 
-function getAnchorByHrefAndText(html, href, text) {
+function getAnchorByHref(html, href, text) {
   const matches = [
     ...html.matchAll(
       new RegExp(`<a\\b[^>]*href="${escapeRegExp(href)}"[^>]*>[\\s\\S]*?<\\/a>`, "g"),
     ),
   ];
-  const match = matches.find(([markup]) => markup.includes(text));
+  const match = matches.find(([markup]) => !text || markup.includes(text));
 
-  assert.ok(match, `Expected an anchor for ${href} containing ${text}`);
+  assert.ok(match, `Expected an anchor for ${href}${text ? ` containing ${text}` : ""}`);
 
   return match[0];
 }
@@ -344,39 +381,69 @@ function getClassName(markup) {
   return markup.match(/\bclass="([^"]*)"/)?.[1] ?? "";
 }
 
-test("localized project catalog actions have clear hit areas and omit redundant intro copy", () => {
-  for (const [locale, catalogPath, backHref, ctaLabel, intro] of [
+test("localized project catalog entry links have clear hit areas and no return label", () => {
+  for (const [locale, catalogPath, ctaLabel, intro] of [
     [
       "es",
       "/es/proyectos/",
-      "/es/#projects",
       "Ver todos los proyectos",
       "Proyectos destacados, en desarrollo y universitarios.",
     ],
     [
       "en",
       "/en/projects/",
-      "/en/#projects",
       "View all projects",
       "Featured, in-development, and university projects.",
     ],
   ]) {
     const homeHtml = readHtml(locale);
     const catalogHtml = readHtml(locale, locale === "es" ? "proyectos" : "projects");
-    const ctaClass = getClassName(getAnchorByHrefAndText(homeHtml, catalogPath, ctaLabel));
-    const backLabel = locale === "es" ? "Volver al inicio" : "Back to home";
-    const backClass = getClassName(
-      getAnchorByHrefAndText(catalogHtml, backHref, backLabel),
-    );
+    const ctaClass = getClassName(getAnchorByHref(homeHtml, catalogPath, ctaLabel));
 
     assert.match(ctaClass, /(?:^|\s)min-h-11(?:\s|$)/);
     assert.match(ctaClass, /(?:^|\s)px-5(?:\s|$)/);
     assert.match(ctaClass, /(?:^|\s)border-accent\/35(?:\s|$)/);
     assert.match(ctaClass, /(?:^|\s)bg-accent\/5(?:\s|$)/);
-    assert.match(backClass, /(?:^|\s)min-h-10(?:\s|$)/);
-    assert.match(backClass, /(?:^|\s)text-xs(?:\s|$)/);
+    assert.equal(/(?:Volver al inicio|Back to home)/.test(catalogHtml), false);
     assert.doesNotMatch(catalogHtml, new RegExp(escapeRegExp(intro)));
     assert.match(homeHtml, new RegExp(escapeRegExp(ctaLabel)));
+  }
+});
+
+test("catalog returns home through a restrained language-switch-style arrow", () => {
+  for (const [locale, page] of [["es", "proyectos"], ["en", "projects"]]) {
+    const html = readHtml(locale, page);
+    const returnLink = getAnchorByHref(html, `/${locale}/#projects`);
+    const featuredSection = html.match(/<section\b[^>]*id="featured-projects"[^>]*>/)?.[0] ?? "";
+    const returnClass = getClassName(returnLink);
+    const arrowClass = returnLink.match(/<svg\b[^>]*class="([^"]*)"/)?.[1] ?? "";
+    const featuredHeading =
+      html.match(/<h1\b[^>]*id="featured-projects-heading"[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? "";
+
+    assert.match(returnLink, /aria-label="[^"]+"/);
+    assert.match(returnLink, /<svg\b[^>]*aria-hidden="true"/);
+    assert.match(returnLink, /<path\b[^>]*stroke-width="2"/);
+    assert.match(returnClass, /(?:^|\s)h-10 w-10(?:\s|$)/);
+    assert.match(returnClass, /(?:^|\s)rounded-md(?:\s|$)/);
+    assert.doesNotMatch(returnClass, /(?:^|\s)rounded-full(?:\s|$)/);
+    assert.match(returnClass, /(?:^|\s)border-text\/15(?:\s|$)/);
+    assert.match(returnClass, /(?:^|\s)bg-bg\/40(?:\s|$)/);
+    assert.match(returnClass, /(?:^|\s)hover:border-accent\/35(?:\s|$)/);
+    assert.match(returnClass, /(?:^|\s)duration-200(?:\s|$)/);
+    assert.doesNotMatch(returnClass, /nav-signal|shadow-/);
+    assert.ok(arrowClass.includes("transition-transform"));
+    assert.ok(arrowClass.includes("group-hover:-translate-x-0.5"));
+    assert.ok(arrowClass.includes("group-focus-visible:-translate-x-0.5"));
+    assert.doesNotMatch(returnLink, /data-label=/);
+    assert.doesNotMatch(returnLink, /data-nav-section=/);
+    assert.ok(
+      html.indexOf(returnLink) < html.indexOf(featuredSection),
+      "The return arrow must appear before the featured section divider",
+    );
+    assert.ok(
+      html.indexOf(featuredSection) < html.indexOf(featuredHeading),
+      "The featured heading must appear after its divider",
+    );
   }
 });
 
