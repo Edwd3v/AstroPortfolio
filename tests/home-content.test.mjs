@@ -23,23 +23,79 @@ function readBuiltCss() {
   return `${stylesheetCss}\n${inlineCss}`;
 }
 
-test("Spanish home uses the shorter hero positioning and copy-email contact button", () => {
+test("Spanish home presents a focused technical profile and copy-email contact button", () => {
   const html = readHtml("es");
 
-  assert.match(html, /Transformo procesos manuales en herramientas claras, útiles y medibles\./);
+  assert.match(html, /<title>Edwd3v \| Ingeniería de software<\/title>/);
+  assert.match(html, /estudiante de ingeniería de software/i);
+  assert.match(html, /Construyo herramientas con Python para automatizar procesos y organizar datos\./);
+  assert.match(html, /Entender el problema antes de elegir herramientas\./);
+  assert.match(
+    html,
+    /Priorizo entender el problema y validar la solución antes de elegir herramientas\./,
+  );
+  assert.doesNotMatch(html, /Transformo procesos manuales en herramientas claras, útiles y medibles\./);
+  assert.doesNotMatch(html, /No me interesa acumular herramientas por moda/);
+  assert.doesNotMatch(html, /Ingeniero de software/);
+  assert.match(
+    html,
+    /Si necesitas automatizar tareas, organizar datos o convertir un proceso manual en software útil, puedes escribirme\./,
+  );
+  assert.doesNotMatch(html, /necesitás|escribime/);
   assert.match(html, /data-copy-email-button/);
   assert.match(html, /Copiado/);
   assert.match(html, /Problema primero/);
   assert.doesNotMatch(html, /Una selección de proyectos reales enfocados/);
 });
 
-test("English home uses the shorter hero positioning and copy-email contact button", () => {
+test("English home presents a focused technical profile and copy-email contact button", () => {
   const html = readHtml("en");
 
-  assert.match(html, /I turn manual processes into clear, useful, measurable tools\./);
+  assert.match(html, /software engineering student/i);
+  assert.match(html, /I build Python tools to automate processes and organize data\./);
+  assert.match(html, /Understand the problem before choosing tools\./);
+  assert.match(
+    html,
+    /I prioritize understanding the problem and validating the solution before choosing tools\./,
+  );
+  assert.doesNotMatch(html, /I turn manual processes into clear, useful, measurable tools\./);
+  assert.doesNotMatch(html, /I am not interested in collecting tools because they are trending/);
   assert.match(html, /Copied/);
   assert.match(html, /Problem first/);
   assert.doesNotMatch(html, /A selection of real projects focused on software/);
+});
+
+test("localized sidebar roles preserve their line breaks on home and project pages", () => {
+  const css = readBuiltCss();
+  const pages = [
+    {
+      html: readHtml("es"),
+      role: "ESTUDIANTE DE\nINGENIERÍA DE SOFTWARE",
+    },
+    {
+      html: readHtml("en"),
+      role: "SOFTWARE ENGINEERING\nSTUDENT",
+    },
+    {
+      html: readFileSync(resolve(root, "dist/es/proyectos/index.html"), "utf8"),
+      role: "ESTUDIANTE DE\nINGENIERÍA DE SOFTWARE",
+    },
+    {
+      html: readFileSync(resolve(root, "dist/en/projects/index.html"), "utf8"),
+      role: "SOFTWARE ENGINEERING\nSTUDENT",
+    },
+  ];
+
+  assert.match(
+    css,
+    /\.sidebar-role[^}]*min-width:0;max-width:100%;white-space:pre-line;overflow-wrap:anywhere/,
+  );
+
+  for (const { html, role } of pages) {
+    assert.match(html, /class="sidebar-role[^"]*"/);
+    assert.match(html, /pb-16 flex flex-col justify-between/);
+    assert.ok(html.includes(role), `expected the sidebar role to keep its localized line break: ${role}`);
+  }
 });
 
 test("copy-email icon uses a brief local decode with deliberate open and close timing", () => {

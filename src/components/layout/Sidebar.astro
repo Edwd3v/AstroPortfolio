@@ -31,7 +31,7 @@ const sidebarNavItems = isProjectCatalog
 
 <aside class="hidden md:block md:sticky md:top-0 h-screen">
   <div
-    class={`h-full px-6 lg:px-10 ${isProjectCatalog ? "pt-16" : "pt-40"} pb-28 flex flex-col justify-between`}
+    class={`h-full px-6 lg:px-10 ${isProjectCatalog ? "pt-16" : "pt-40"} pb-16 flex flex-col justify-between`}
   >
     <div class="space-y-8">
       <div class="space-y-5">
@@ -63,9 +63,8 @@ const sidebarNavItems = isProjectCatalog
           </p>
         </div>
         <p
-          class="font-heading text-lg lg:text-xl tracking-[0.34em] uppercase text-accent/90"
+          class="sidebar-role font-heading text-base lg:text-lg leading-snug tracking-[0.16em] uppercase text-accent/90"
           data-logo-decode
-          data-logo-final={role.toUpperCase()}
           data-persisted-brand
           transition:name={`sidebar-role-${locale}`}
           transition:persist
@@ -98,3 +97,12 @@ const sidebarNavItems = isProjectCatalog
     </div>
   </div>
 </aside>
+
+<style>
+  .sidebar-role[data-logo-decode] {
+    min-width: 0;
+    max-width: 100%;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+</style>

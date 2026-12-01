@@ -44,10 +44,10 @@ export const localizedSite = {
     },
     siteConfig: {
       name: "Edwd3v",
-      role: "Ingeniero de Software",
-      title: "Edwd3v | Software Engineering",
+      role: "Estudiante de\ningeniería de software",
+      title: "Edwd3v | Ingeniería de software",
       description:
-        "Portafolio de Edwd3v, estudiante de Ingeniería de Software enfocado en Python, datos, automatización y desarrollo asistido por IA.",
+        "Portafolio de Edwd3v, estudiante de ingeniería de software enfocado en automatización de procesos y herramientas de datos con Python.",
       locale: "es_CO",
       htmlLang: "es",
       siteUrl: "" as string,
@@ -55,16 +55,16 @@ export const localizedSite = {
       identity: {
         shortName: "Edwd3v",
         fullName: "Edwd3v",
-        role: "Software Engineering Student | Python, Data & AI-Assisted Development",
+        role: "Estudiante de ingeniería de software | Automatización de procesos y herramientas de datos con Python",
         location: "Colombia",
         focus: [
-          "Python aplicado a software, datos y automatización",
+          "Automatización de procesos y herramientas de datos con Python",
           "Desarrollo asistido por inteligencia artificial",
           "Bases de datos, Linux, terminal y flujos con Git/GitHub",
         ],
       },
       seo: {
-        defaultTitle: "Edwd3v | Software Engineering",
+        defaultTitle: "Edwd3v | Ingeniería de software",
         titleTemplate: "%s | Edwd3v",
         ogImage: "",
       },
@@ -79,11 +79,11 @@ export const localizedSite = {
         },
       },
       hero: {
-        eyebrow: "Software para problemas reales",
+        eyebrow: "Automatización y datos con Python",
         headline:
-          "Transformo procesos manuales en herramientas claras, útiles y medibles.",
+          "Construyo herramientas con Python para automatizar procesos y organizar datos.",
         summary:
-          "Trabajo sobre necesidades concretas: automatizar tareas, ordenar datos y convertir operación manual en software que se pueda usar y medir.",
+          "Soy estudiante de ingeniería de software y me enfoco en resolver necesidades operativas con soluciones prácticas para organizar información y dar seguimiento a procesos.",
       },
       projects: {
         title: "Proyectos",
@@ -95,9 +95,9 @@ export const localizedSite = {
       about: {
         title: "Sobre mí",
         heading:
-          "Construir criterio antes que acumular herramientas.",
+          "Entender el problema antes de elegir herramientas.",
         intro:
-          "No me interesa acumular herramientas por moda. Me interesa construir criterio: entender qué problema vale la pena resolver, diseñar una solución clara y poder defender cada decisión técnica con evidencia.",
+          "Priorizo entender el problema y validar la solución antes de elegir herramientas.",
         principles: [
           {
             icon: "target",
@@ -119,7 +119,7 @@ export const localizedSite = {
       contact: {
         title: "Contacto",
         cta:
-          "Si necesitás automatizar tareas, ordenar datos o convertir un proceso manual en software útil, escribime.",
+          "Si necesitas automatizar tareas, organizar datos o convertir un proceso manual en software útil, puedes escribirme.",
         copyEmailLabel: "Copiar correo",
         copiedEmailLabel: "Copiado",
         githubLabel: "Abrir GitHub",
@@ -154,10 +154,10 @@ export const localizedSite = {
     },
     siteConfig: {
       name: "Edwd3v",
-      role: "Software Engineer",
+      role: "Software Engineering\nStudent",
       title: "Edwd3v | Software Engineering",
       description:
-        "Portfolio of Edwd3v, a Software Engineering student focused on Python, data, automation, and AI-assisted development.",
+        "Portfolio of Edwd3v, a software engineering student focused on process automation and Python data tools.",
       locale: "en_US",
       htmlLang: "en",
       siteUrl: "" as string,
@@ -165,10 +165,10 @@ export const localizedSite = {
       identity: {
         shortName: "Edwd3v",
         fullName: "Edwd3v",
-        role: "Software Engineering Student | Python, Data & AI-Assisted Development",
+        role: "Software Engineering Student | Process Automation and Python Data Tools",
         location: "Colombia",
         focus: [
-          "Python applied to software, data, and automation",
+          "Process automation and Python data tools",
           "AI-assisted development",
           "Databases, Linux, terminal workflows, and Git/GitHub",
         ],
@@ -189,11 +189,11 @@ export const localizedSite = {
         },
       },
       hero: {
-        eyebrow: "Software for real problems",
+        eyebrow: "Automation and data with Python",
         headline:
-          "I turn manual processes into clear, useful, measurable tools.",
+          "I build Python tools to automate processes and organize data.",
         summary:
-          "I work on concrete needs: automate tasks, organize data, and turn manual operations into software people can use and measure.",
+          "I am a software engineering student focused on practical solutions that organize information and support operational workflows.",
       },
       projects: {
         title: "Projects",
@@ -205,9 +205,9 @@ export const localizedSite = {
       about: {
         title: "About",
         heading:
-          "Build judgment before collecting tools.",
+          "Understand the problem before choosing tools.",
         intro:
-          "I am not interested in collecting tools because they are trending. I care about building technical judgment: understanding which problems are worth solving, designing clear solutions, and defending each technical decision with evidence.",
+          "I prioritize understanding the problem and validating the solution before choosing tools.",
         principles: [
           {
             icon: "target",

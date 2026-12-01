@@ -45,8 +45,8 @@ function getResolveTime(index, totalCharacters) {
 export function createDecodedText(target, elapsedMs, random = Math.random) {
   return [...target]
     .map((character, index) => {
-      if (character === " ") {
-        return " ";
+      if (character === " " || character === "\n") {
+        return character;
       }
 
       return elapsedMs >= getResolveTime(index, target.length)
@@ -57,6 +57,10 @@ export function createDecodedText(target, elapsedMs, random = Math.random) {
 }
 
 function createCharacterElement(doc, character, isResolved) {
+  if (character === "\n") {
+    return doc.createElement("br");
+  }
+
   const characterElement = doc.createElement("span");
   characterElement.className = isResolved ? "logo-decode__char is-resolved" : "logo-decode__char";
   characterElement.textContent = character;
@@ -66,7 +70,8 @@ function createCharacterElement(doc, character, isResolved) {
 
 export function getDecodedCharacters(target, elapsedMs, random = Math.random) {
   return [...target].map((character, index) => {
-    const isResolved = character === " " || elapsedMs >= getResolveTime(index, target.length);
+    const isResolved =
+      character === " " || character === "\n" || elapsedMs >= getResolveTime(index, target.length);
     return {
       character: isResolved ? character : getRandomGlyph(random),
       isResolved,

@@ -87,8 +87,9 @@ function createFakeDocument() {
         },
       };
     },
-    createElement() {
+    createElement(tagName = "span") {
       return {
+        tagName,
         className: "",
         textContent: "",
         attributes: new Map(),
@@ -108,6 +109,13 @@ test("createDecodedText keeps unrevealed characters within the technical glyph s
   const decoded = createDecodedText("EDWD3V", 0, () => 0);
 
   assert.equal(decoded, "AAAAAA");
+});
+
+test("createDecodedText preserves line breaks throughout decoding", () => {
+  const decoded = createDecodedText("SOFTWARE ENGINEERING\nSTUDENT", 0, () => 0);
+
+  assert.equal(decoded.split("\n").length, 2);
+  assert.equal(decoded.indexOf("\n"), "SOFTWARE ENGINEERING".length);
 });
 
 test("createDecodedText keeps characters mutating before the reveal window starts", () => {
@@ -132,6 +140,44 @@ test("getDecodedCharacters exposes resolved state per character", () => {
     { character: "A", isResolved: false },
     { character: "A", isResolved: false },
   ]);
+});
+
+test("getDecodedCharacters keeps line breaks resolved during decoding", () => {
+  assert.deepEqual(getDecodedCharacters("A\nB", 0, () => 0), [
+    { character: "A", isResolved: false },
+    { character: "\n", isResolved: true },
+    { character: "A", isResolved: false },
+  ]);
+});
+
+test("initLogoDecode renders explicit line breaks as break elements", () => {
+  const logo = createLogo("A\nB");
+  delete logo.dataset.logoFinal;
+  const callbacks = [];
+  const timers = [];
+  let currentTime = 0;
+  const win = {
+    matchMedia: () => ({ matches: false }),
+    URLSearchParams,
+    location: { search: "" },
+    localStorage: { getItem: () => null },
+    performance: { now: () => currentTime },
+    requestAnimationFrame(callback) {
+      callbacks.push(callback);
+      return callbacks.length;
+    },
+    setTimeout(callback, delay = 0) {
+      timers.push({ callback, delay });
+      return timers.length;
+    },
+  };
+
+  initLogoDecode(createLogoDocument([logo]), win);
+  timers.find(({ delay }) => delay === 130).callback();
+  currentTime = 56;
+  callbacks.shift()(currentTime);
+
+  assert.ok(logo.children.some((child) => child.tagName === "br"));
 });
 
 test("default logo decode duration is close to one and a half seconds", () => {
