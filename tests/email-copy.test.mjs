@@ -48,8 +48,21 @@ test("copyTextToClipboard falls back to execCommand copy", async () => {
   assert.equal(appended.length, 1);
 });
 
-test("initEmailCopy updates live status after copying", async () => {
+test("initEmailCopy preserves the copy label while the button collapses", async () => {
   const status = { textContent: "" };
+  const feedbackLabel = { textContent: "Email copied" };
+  const feedback = {
+    label: feedbackLabel,
+    textNode: "",
+    get textContent() {
+      return this.label?.textContent ?? this.textNode;
+    },
+    set textContent(value) {
+      this.label = null;
+      this.textNode = value;
+    },
+  };
+  const badge = { textContent: "+" };
   const listeners = new Map();
   let scheduledReset;
   const button = {
@@ -67,7 +80,9 @@ test("initEmailCopy updates live status after copying", async () => {
     removeEventListener(name) {
       listeners.delete(name);
     },
-    querySelector() {
+    querySelector(selector) {
+      if (selector === "[data-copy-badge]") return badge;
+      if (selector === "[data-copy-feedback]") return feedback;
       return null;
     },
   };
@@ -98,9 +113,13 @@ test("initEmailCopy updates live status after copying", async () => {
 
   assert.equal(typeof cleanup, "function");
   assert.equal(status.textContent, "Email copied");
+  assert.equal(feedback.label, feedbackLabel);
+  assert.equal(feedback.textContent, "Email copied");
 
   scheduledReset();
   assert.equal(status.textContent, "");
+  assert.equal(feedback.label, feedbackLabel);
+  assert.equal(feedback.textContent, "Email copied");
 });
 
 test("initEmailCopy does not show success feedback when copying fails", async () => {
