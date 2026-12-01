@@ -177,25 +177,26 @@ test("Spanish project cards render closed details with localized summary cues", 
     ["Problema", "Solución", "Resultado"],
     [
       {
-        title: "Automatización de Indicadores SISBEN",
+        title: "Automatización de indicadores del SISBÉN",
         snippets: [
-          "no mostraba tiempos de respuesta, pendientes, rechazos ni evolución de gestión",
+          "no mostraba los tiempos de respuesta, los pendientes, los rechazos ni la evolución de la gestión",
           "Procesé los datos históricos con scripts en Python",
         ],
         status: "Funcional / En evolución",
         stack: ["Python", "Pandas", "OpenPyXL"],
       },
       {
-        title: "Envío de Mensajes por WhatsApp",
+        title: "Envío de mensajes por WhatsApp",
         snippets: [
-          "Había que contactar cerca de 400 personas para depurar errores del SISBÉN",
-          "Construí una automatización sobre WhatsApp Web",
+          "Había que contactar a cerca de 400 personas para depurar errores del SISBÉN",
+          "Construí una automatización para WhatsApp Web",
+          "vereda (localidad rural)",
         ],
         status: "Funcional / Mantenimiento",
         stack: ["Python", "Selenium", "PyAutoGUI"],
       },
       {
-        title: "Newmann — Agente personal de notas",
+        title: "Newmann — agente personal de notas",
         snippets: [
           "OpenClaw",
           "Termux",
@@ -215,7 +216,7 @@ test("English project cards render closed details with localized summary cues", 
     ["Problem", "Solution", "Result"],
     [
       {
-        title: "SISBEN Indicators Automation",
+        title: "SISBÉN Indicators Automation",
         snippets: [
           "it did not show response times, pending work, rejections, or process evolution",
           "I processed historical request data with Python scripts",
@@ -258,12 +259,12 @@ test("Spanish project catalog renders localized groups and contextual navigation
   assert.equal(getProjectCardsBetweenHeadings(html, "En desarrollo", "Proyectos universitarios").length, 1);
   assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios").length, 2);
   for (const title of [
-    "Automatización de Indicadores SISBEN",
-    "Envío de Mensajes por WhatsApp",
-    "Newmann — Agente personal de notas",
-    "Dashboard de Portafolio de Inversión",
+    "Automatización de indicadores del SISBÉN",
+    "Envío de mensajes por WhatsApp",
+    "Newmann — agente personal de notas",
+    "Panel de control del portafolio de inversión",
     "LogiExpress",
-    "Simulador de Parqueadero Inteligente",
+    "Simulador de estacionamiento inteligente",
   ]) {
     assert.match(html, new RegExp(escapeRegExp(title)));
   }

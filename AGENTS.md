@@ -63,6 +63,7 @@ El proyecto ya tiene una base funcional y no debe tratarse como una exploración
 - No exponer enlaces, repositorios, demos, assets o datos sensibles sin revisión explícita.
 - Owner-reviewed publication scope (2026-11-30): The site owner explicitly approved the existing SISBÉN and WhatsApp operational descriptions as written and confirmed `https://www.linkedin.com/in/edwd3v/` as the LinkedIn profile. The contact email and GitHub link were already public in the committed site; this note does not approve changing them. Any new public links, repositories, demos, assets, or sensitive details still require explicit review.
 - Commit-review baseline: GitHub `https://github.com/Edwd3v` is unchanged from committed HEAD. The owner requested Newmann with OpenClaw, Termux, Android, and Telegram and approved including that described project in the portfolio. These exact facts do not approve additional endpoints, accounts, credentials, or operational details; a changed GitHub URL still requires explicit review.
+- Owner-approved copy update (2026-12-01): The owner reviewed and approved the current staged localized project-copy edits in `src/data/projects.ts` for portfolio publication. This covers the staged wording for SISBÉN, WhatsApp (including the rural-locality clarification), Newmann, the investment portfolio (shared portfolio, participant-specific views, and PDF-statement reading), and the parking-simulator title. Approval is limited to the current copy and does not authorize participant identities, financial balances, account identifiers, credentials, private endpoints, or other details not present in the reviewed text. Academic algorithm, technology, concurrency, and IPC descriptions are unchanged from the local-main baseline.
 - No hacer refactors grandes para resolver problemas de contenido, copy, spacing o configuración.
 
 ## Criterios de diseño
@@ -146,9 +147,7 @@ Priorizar intervenciones sobre:
 - `src/layouts/BaseLayout.astro`
 - `src/styles/global.css`
 - `README.md`
-<<<<<<< HEAD
 - `IMPLEMENTATION_PLAN.md`
-=======
 
 ## Criterios de decisión
 Si una mejora puede resolverse modificando contenido, copy, config o pequeños componentes:
@@ -278,8 +277,6 @@ Una tarea no está terminada si:
 - complica la arquitectura sin ganancia real
 - deja inconsistencias visuales o textuales
 - no explica cómo validar el cambio
->>>>>>> 2429b85d136f395986c440b55170d1a60cf3f9ca
-
 ## Validación
 
 Antes de cerrar cambios importantes:

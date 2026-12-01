@@ -26,33 +26,33 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
   es: {
     featured: [
       {
-        title: "Automatización de Indicadores SISBEN",
+        title: "Automatización de indicadores del SISBÉN",
         description:
-          "Scripts en Python para convertir históricos de solicitudes en indicadores útiles para seguimiento mensual.",
+          "Scripts en Python para convertir históricos de solicitudes en indicadores útiles para el seguimiento mensual.",
         problem:
-          "La aplicación oficial del DNP administraba solicitudes, pero no mostraba tiempos de respuesta, pendientes, rechazos ni evolución de gestión.",
+          "La aplicación oficial del DNP administraba solicitudes, pero no mostraba los tiempos de respuesta, los pendientes, los rechazos ni la evolución de la gestión.",
         solution:
           "Procesé los datos históricos con scripts en Python para medir tiempos por etapa, detectar causas de rechazo y ordenar el seguimiento operativo.",
         result:
-          "Ayudó a monitorear mejor los pendientes mensuales y a sostener un control más claro y preciso del proceso sin depender solo de revisión manual.",
+          "Ayudó a monitorear mejor los pendientes mensuales y a mantener un control más claro y preciso del proceso, sin depender únicamente de la revisión manual.",
         tech: ["Python", "Pandas", "OpenPyXL", "Jinja2", "Matplotlib", "Excel"],
         status: "Funcional / En evolución",
       },
       {
-        title: "Envío de Mensajes por WhatsApp",
+        title: "Envío de mensajes por WhatsApp",
         description:
           "Automatización en Python para enviar mensajes por WhatsApp Web y filtrar contactos según la necesidad operativa.",
         problem:
-          "Había que contactar cerca de 400 personas para depurar errores del SISBÉN sin presupuesto para una plataforma paga ni tiempo para llamadas individuales.",
+          "Había que contactar a cerca de 400 personas para depurar errores del SISBÉN sin presupuesto para una plataforma de pago ni tiempo para llamadas individuales.",
         solution:
-          "Construí una automatización sobre WhatsApp Web que envía a números específicos, incluso sin guardar contacto, y filtra por tipo de verificación, vereda o grupo SISBÉN.",
+          "Construí una automatización para WhatsApp Web que envía mensajes a números específicos sin guardarlos como contactos y filtra por tipo de verificación, vereda (localidad rural) o grupo del SISBÉN.",
         result:
-          "Ahorra trabajo manual y sigue ayudando casi cada semana a mover la depuración de datos, aunque requiere mantenimiento cuando cambia WhatsApp Web.",
+          "Ahorra trabajo manual y sigue apoyando la depuración de datos casi todas las semanas, aunque requiere mantenimiento cuando cambia WhatsApp Web.",
         tech: ["Python", "Selenium", "PyAutoGUI", "Pandas", "OpenPyXL", "Flask", "BeautifulSoup"],
         status: "Funcional / Mantenimiento",
       },
       {
-        title: "Newmann — Agente personal de notas",
+        title: "Newmann — agente personal de notas",
         description:
           "Agente personal de notas basado en OpenClaw, autoalojado en un teléfono Android con Termux y accesible desde Telegram.",
         problem:
@@ -67,15 +67,15 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
     ],
     inDevelopment: [
       {
-        title: "Dashboard de Portafolio de Inversión",
+        title: "Panel de control del portafolio de inversión",
         description:
-          "Dashboard en Django para reemplazar control manual en Excel por una vista segmentada del portafolio compartido.",
+          "Panel de control en Django para reemplazar el control manual en Excel por una vista segmentada del portafolio de inversión compartido.",
         problem:
           "La app del bróker no segmentaba la información como se necesitaba y llevar movimientos, precios, dividendos y participaciones en Excel ya era ineficiente.",
         solution:
-          "Estoy construyendo un dashboard en Django donde cada participante ve solo su parte, mientras el sistema organiza movimientos, usuarios y lectura de extractos PDF.",
+          "Estoy construyendo un panel de control en Django donde cada participante puede ver solo su parte, mientras el sistema organiza movimientos, usuarios y la lectura de extractos PDF.",
         result:
-          "Sigue en construcción, pero ya orienta el paso desde control manual disperso hacia una plataforma más clara para revisar información y validar cuentas.",
+          "Aunque sigue en construcción, ya orienta la transición desde un control manual disperso hacia una plataforma más clara para revisar información y validar cuentas.",
         tech: ["Django", "PostgreSQL", "HTMX", "Tailwind CSS", "Celery", "Redis", "Chart.js"],
         status: "Beta / En desarrollo",
       },
@@ -95,7 +95,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         status: "Universitario / Simulación",
       },
       {
-        title: "Simulador de Parqueadero Inteligente",
+        title: "Simulador de estacionamiento inteligente",
         description:
           "Simulador académico de concurrencia para coordinar solicitudes de vehículos, capacidad y recursos compartidos.",
         problem:
@@ -112,7 +112,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
   en: {
     featured: [
       {
-        title: "SISBEN Indicators Automation",
+        title: "SISBÉN Indicators Automation",
         description:
           "Python scripts that turn request history into useful indicators for monthly operational follow-up.",
         problem:
