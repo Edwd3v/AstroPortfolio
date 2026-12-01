@@ -96,7 +96,7 @@ const alternateUrls = baseUrl
 
   <body class="bg-bg text-text font-body antialiased">
     <div class="ambient-background" aria-hidden="true">
-      <canvas class="neural-network" data-neural-network></canvas>
+      <div class="circuit-traces"></div>
       <div class="cursor-spotlight" data-cursor-spotlight></div>
     </div>
     <img
@@ -145,7 +145,6 @@ const alternateUrls = baseUrl
     <script>
       import { initLogoDecode } from "../scripts/logo-decode.js";
       import { initEmailCopy } from "../scripts/email-copy.js";
-      import { initNeuralNetwork } from "../scripts/neural-network.js";
       import { initSectionNavigation } from "../scripts/section-nav.js";
       import { initSpotlight } from "../scripts/spotlight.js";
 
@@ -177,7 +176,6 @@ const alternateUrls = baseUrl
 
         trackCleanup(initEmailCopy());
         trackCleanup(initSpotlight());
-        trackCleanup(initNeuralNetwork(document.querySelector("[data-neural-network]")));
         trackCleanup(initSectionNavigation());
       }
 
