@@ -44,10 +44,10 @@ export const localizedSite = {
     },
     siteConfig: {
       name: "Edwd3v",
-      role: "Estudiante de\ningeniería de software",
-      title: "Edwd3v | Ingeniería de software",
+      role: "Estudiante de\nIngeniería de sistemas",
+      title: "Edwd3v | Ingeniería de Sistemas",
       description:
-        "Portafolio de Edwd3v, estudiante de ingeniería de software enfocado en automatización de procesos y herramientas de datos con Python.",
+        "Portafolio de Edwd3v, estudiante de ingeniería de sistemas enfocado en Python, SQL, análisis de datos, automatización de procesos y desarrollo asistido por IA.",
       locale: "es_CO",
       htmlLang: "es",
       siteUrl: "" as string,
@@ -55,16 +55,16 @@ export const localizedSite = {
       identity: {
         shortName: "Edwd3v",
         fullName: "Edwd3v",
-        role: "Estudiante de ingeniería de software | Automatización de procesos y herramientas de datos con Python",
+        role: "Estudiante de ingeniería de sistemas | Automatización de procesos, análisis de datos y soluciones con Python y SQL",
         location: "Colombia",
         focus: [
-          "Automatización de procesos y herramientas de datos con Python",
-          "Desarrollo asistido por inteligencia artificial",
+          "Automatización de procesos y análisis de datos con Python y SQL",
+          "Desarrollo asistido por IA",
           "Bases de datos, Linux, terminal y flujos con Git/GitHub",
         ],
       },
       seo: {
-        defaultTitle: "Edwd3v | Ingeniería de software",
+        defaultTitle: "Edwd3v | Ingeniería de Sistemas",
         titleTemplate: "%s | Edwd3v",
         ogImage: "",
       },
@@ -83,7 +83,7 @@ export const localizedSite = {
         headline:
           "Construyo herramientas con Python para automatizar procesos y organizar datos.",
         summary:
-          "Soy estudiante de ingeniería de software y me enfoco en resolver necesidades operativas con soluciones prácticas para organizar información y dar seguimiento a procesos.",
+          "Soy estudiante de ingeniería de sistemas y me enfoco en organizar datos y automatizar procesos operativos con Python, SQL e IA aplicada.",
       },
       projects: {
         title: "Proyectos",
@@ -154,10 +154,10 @@ export const localizedSite = {
     },
     siteConfig: {
       name: "Edwd3v",
-      role: "Software Engineering\nStudent",
-      title: "Edwd3v | Software Engineering",
+      role: "Systems Engineering\nStudent",
+      title: "Edwd3v | Systems Engineering",
       description:
-        "Portfolio of Edwd3v, a software engineering student focused on process automation and Python data tools.",
+        "Portfolio of Edwd3v, a systems engineering student focused on Python, SQL, data analysis, workflow automation, and AI-assisted development.",
       locale: "en_US",
       htmlLang: "en",
       siteUrl: "" as string,
@@ -165,16 +165,16 @@ export const localizedSite = {
       identity: {
         shortName: "Edwd3v",
         fullName: "Edwd3v",
-        role: "Software Engineering Student | Process Automation and Python Data Tools",
+        role: "Systems Engineering Student | Python, SQL, Data Analysis, and Workflow Automation",
         location: "Colombia",
         focus: [
-          "Process automation and Python data tools",
+          "Workflow automation and data analysis with Python and SQL",
           "AI-assisted development",
           "Databases, Linux, terminal workflows, and Git/GitHub",
         ],
       },
       seo: {
-        defaultTitle: "Edwd3v | Software Engineering",
+        defaultTitle: "Edwd3v | Systems Engineering",
         titleTemplate: "%s | Edwd3v",
         ogImage: "",
       },
@@ -193,7 +193,7 @@ export const localizedSite = {
         headline:
           "I build Python tools to automate processes and organize data.",
         summary:
-          "I am a software engineering student focused on practical solutions that organize information and support operational workflows.",
+          "I am a systems engineering student focused on organizing data and automating operational workflows with Python, SQL, and applied AI.",
       },
       projects: {
         title: "Projects",

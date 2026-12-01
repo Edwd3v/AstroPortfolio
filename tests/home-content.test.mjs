@@ -26,9 +26,20 @@ function readBuiltCss() {
 test("Spanish home presents a focused technical profile and copy-email contact button", () => {
   const html = readHtml("es");
 
-  assert.match(html, /<title>Edwd3v \| Ingeniería de software<\/title>/);
-  assert.match(html, /estudiante de ingeniería de software/i);
+  assert.match(html, /<title>Edwd3v \| Ingeniería de Sistemas<\/title>/);
+  assert.match(html, /estudiante de ingeniería de sistemas/i);
+  assert.doesNotMatch(html, /estudiante de ingeniería de software/i);
+  assert.doesNotMatch(html, /Ingeniero de sistemas/i);
+  assert.ok(
+    html.includes(
+      'name="description" content="Portafolio de Edwd3v, estudiante de ingeniería de sistemas enfocado en Python, SQL, análisis de datos, automatización de procesos y desarrollo asistido por IA."',
+    ),
+  );
   assert.match(html, /Construyo herramientas con Python para automatizar procesos y organizar datos\./);
+  assert.match(
+    html,
+    /Soy estudiante de ingeniería de sistemas y me enfoco en organizar datos y automatizar procesos operativos con Python, SQL e IA aplicada\./,
+  );
   assert.match(html, /Entender el problema antes de elegir herramientas\./);
   assert.match(
     html,
@@ -51,8 +62,20 @@ test("Spanish home presents a focused technical profile and copy-email contact b
 test("English home presents a focused technical profile and copy-email contact button", () => {
   const html = readHtml("en");
 
-  assert.match(html, /software engineering student/i);
+  assert.match(html, /<title>Edwd3v \| Systems Engineering<\/title>/);
+  assert.match(html, /systems engineering student/i);
+  assert.doesNotMatch(html, /software engineering student/i);
+  assert.doesNotMatch(html, /\bSystems Engineer\b/i);
+  assert.ok(
+    html.includes(
+      'name="description" content="Portfolio of Edwd3v, a systems engineering student focused on Python, SQL, data analysis, workflow automation, and AI-assisted development."',
+    ),
+  );
   assert.match(html, /I build Python tools to automate processes and organize data\./);
+  assert.match(
+    html,
+    /I am a systems engineering student focused on organizing data and automating operational workflows with Python, SQL, and applied AI\./,
+  );
   assert.match(html, /Understand the problem before choosing tools\./);
   assert.match(
     html,
@@ -70,19 +93,19 @@ test("localized sidebar roles preserve their line breaks on home and project pag
   const pages = [
     {
       html: readHtml("es"),
-      role: "ESTUDIANTE DE\nINGENIERÍA DE SOFTWARE",
+      role: "ESTUDIANTE DE\nINGENIERÍA DE SISTEMAS",
     },
     {
       html: readHtml("en"),
-      role: "SOFTWARE ENGINEERING\nSTUDENT",
+      role: "SYSTEMS ENGINEERING\nSTUDENT",
     },
     {
       html: readFileSync(resolve(root, "dist/es/proyectos/index.html"), "utf8"),
-      role: "ESTUDIANTE DE\nINGENIERÍA DE SOFTWARE",
+      role: "ESTUDIANTE DE\nINGENIERÍA DE SISTEMAS",
     },
     {
       html: readFileSync(resolve(root, "dist/en/projects/index.html"), "utf8"),
-      role: "SOFTWARE ENGINEERING\nSTUDENT",
+      role: "SYSTEMS ENGINEERING\nSTUDENT",
     },
   ];
 
