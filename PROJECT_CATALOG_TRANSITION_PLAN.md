@@ -1,6 +1,6 @@
 # Project Catalog Transition Plan
 
-**Status:** Planning only. No implementation is authorized by this document.
+**Status:** Closed by owner decision on 2026-11-30. Browser-only checks were waived and not performed; their visual and interactive outcomes remain unverified.
 **Goal:** Align the catalog header, remove its duplicate divider, and make navigation feel continuous without replacing Astro `ClientRouter`.
 
 ## Constraints
@@ -48,7 +48,7 @@
 **File:** `src/layouts/BaseLayout.astro`
 
 - Keep `ClientRouter` and the root-level setting that prevents a full-page shell transition.
-- Change only the `#main` transition to Astro's built-in `slide`, starting at the current short duration (180 ms).
+- Change only the `#main` transition to Astro's built-in `slide`, using the selected duration of 280 ms.
 - Let Astro reverse the slide automatically for browser back navigation.
 - Do not persist or animate the route-aware header and navigation as if they were static.
 
@@ -69,19 +69,14 @@
 
 **Files:** `src/layouts/BaseLayout.astro`, `src/components/layout/Sidebar.astro`, `src/styles/global.css`, `tests/project-cards.test.mjs`, and any focused tests needed for the transition lifecycle
 
-- Verify both locales and direct loads of `/es/proyectos/` and `/en/projects/`.
-- Verify the CTA, back link, browser back/forward, page title, header/sidebar links, and language switch after navigation.
-- Check desktop and mobile layouts, including the catalog header alignment and single divider.
-- After the initial brand animation settles, switch repeatedly between `/en/` and `/es/`; confirm the sidebar logo and name do not visibly shrink, grow, or shift, and the persisted logo decoder does not restart.
-- At catalog widths where the decorative watermarks are visible (48rem and wider), confirm the right-side vertical marks do not overlap. If they do, make only the smallest watermark-specific correction; do not change global layout spacing.
-- Tab through the page and confirm visible focus on both navigation links.
-- Emulate `prefers-reduced-motion: reduce` and confirm the transition is suppressed.
+- **Browser-only checks waived by the owner on 2026-11-30; not performed because browser tooling is unavailable and will not be installed:** verify both locales and direct loads of `/es/proyectos/` and `/en/projects/`; navigation, browser history, page title, and language switch; desktop/mobile layout and watermark overlap; brand stability across locale changes; keyboard focus; and reduced-motion behavior.
 - Run `npm run build`, `node --test tests/project-cards.test.mjs`, `npm run test:ci`, `npm run typecheck`, and `git diff --check`. (`npm run test:ci` includes a build.)
 
-**Acceptance:** All automated checks pass, and browser checks confirm the listed route, stable brand sizing across locale changes, non-overlapping watermarks, visual, history, focus, and reduced-motion behavior.
+**Acceptance:** Automated checks passed. Browser-only checks were waived by the owner; those visual and interactive outcomes remain unverified and are accepted as residual risk for closing this plan.
 
 ## Known validation notes
 
 - On 2026-11-30, the site owner confirmed that the existing SISBÉN and WhatsApp operational descriptions may remain public as written and provided the LinkedIn profile URL `https://www.linkedin.com/in/edwd3v/`.
 - A prior desktop measurement found horizontal overflow from the decorative `.brand-watermark` images. Phase 6 now covers vertical watermark overlap; horizontal overflow remains separate unless the same minimal correction must address it or it is separately authorized.
-- The current native RDD assessment is blocked on an intended-untracked selection schema not exposed by the installed CLI. Do not treat that review as passed or bypass it when implementation is later authorized.
+- On 2026-11-30, the owner selected 280 ms for the catalog slide, matching the implementation and focused test.
+- A prior native RDD assessment was blocked because the installed CLI did not expose the intended-untracked selection schema. That result is not a pass; any later candidate must follow its own native assessment status.
