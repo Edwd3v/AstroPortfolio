@@ -67,20 +67,21 @@
 
 ### 6. Verify behavior and accessibility
 
-**Files:** `tests/project-cards.test.mjs` and any focused tests needed for the transition lifecycle
+**Files:** `src/layouts/BaseLayout.astro`, `src/components/layout/Sidebar.astro`, `src/styles/global.css`, `tests/project-cards.test.mjs`, and any focused tests needed for the transition lifecycle
 
 - Verify both locales and direct loads of `/es/proyectos/` and `/en/projects/`.
 - Verify the CTA, back link, browser back/forward, page title, header/sidebar links, and language switch after navigation.
 - Check desktop and mobile layouts, including the catalog header alignment and single divider.
+- After the initial brand animation settles, switch repeatedly between `/en/` and `/es/`; confirm the sidebar logo and name do not visibly shrink, grow, or shift, and the persisted logo decoder does not restart.
+- At catalog widths where the decorative watermarks are visible (48rem and wider), confirm the right-side vertical marks do not overlap. If they do, make only the smallest watermark-specific correction; do not change global layout spacing.
 - Tab through the page and confirm visible focus on both navigation links.
 - Emulate `prefers-reduced-motion: reduce` and confirm the transition is suppressed.
-- Check that the brand decoder does not restart for persisted elements.
 - Run `npm run build`, `node --test tests/project-cards.test.mjs`, `npm run test:ci`, `npm run typecheck`, and `git diff --check`. (`npm run test:ci` includes a build.)
 
-**Acceptance:** All automated checks pass, and browser checks confirm the listed route, visual, history, focus, and reduced-motion behavior.
+**Acceptance:** All automated checks pass, and browser checks confirm the listed route, stable brand sizing across locale changes, non-overlapping watermarks, visual, history, focus, and reduced-motion behavior.
 
 ## Known validation notes
 
 - On 2026-11-30, the site owner confirmed that the existing SISBÉN and WhatsApp operational descriptions may remain public as written and provided the LinkedIn profile URL `https://www.linkedin.com/in/edwd3v/`.
-- A prior desktop measurement found existing horizontal overflow from the decorative `.brand-watermark` images. Keep it separate from this catalog change unless separately authorized.
+- A prior desktop measurement found horizontal overflow from the decorative `.brand-watermark` images. Phase 6 now covers vertical watermark overlap; horizontal overflow remains separate unless the same minimal correction must address it or it is separately authorized.
 - The current native RDD assessment is blocked on an intended-untracked selection schema not exposed by the installed CLI. Do not treat that review as passed or bypass it when implementation is later authorized.
