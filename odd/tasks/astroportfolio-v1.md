@@ -906,7 +906,7 @@ La implementación se considera completada cuando:
 
 ## Tasks
 
-- T1 — S1 — inline — done — Consolidate operational plan documents in `odd/tasks/`, refresh the current project status, update README and path references, and preserve OpenSpec archives — commit: pending.
+- T1 — S1 — inline — done — Consolidate operational plan documents in `odd/tasks/`, refresh the current project status, update README and path references, and preserve OpenSpec archives — commit: `a99c56a`.
 - T2 — S2 — inline when implementation is authorized — partial — Fase 1: professional identity; current copy identifies the academic degree as Software Engineering, while the requested Systems Engineering wording remains pending — commit: pending.
 - T3 — S2 — inline when implementation is authorized — partial — Fase 2: localized SEO titles/descriptions, canonical URLs, and reciprocal hreflang; base layout exists, but `siteUrl` is empty and final metadata is not configured — commit: pending.
 - T4 — S2 — inline when implementation is authorized — partial — Fase 3: social image/tags, sitemap, robots strategy, and JSON-LD; some social tags exist, but the image is empty and sitemap/robots/JSON-LD were not found in the inspected source — commit: pending.
@@ -936,3 +936,5 @@ L8. This task tracks the six user-provided phases only; no source-code phase, re
 L9. On 2026-12-01, the operational root plans were moved under `odd/tasks/`; the old implementation checklist is explicitly historical, the catalog plan remains marked closed, README and repository references point to the current ODD task, and OpenSpec archives remain unchanged. No source code was modified.
 
 L10. User asked (verbatim): "Elije la mas adecuada, simple y rapida." Selected `stacked-to-main` as the simpler route when slices can land independently. The user authorized commit and push to `origin` using GitHub CLI authentication, but did not request PR creation.
+
+L11. Commit `a99c56a docs: consolidate AstroPortfolio project plans` contains the consolidation and six-phase tracking plan. The commit-time GGA hook found no matching staged source files; the prior `npm run test:ci` and `npm run typecheck` results remain the applicable automated checks, and `git diff --check` passed for this documentation diff.
