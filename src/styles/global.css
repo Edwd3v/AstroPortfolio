@@ -7,6 +7,8 @@
 }
 
 html {
+  /* Make the reviewed 90% browser-zoom appearance the default site scale. */
+  zoom: 90%;
   scroll-behavior: smooth;
 }
 
