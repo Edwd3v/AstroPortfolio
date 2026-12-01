@@ -75,7 +75,7 @@ body::before {
   z-index: 1;
   width: 100%;
   height: 100%;
-  background-image: url("/circuit-traces.svg");
+  background-image: var(--circuit-traces-image);
   background-position: center;
   background-size: cover;
   opacity: 0.52;

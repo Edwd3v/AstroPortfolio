@@ -1,5 +1,6 @@
 ---
 import { defaultLocale, type Locale } from "../../config/site";
+import { sitePath } from "../../config/paths";
 
 type Props = {
   class?: string;
@@ -12,11 +13,11 @@ const isSpanish = locale === "es";
 const targetHref =
   page === "projects"
     ? isSpanish
-      ? "/en/projects/"
-      : "/es/proyectos/"
+      ? sitePath("en/projects/")
+      : sitePath("es/proyectos/")
     : isSpanish
-      ? "/en/"
-      : "/es/";
+      ? sitePath("en/")
+      : sitePath("es/");
 const spanishState = isSpanish ? "is-active" : "is-idle";
 const englishState = isSpanish ? "is-idle" : "is-active";
 const spanishLabel = "ES";

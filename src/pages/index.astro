@@ -1,9 +1,12 @@
 ---
-const defaultPath = "/es/";
+import { sitePath } from "../config/paths";
+
+const defaultPath = sitePath("es/");
+const englishPath = sitePath("en/");
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-es-path={defaultPath} data-en-path={englishPath}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -12,17 +15,23 @@ const defaultPath = "/es/";
     <title>Edwd3v | Redirecting</title>
     <script is:inline>
       const language = navigator.language || navigator.userLanguage || "es";
-      const target = language.toLowerCase().startsWith("en") ? "/en/" : "/es/";
-      window.location.replace(target);
+      const root = document.documentElement;
+      const target = language.toLowerCase().startsWith("en")
+        ? root.dataset.enPath
+        : root.dataset.esPath;
+
+      if (target) {
+        window.location.replace(target);
+      }
     </script>
   </head>
   <body>
     <main>
       <p>
         Redirigiendo al portafolio de Edwd3v.
-        <a href="/es/">Español</a>
+        <a href={defaultPath}>Español</a>
         ·
-        <a href="/en/">English</a>
+        <a href={englishPath}>English</a>
       </p>
     </main>
   </body>

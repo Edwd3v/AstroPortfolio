@@ -18,7 +18,8 @@ function readCssBundle(html) {
 
   assert.ok(match, "Expected built HTML to reference a CSS bundle");
 
-  const bundledCss = readFileSync(resolve(root, `dist${match[1]}`), "utf8");
+  const assetPath = match[1].replace(/^\/AstroPortfolio\//, "");
+  const bundledCss = readFileSync(resolve(root, "dist", assetPath), "utf8");
   const inlineCss = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)]
     .map(([, css]) => css)
     .join("\n");
@@ -275,9 +276,9 @@ test("Spanish project catalog renders localized groups and contextual navigation
     assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
     assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
   }
-  assert.equal([...html.matchAll(/href="\/es\/#projects"/g)].length, 1);
-  assert.match(html, /href="\/es\/#top"/);
-  assert.match(html, /href="\/en\/projects\/"/);
+  assert.equal([...html.matchAll(/href="\/AstroPortfolio\/es\/#projects"/g)].length, 1);
+  assert.match(html, /href="\/AstroPortfolio\/es\/#top"/);
+  assert.match(html, /href="\/AstroPortfolio\/en\/projects\/"/);
   assert.doesNotMatch(html, /href="\/es\/#(?:about|contact)"/);
 });
 
@@ -300,15 +301,21 @@ test("English project catalog renders six projects with localized section naviga
     assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
     assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
   }
-  assert.equal([...html.matchAll(/href="\/en\/#projects"/g)].length, 1);
-  assert.match(html, /href="\/en\/#top"/);
-  assert.match(html, /href="\/es\/proyectos\/"/);
+  assert.equal([...html.matchAll(/href="\/AstroPortfolio\/en\/#projects"/g)].length, 1);
+  assert.match(html, /href="\/AstroPortfolio\/en\/#top"/);
+  assert.match(html, /href="\/AstroPortfolio\/es\/proyectos\/"/);
   assert.doesNotMatch(html, /href="\/en\/#(?:about|contact)"/);
 });
 
 test("home project sections link to their localized project catalogs", () => {
-  assert.match(readHtml("es"), /href="\/es\/proyectos\/"[^>]*>[\s\S]*?Ver todos los proyectos/);
-  assert.match(readHtml("en"), /href="\/en\/projects\/"[^>]*>[\s\S]*?View all projects/);
+  assert.match(
+    readHtml("es"),
+    /href="\/AstroPortfolio\/es\/proyectos\/"[^>]*>[\s\S]*?Ver todos los proyectos/,
+  );
+  assert.match(
+    readHtml("en"),
+    /href="\/AstroPortfolio\/en\/projects\/"[^>]*>[\s\S]*?View all projects/,
+  );
 });
 
 test("catalog starts with its featured section instead of a separate page-title block", () => {
@@ -385,13 +392,13 @@ test("localized project catalog entry links have clear hit areas and no return l
   for (const [locale, catalogPath, ctaLabel, intro] of [
     [
       "es",
-      "/es/proyectos/",
+      "/AstroPortfolio/es/proyectos/",
       "Ver todos los proyectos",
       "Proyectos destacados, en desarrollo y universitarios.",
     ],
     [
       "en",
-      "/en/projects/",
+      "/AstroPortfolio/en/projects/",
       "View all projects",
       "Featured, in-development, and university projects.",
     ],
@@ -413,7 +420,10 @@ test("localized project catalog entry links have clear hit areas and no return l
 test("catalog returns home through a restrained language-switch-style arrow", () => {
   for (const [locale, page] of [["es", "proyectos"], ["en", "projects"]]) {
     const html = readHtml(locale, page);
-    const returnLink = getAnchorByHref(html, `/${locale}/#projects`);
+    const returnLink = getAnchorByHref(
+      html,
+      `/AstroPortfolio/${locale}/#projects`,
+    );
     const featuredSection = html.match(/<section\b[^>]*id="featured-projects"[^>]*>/)?.[0] ?? "";
     const returnClass = getClassName(returnLink);
     const arrowClass = returnLink.match(/<svg\b[^>]*class="([^"]*)"/)?.[1] ?? "";

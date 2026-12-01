@@ -6,6 +6,7 @@ import {
   projectCatalogSectionIds,
   type Locale,
 } from "../../config/site";
+import { sitePath } from "../../config/paths";
 
 type Props = {
   locale?: Locale;
@@ -25,7 +26,7 @@ const catalogNavItems = [
 const headerNavItems = isProjectCatalog
   ? catalogNavItems
   : navItems;
-const homeHref = isProjectCatalog ? `/${locale}/#top` : "#top";
+const homeHref = isProjectCatalog ? sitePath(`${locale}/#top`) : "#top";
 ---
 
 <header class="sticky top-0 z-50 md:hidden">

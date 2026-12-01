@@ -5,6 +5,7 @@ import {
   projectCatalogSectionIds,
   type Locale,
 } from "../../config/site";
+import { sitePath } from "../../config/paths";
 import { localizedProjects } from "../../data/projects";
 
 type Props = {
@@ -37,7 +38,7 @@ const groups = [
 <div class="mx-auto max-w-6xl pb-20">
   <div class="mb-6">
     <a
-      href={`/${locale}/#projects`}
+      href={sitePath(`${locale}/#projects`)}
       aria-label={homeLabel}
       class="group inline-flex h-10 w-10 items-center justify-center rounded-md border border-text/15 bg-bg/40 text-text/75 transition-colors duration-200 hover:border-accent/35 hover:text-text focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent/70 focus-visible:outline-offset-[3px]"
     >

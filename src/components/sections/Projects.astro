@@ -1,6 +1,7 @@
 ---
 import ProjectCard from "../ui/ProjectCard.astro";
 import { siteConfig, type SiteConfig } from "../../config/site";
+import { sitePath } from "../../config/paths";
 import { localizedProjects, type ProjectLocale } from "../../data/projects";
 
 type Props = {
@@ -11,7 +12,9 @@ type Props = {
 const { config = siteConfig, locale = "es" } = Astro.props as Props;
 const projects = localizedProjects[locale].featured;
 const hasProjects = projects.length > 0;
-const catalogHref = locale === "es" ? "/es/proyectos/" : "/en/projects/";
+const catalogHref = sitePath(
+  locale === "es" ? "es/proyectos/" : "en/projects/",
+);
 ---
 
 <section id="projects" class="border-t border-text/10 pt-16 md:pt-20">

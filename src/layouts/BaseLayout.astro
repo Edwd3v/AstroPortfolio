@@ -4,6 +4,7 @@ import Header from "../components/layout/Header.astro";
 import Sidebar from "../components/layout/Sidebar.astro";
 import brandVertical from "../assets/brand/edwd3v-vertical.png";
 import { defaultLocale, localizedSite, type Locale } from "../config/site";
+import { sitePath } from "../config/paths";
 import "../styles/global.css";
 
 type Props = {
@@ -32,8 +33,16 @@ const socialImageUrl =
       : `${baseUrl}${ogImage}`
     : "";
 const alternatePaths = isProjectCatalog
-  ? { es: "/es/proyectos/", en: "/en/projects/", default: "/es/proyectos/" }
-  : { es: "/es/", en: "/en/", default: "/es/" };
+  ? {
+      es: sitePath("es/proyectos/"),
+      en: sitePath("en/projects/"),
+      default: sitePath("es/proyectos/"),
+    }
+  : {
+      es: sitePath("es/"),
+      en: sitePath("en/"),
+      default: sitePath("es/"),
+    };
 const alternateUrls = baseUrl
   ? {
       es: `${baseUrl}${alternatePaths.es}`,
@@ -41,6 +50,7 @@ const alternateUrls = baseUrl
       default: `${baseUrl}${alternatePaths.default}`,
     }
   : null;
+const circuitTracesUrl = sitePath("circuit-traces.svg");
 ---
 
 <!doctype html>
@@ -66,8 +76,8 @@ const alternateUrls = baseUrl
     {siteUrl && <meta property="og:url" content={canonicalUrl} />}
     {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
     {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href={sitePath("favicon.svg")} />
+    <link rel="icon" href={sitePath("favicon.ico")} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,7 +106,10 @@ const alternateUrls = baseUrl
 
   <body class="bg-bg text-text font-body antialiased">
     <div class="ambient-background" aria-hidden="true">
-      <div class="circuit-traces"></div>
+      <div
+        class="circuit-traces"
+        style={`--circuit-traces-image: url("${circuitTracesUrl}")`}
+      ></div>
       <div class="cursor-spotlight" data-cursor-spotlight></div>
     </div>
     <img

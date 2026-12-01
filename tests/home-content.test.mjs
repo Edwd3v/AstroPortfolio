@@ -120,3 +120,55 @@ test("both locales link to the confirmed LinkedIn profile and retain GitHub", ()
     assert.match(html, /href="https:\/\/github\.com\/Edwd3v"/);
   }
 });
+
+test("GitHub Pages routes and public assets include the project base path", () => {
+  const rootHtml = readFileSync(resolve(root, "dist/index.html"), "utf8");
+  const spanishHome = readHtml("es");
+  const englishHome = readHtml("en");
+  const spanishCatalog = readFileSync(
+    resolve(root, "dist/es/proyectos/index.html"),
+    "utf8",
+  );
+  const englishCatalog = readFileSync(
+    resolve(root, "dist/en/projects/index.html"),
+    "utf8",
+  );
+  const css = readBuiltCss();
+
+  assert.match(rootHtml, /\/AstroPortfolio\/es\//);
+  assert.match(rootHtml, /\/AstroPortfolio\/en\//);
+  assert.match(spanishHome, /href="\/AstroPortfolio\/en\/"/);
+  assert.match(spanishHome, /href="\/AstroPortfolio\/es\/proyectos\/"/);
+  assert.match(englishHome, /href="\/AstroPortfolio\/es\/"/);
+  assert.match(englishHome, /href="\/AstroPortfolio\/en\/projects\/"/);
+  assert.match(spanishCatalog, /href="\/AstroPortfolio\/es\/#projects"/);
+  assert.match(englishCatalog, /href="\/AstroPortfolio\/en\/#projects"/);
+
+  for (const html of [spanishHome, englishHome, spanishCatalog, englishCatalog]) {
+    assert.match(html, /href="\/AstroPortfolio\/favicon\.svg"/);
+    assert.match(html, /href="\/AstroPortfolio\/favicon\.ico"/);
+  }
+
+  assert.match(spanishHome, /\/AstroPortfolio\/circuit-traces\.svg/);
+  assert.match(css, /background-image:\s*var\(--circuit-traces-image\)/);
+});
+
+test("GitHub Pages workflow deploys only main with scoped write permissions", () => {
+  const workflow = readFileSync(
+    resolve(root, ".github/workflows/deploy.yml"),
+    "utf8",
+  );
+  const buildJob = workflow.match(/  build:\n([\s\S]*?)\n  deploy:/)?.[1] ?? "";
+  const deployJob = workflow.match(/  deploy:\n([\s\S]*)$/)?.[1] ?? "";
+
+  assert.match(
+    deployJob,
+    /if:\s*\$\{\{\s*github\.ref\s*==\s*'refs\/heads\/main'\s*\}\}/,
+  );
+  assert.match(workflow, /^permissions:\n  contents: read$/m);
+  assert.doesNotMatch(buildJob, /pages:\s*write|id-token:\s*write/);
+  assert.match(
+    deployJob,
+    /permissions:\n\s+pages: write\n\s+id-token: write/,
+  );
+});
