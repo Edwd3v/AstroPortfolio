@@ -47,24 +47,24 @@ const contactIcons = {
           data-copy-email-success={config.contact.copiedEmailLabel}
           aria-describedby="contact-copy-status"
           aria-label={config.contact.copyEmailLabel}
-          class="group relative inline-flex h-12 min-w-12 items-center gap-1.5 rounded-xl border border-accent/30 bg-bg pl-3.5 pr-2 text-text transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg group-data-[copied]:border-accent/70"
+          class="group relative inline-flex h-12 min-w-12 items-center gap-1.5 rounded-xl border border-accent/30 bg-bg pl-3.5 pr-2 text-text transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
-          <span class="relative inline-flex shrink-0">
+          <span data-copy-icon class="relative inline-flex shrink-0">
             <svg aria-hidden="true" class="h-5 w-5" viewBox={contactIcons.envelope.viewBox} fill="currentColor">
               <path d={contactIcons.envelope.path}></path>
             </svg>
             <span
               data-copy-badge
-              class="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-accent text-[7px] font-bold leading-none text-bg transition-transform duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)] group-data-[copied]:scale-0 group-data-[copied]:rotate-45"
+              class="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-accent text-[7px] font-bold leading-none text-bg"
             >
               +
             </span>
           </span>
           <span
             data-copy-feedback
-            class="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width] duration-200 delay-100 ease-out group-data-[copied]:max-w-40"
+            class="overflow-hidden whitespace-nowrap"
           >
-            <span class="block translate-x-1.5 text-xs font-medium text-accent opacity-0 transition-all duration-200 delay-150 ease-out group-data-[copied]:translate-x-0 group-data-[copied]:opacity-100">
+            <span class="block text-xs font-medium text-accent">
               {config.contact.copiedEmailLabel}
             </span>
           </span>
@@ -75,6 +75,7 @@ const contactIcons = {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-contact-social-link
             aria-label={link.label === "GitHub" ? config.contact.githubLabel : config.contact.linkedInLabel}
             class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-text/15 text-text/85 transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-text/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
@@ -99,3 +100,112 @@ const contactIcons = {
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes copy-email-icon-decode {
+    0%,
+    100% {
+      filter: none;
+      transform: translateX(0) scale(1);
+    }
+
+    18% {
+      filter:
+        drop-shadow(-0.14em 0 rgb(108 196 199 / 0.9))
+        drop-shadow(0.14em 0 rgb(255 92 205 / 0.75))
+        drop-shadow(0 0 0.75rem rgb(108 196 199 / 0.5));
+      transform: translateX(-1px) skewX(-6deg);
+    }
+
+    42% {
+      filter:
+        drop-shadow(0.12em 0 rgb(139 167 255 / 0.8))
+        drop-shadow(-0.1em 0 rgb(255 92 205 / 0.65))
+        drop-shadow(0 0 0.8rem rgb(255 92 205 / 0.42));
+      transform: translateX(1px) skewX(5deg);
+    }
+
+    68% {
+      filter: drop-shadow(0 0 0.4rem rgb(108 196 199 / 0.34));
+      transform: translateX(0) scale(1.05);
+    }
+  }
+
+  @keyframes copy-email-confirm {
+    0% {
+      opacity: 0.65;
+      transform: scale(0.55) rotate(-28deg);
+    }
+
+    58% {
+      opacity: 1;
+      transform: scale(1.18) rotate(8deg);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  [data-copy-feedback] {
+    max-width: 0;
+    transition: max-width 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-copy-email-button][data-copied] [data-copy-feedback] {
+    max-width: 10rem;
+    transition-duration: 200ms;
+    transition-delay: 30ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-copy-feedback] > span {
+    opacity: 0;
+    transform: translateX(0.25rem);
+    transition:
+      opacity 350ms ease-in-out,
+      transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-copy-email-button][data-copied] [data-copy-feedback] > span {
+    opacity: 1;
+    transform: translateX(0);
+    transition-duration: 160ms;
+    transition-delay: 45ms;
+  }
+
+  [data-copy-email-button][data-copied] [data-copy-icon] {
+    animation: copy-email-icon-decode 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-copy-email-button]:hover [data-copy-icon] > svg,
+  [data-copy-email-button]:focus-visible [data-copy-icon] > svg {
+    animation: copy-email-icon-decode 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-contact-social-link]:hover svg,
+  [data-contact-social-link]:focus-visible svg {
+    animation: copy-email-icon-decode 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-copy-email-button][data-copied] [data-copy-badge] {
+    animation: copy-email-confirm 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-copy-email-button] [data-copy-icon],
+    [data-copy-email-button] [data-copy-badge],
+    [data-copy-email-button] [data-copy-feedback] > span,
+    [data-copy-email-button] [data-copy-icon] > svg,
+    [data-contact-social-link] svg {
+      animation: none;
+    }
+
+    [data-copy-feedback],
+    [data-copy-feedback] > span,
+    [data-copy-email-button] {
+      transition: none;
+    }
+  }
+</style>

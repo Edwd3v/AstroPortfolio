@@ -49,13 +49,11 @@ export function initEmailCopy(doc = document, win = window) {
     const statusId = button.getAttribute("aria-describedby");
     const statusElement = statusId ? doc.getElementById(statusId) : null;
     const badge = button.querySelector("[data-copy-badge]");
-    const feedback = button.querySelector("[data-copy-feedback]");
     let resetTimer = 0;
     let swapTimer = 0;
 
     const resetStatus = () => {
       if (badge) badge.textContent = "+";
-      if (feedback) feedback.textContent = "";
       if (statusElement) statusElement.textContent = "";
       delete button.dataset.copied;
     };
@@ -80,7 +78,6 @@ export function initEmailCopy(doc = document, win = window) {
         if (badge) badge.textContent = "+";
       }
 
-      if (feedback) feedback.textContent = copied ? successLabel : "";
       if (statusElement) statusElement.textContent = copied ? successLabel : "";
 
       if (resetTimer) {
