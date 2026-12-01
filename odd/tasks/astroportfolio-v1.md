@@ -1,7 +1,7 @@
 # AstroPortfolio v1 implementation
 
 Objective: Track the approved AstroPortfolio implementation plan and verified status under `odd/tasks/`, including each phase the user explicitly authorizes for implementation.
-Branch: `main` (Phase 1 changes uncommitted) | Delivery strategy: `ask-on-risk` (forecast ~975 authored lines); chain strategy: `stacked-to-main` (selected for the simpler independent-slice path; no PR creation authorized).
+Branch: `main` (Phase 1 implementation committed as `647f043`) | Delivery strategy: `ask-on-risk` (forecast ~975 authored lines); chain strategy: `stacked-to-main` (selected for the simpler independent-slice path; no PR creation authorized).
 Test runner: `npm run test:ci`; `npm run typecheck`.
 
 ## Specs
@@ -907,7 +907,7 @@ La implementación se considera completada cuando:
 ## Tasks
 
 - T1 — S1 — inline — done — Consolidate operational plan documents in `odd/tasks/`, refresh the current project status, update README and path references, and preserve OpenSpec archives — commit: `a99c56a`.
-- T2 — S2 — inline when implementation is authorized — partial — Fase 1: bilingual academic role, profile copy, and keyword emphasis implemented; automated checks pass, while visual overflow validation remains pending under T6 — commit: pending.
+- T2 — S2 — inline when implementation is authorized — partial — Fase 1: bilingual academic role, profile copy, and keyword emphasis implemented; automated checks pass, while visual overflow validation remains pending under T6 — commit: `647f043`.
 - T3 — S2 — inline when implementation is authorized — partial — Fase 2: localized SEO titles/descriptions, canonical URLs, and reciprocal hreflang; base layout exists, but `siteUrl` is empty and final metadata is not configured — commit: pending.
 - T4 — S2 — inline when implementation is authorized — partial — Fase 3: social image/tags, sitemap, robots strategy, and JSON-LD; some social tags exist, but the image is empty and sitemap/robots/JSON-LD were not found in the inspected source — commit: pending.
 - T5 — S2 — inline when implementation is authorized — partial — Fase 4: add the personal-project category and AstroPortfolio while preserving the existing three featured projects; current collections have `featured`, `inDevelopment`, and `academic`, with no `personal` category — commit: pending.
@@ -944,3 +944,5 @@ L12. On 2026-12-01, the consolidation branch was fast-forwarded into local `main
 L13. User request (verbatim): "Empecemos con la Fase 1". This authorizes implementation of Phase 1 only; later phases remain unstarted.
 
 L14. Phase 1 copy was updated on 2026-12-01 in `src/config/site.ts` for both locales, and `tests/home-content.test.mjs` now checks the academic degree, metadata description, keywords, and sidebar line breaks. The focused test first failed against the old copy, then passed after the update. `npm run test:ci`, `npm run typecheck` (0 errors, warnings, or hints), and `git diff --check` passed. No project-specific SQL/AI claims were added because the existing project descriptions do not support them; JSON-LD remains part of Phase 3. Visual overflow validation is still pending under T6, so T2 remains partial. The RDD assessment was medium with `review_due: false` (`under_budget`); no review lifecycle was started.
+
+L15. Phase 1 implementation was committed locally as `647f043` (`fix: align academic identity across locales`) after the user requested a commit and push; visual overflow validation remains pending.
