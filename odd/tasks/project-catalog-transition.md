@@ -1,4 +1,4 @@
-# Project Catalog Transition Plan
+# Project Catalog Transition (Closed)
 
 **Status:** Closed by owner decision on 2026-11-30. Browser-only checks were waived and not performed; their visual and interactive outcomes remain unverified.
 **Goal:** Align the catalog header, remove its duplicate divider, and make navigation feel continuous without replacing Astro `ClientRouter`.

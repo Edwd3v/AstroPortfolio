@@ -1,4 +1,7 @@
-# Checklist de abordaje para consolidar la v1
+# Histórico: checklist de abordaje para consolidar la v1
+
+> Archivo histórico trasladado desde la raíz el 2026-12-01.
+> El seguimiento vigente está en `odd/tasks/astroportfolio-v1.md`; los checkboxes siguientes conservan el estado de este plan y no representan el estado actual del proyecto.
 
 Este archivo convierte el plan general en una lista de trabajo concreta para cerrar la v1 del portafolio sin tocar la arquitectura más de lo necesario.
 

@@ -21,7 +21,8 @@ El proyecto funciona como una base estática, bilingüe y mantenible para presen
 - Proyectos reales cargados en `src/data/projects.ts` con contenido localizado.
 - Layout base con metadatos SEO locales, Open Graph/Twitter base y soporte preparado para canonical/hreflang cuando exista `siteUrl`.
 - Selector ES/EN implementado sin JavaScript de cliente.
-- Pendientes de despliegue: `siteUrl`, canonical definitivo, `og:url`, imagen OG final y revisión pública de enlaces de proyectos.
+- GitHub Pages está configurado y la tarea ODD registra el despliegue y la verificación de rutas públicas.
+- Siguen pendientes `siteUrl`, canonical, `og:url`, imagen OG final y la revisión pública de enlaces de proyectos.
 
 ## Stack
 
@@ -48,7 +49,13 @@ El proyecto funciona como una base estática, bilingüe y mantenible para presen
 │   │   └── index.astro
 │   └── styles/
 ├── AGENTS.md
-├── IMPLEMENTATION_PLAN.md
+├── odd/
+│   └── tasks/
+│       ├── astroportfolio-v1.md
+│       ├── github-pages-deployment.md
+│       ├── gga-review-integration.md
+│       ├── portfolio-v1-history.md
+│       └── project-catalog-transition.md
 ├── astro.config.mjs
 ├── tailwind.config.mjs
 └── package.json
@@ -66,7 +73,8 @@ El proyecto funciona como una base estática, bilingüe y mantenible para presen
 - `src/components/ui/LanguageSwitch.astro`: selector ES/EN.
 - `src/components/ui/ProjectCard.astro`: presentación reutilizable de proyectos.
 - `src/styles/global.css`: estilos globales mínimos.
-- `IMPLEMENTATION_PLAN.md`: checklist de consolidación y fases pendientes.
+- `odd/tasks/astroportfolio-v1.md`: plan vigente y estado verificado de la v1.
+- `odd/tasks/`: registro ODD de tareas vigentes, completadas, bloqueadas e históricas.
 - `AGENTS.md`: reglas de trabajo y límites de cambio para Codex.
 
 ## Comandos
@@ -97,15 +105,16 @@ http://localhost:4321/es/
 http://localhost:4321/en/
 ```
 
-## Pendientes antes de despliegue
+## Pendientes de SEO y publicación
 
-- Definir plataforma de despliegue y URL final o temporal.
-- Completar `siteUrl` en `src/config/site.ts`.
-- Activar canonical, `og:url` y `hreflang` con URLs absolutas reales.
-- Crear o agregar imagen OG final en `public/`.
-- Revisar preview social de la URL publicada.
+- El despliegue de GitHub Pages ya no está pendiente como plataforma; su tarea registra la publicación y verificación de rutas.
+- Decidir y configurar `siteUrl` en `src/config/site.ts`; hasta entonces no se publican canonical, `og:url` ni `hreflang` absolutos.
+- Crear la imagen OG final en `public/` y completar los metadatos sociales.
+- Implementar y validar sitemap, estrategia de rastreo y datos estructurados según el plan ODD.
+- Revisar la vista previa social después del despliegue de los metadatos.
 - Decidir qué demos, repositorios o enlaces externos de proyectos se harán públicos.
 - Verificar que no se expongan datos sensibles en proyectos, enlaces o assets.
+- Consultar `odd/tasks/astroportfolio-v1.md` para el estado detallado y los criterios pendientes.
 
 ## Criterios del proyecto
 

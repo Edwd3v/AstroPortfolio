@@ -147,7 +147,7 @@ Priorizar intervenciones sobre:
 - `src/layouts/BaseLayout.astro`
 - `src/styles/global.css`
 - `README.md`
-- `IMPLEMENTATION_PLAN.md`
+- `odd/tasks/astroportfolio-v1.md`
 
 ## Criterios de decisión
 Si una mejora puede resolverse modificando contenido, copy, config o pequeños componentes:
