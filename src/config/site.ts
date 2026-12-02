@@ -45,12 +45,11 @@ export const localizedSite = {
     siteConfig: {
       name: "Edwd3v",
       role: "Estudiante de\nIngeniería de sistemas",
-      title: "Edwd3v | Ingeniería de Sistemas",
+      title: "Edwd3v | Python, Datos y Desarrollo de Software",
       description:
-        "Portafolio de Edwd3v, estudiante de ingeniería de sistemas enfocado en Python, SQL, análisis de datos, automatización de procesos y desarrollo asistido por IA.",
+        "Estudiante de Ingeniería de Sistemas enfocado en Python, SQL, análisis de datos, automatización e IA aplicada. Explora mis proyectos de software.",
       locale: "es_CO",
       htmlLang: "es",
-      siteUrl: "" as string,
       email: "edwd3v@gmail.com",
       identity: {
         shortName: "Edwd3v",
@@ -64,9 +63,11 @@ export const localizedSite = {
         ],
       },
       seo: {
-        defaultTitle: "Edwd3v | Ingeniería de Sistemas",
+        defaultTitle: "Edwd3v | Python, Datos y Desarrollo de Software",
         titleTemplate: "%s | Edwd3v",
-        ogImage: "",
+        ogImage: "og-image.png",
+        ogImageAlt:
+          "Edwd3v: software que simplifica el trabajo, Python, datos y automatización",
       },
       cta: {
         primary: {
@@ -131,6 +132,9 @@ export const localizedSite = {
     },
     projectCatalog: {
       pageTitle: "Todos los proyectos",
+      seoTitle: "Proyectos de Desarrollo de Software | Edwd3v",
+      seoDescription:
+        "Explora los proyectos de software de Edwd3v y conoce las soluciones, tecnologías y objetivos de cada uno.",
       featuredTitle: "Proyectos destacados",
       inDevelopmentTitle: "En desarrollo",
       academicTitle: "Proyectos universitarios",
@@ -155,12 +159,11 @@ export const localizedSite = {
     siteConfig: {
       name: "Edwd3v",
       role: "Systems Engineering\nStudent",
-      title: "Edwd3v | Systems Engineering",
+      title: "Edwd3v | Python, Data & Software Development",
       description:
-        "Portfolio of Edwd3v, a systems engineering student focused on Python, SQL, data analysis, workflow automation, and AI-assisted development.",
+        "Systems Engineering student focused on Python, SQL, data analysis, workflow automation, and applied AI. Explore my software development projects.",
       locale: "en_US",
       htmlLang: "en",
-      siteUrl: "" as string,
       email: "edwd3v@gmail.com",
       identity: {
         shortName: "Edwd3v",
@@ -174,9 +177,11 @@ export const localizedSite = {
         ],
       },
       seo: {
-        defaultTitle: "Edwd3v | Systems Engineering",
+        defaultTitle: "Edwd3v | Python, Data & Software Development",
         titleTemplate: "%s | Edwd3v",
-        ogImage: "",
+        ogImage: "og-image.png",
+        ogImageAlt:
+          "Edwd3v: software that simplifies work, Python, data, and automation",
       },
       cta: {
         primary: {
@@ -241,6 +246,9 @@ export const localizedSite = {
     },
     projectCatalog: {
       pageTitle: "All projects",
+      seoTitle: "Software Development Projects | Edwd3v",
+      seoDescription:
+        "Explore Edwd3v's software projects and learn about the solutions, technologies, and goals behind each one.",
       featuredTitle: "Featured projects",
       inDevelopmentTitle: "In development",
       academicTitle: "University projects",

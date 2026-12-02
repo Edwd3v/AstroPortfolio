@@ -19,10 +19,11 @@ El proyecto funciona como una base estática, bilingüe y mantenible para presen
 - Identidad y copy principal alineados con el perfil de Edwd3v.
 - Contenido centralizado por idioma en `src/config/site.ts`.
 - Proyectos reales cargados en `src/data/projects.ts` con contenido localizado.
-- Layout base con metadatos SEO locales, Open Graph/Twitter base y soporte preparado para canonical/hreflang cuando exista `siteUrl`.
+- Layout base con títulos y descripciones localizados, canonical y hreflang absolutos, metadatos Open Graph/Twitter y datos estructurados `Person`/`WebSite`.
+- Sitemap localizado para las cuatro páginas indexables; excluye la redirección de idioma en la raíz.
 - Selector ES/EN implementado sin JavaScript de cliente.
 - GitHub Pages está configurado y la tarea ODD registra el despliegue y la verificación de rutas públicas.
-- Siguen pendientes `siteUrl`, canonical, `og:url`, imagen OG final y la revisión pública de enlaces de proyectos.
+- La imagen social está en `public/og-image.png`; la vista previa publicada aún debe validarse después del despliegue.
 
 ## Stack
 
@@ -108,13 +109,14 @@ http://localhost:4321/en/
 ## Pendientes de SEO y publicación
 
 - El despliegue de GitHub Pages ya no está pendiente como plataforma; su tarea registra la publicación y verificación de rutas.
-- Decidir y configurar `siteUrl` en `src/config/site.ts`; hasta entonces no se publican canonical, `og:url` ni `hreflang` absolutos.
-- Crear la imagen OG final en `public/` y completar los metadatos sociales.
-- Implementar y validar sitemap, estrategia de rastreo y datos estructurados según el plan ODD.
 - Revisar la vista previa social después del despliegue de los metadatos.
 - Decidir qué demos, repositorios o enlaces externos de proyectos se harán públicos.
 - Verificar que no se expongan datos sensibles en proyectos, enlaces o assets.
 - Consultar `odd/tasks/astroportfolio-v1.md` para el estado detallado y los criterios pendientes.
+
+### robots.txt en GitHub Pages
+
+Este sitio se publica bajo `/AstroPortfolio/`. Un `robots.txt` dentro de esa subruta no controla el rastreo del dominio raíz `https://edwd3v.github.io/robots.txt`; por eso el proyecto no publica un `public/robots.txt` que sugiera tener ese alcance. Revisar esta decisión si el sitio pasa a publicarse en un dominio propio.
 
 ## Criterios del proyecto
 
