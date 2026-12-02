@@ -725,7 +725,7 @@ Si no es posible ejecutar pruebas visuales:
 **Prioridad:** Obligatoria
 **Riesgo:** Bajo-Medio
 **Impacto visual:** Según cambios aprobados
-**Estado:** Pendiente
+**Estado:** Completada por decisión del usuario; Search Console diferido
 
 ## Objetivo
 
@@ -736,25 +736,25 @@ y verificar el funcionamiento del portafolio en producción.
 
 ### Actividades
 
-- [ ] Verificar el estado de la rama de trabajo.
+- [x] Verificar el estado de la rama de trabajo.
 - [ ] Confirmar que el Quality Gate fue superado.
-- [ ] Revisar los commits.
-- [ ] Actualizar la documentación relevante.
+- [x] Revisar los commits.
+- [x] Actualizar la documentación relevante.
 - [ ] Crear un Pull Request.
 - [ ] Revisar el Pull Request.
-- [ ] Integrar los cambios en `main` tras su aprobación.
+- [x] Integrar los cambios en `main` con autorización del propietario; no se creó un Pull Request.
 
 ## Tarea 6.2 — Despliegue
 
 ### Actividades
 
-- [ ] Verificar la ejecución de GitHub Actions.
-- [ ] Confirmar la compilación exitosa.
-- [ ] Confirmar el despliegue en GitHub Pages.
-- [ ] Verificar la disponibilidad de las cuatro páginas.
-- [ ] Verificar los recursos estáticos.
-- [ ] Verificar el sitemap publicado.
-- [ ] Verificar la imagen Open Graph publicada.
+- [x] Verificar la ejecución de GitHub Actions.
+- [x] Confirmar la compilación exitosa.
+- [x] Confirmar el despliegue en GitHub Pages.
+- [x] Verificar la disponibilidad de las cuatro páginas.
+- [x] Verificar los recursos estáticos.
+- [x] Verificar el sitemap publicado.
+- [x] Verificar la imagen Open Graph publicada.
 
 ## Tarea 6.3 — Google Search Console
 
@@ -774,26 +774,28 @@ y verificar el funcionamiento del portafolio en producción.
 La indexación depende de Google y no se garantiza
 de manera inmediata.
 
+La verificación de Search Console y la indexación se difieren por decisión del propietario hasta contar con un dominio personalizado. No se afirma que la propiedad esté verificada ni que las páginas estén indexadas.
+
 ## Tarea 6.4 — Validación de enlaces sociales
 
 ### Actividades
 
-- [ ] Validar la vista previa del portafolio en LinkedIn.
-- [ ] Utilizar LinkedIn Post Inspector.
-- [ ] Verificar título, descripción e imagen.
-- [ ] Revisar la versión española.
-- [ ] Revisar la versión inglesa.
+- [x] Validar la vista previa del portafolio en LinkedIn (confirmado por el propietario).
+- [x] Utilizar LinkedIn Post Inspector (revisión confirmada en el contexto de T7).
+- [x] Verificar título, descripción e imagen; el propietario observó menor resolución aparente en las vistas previas en español.
+- [x] Revisar la versión española.
+- [x] Revisar la versión inglesa.
 - [ ] Actualizar las vistas previas almacenadas cuando corresponda.
 
 ## Criterios de aceptación
 
-- [ ] Los cambios están integrados en main.
-- [ ] GitHub Actions finaliza correctamente.
-- [ ] El sitio está disponible en producción.
+- [x] Los cambios están integrados en main.
+- [x] GitHub Actions finaliza correctamente.
+- [x] El sitio está disponible en producción.
 - [ ] AstroPortfolio aparece exclusivamente en el catálogo.
-- [ ] El sitemap es accesible.
-- [ ] Los metadatos SEO están presentes en producción.
-- [ ] La imagen Open Graph está disponible.
+- [x] El sitemap es accesible.
+- [x] Los metadatos SEO están presentes en producción.
+- [x] La imagen Open Graph está disponible.
 - [ ] No se identifican regresiones funcionales.
 
 ---
@@ -861,7 +863,7 @@ al alcance aprobado.
 | Fase 3 — SEO social e indexación | Media-Alta | Pendiente |
 | Fase 4 — Catálogo de proyectos | Media-Alta | Pendiente |
 | Fase 5 — Quality Gate | Obligatoria | Pendiente |
-| Fase 6 — Despliegue | Obligatoria | Pendiente |
+| Fase 6 — Despliegue | Obligatoria | Completada; Search Console diferido por decisión del usuario |
 
 ---
 
@@ -888,32 +890,46 @@ al alcance aprobado.
 
 La implementación se considera completada cuando:
 
-- [ ] La denominación académica es correcta en ambos idiomas.
-- [ ] El portafolio mantiene su identidad visual.
-- [ ] Las palabras clave profesionales están integradas naturalmente.
-- [ ] El SEO fundamental está implementado.
-- [ ] Los metadatos sociales están configurados.
-- [ ] El sitemap está publicado.
-- [ ] Los datos estructurados están implementados.
+- [x] La denominación académica es correcta en ambos idiomas.
+- [x] El portafolio mantiene su identidad visual.
+- [x] Las palabras clave profesionales están integradas naturalmente.
+- [x] El SEO fundamental está implementado.
+- [x] Los metadatos sociales están configurados en el build local.
+- [x] El sitemap está publicado.
+- [x] Los datos estructurados están implementados.
 - [ ] AstroPortfolio aparece únicamente en el catálogo.
 - [ ] Los tres proyectos destacados originales se conservan.
-- [ ] Las pruebas automatizadas pasan.
-- [ ] El build de producción es exitoso.
-- [ ] Los cambios están integrados en main.
-- [ ] El despliegue en GitHub Pages es exitoso.
-- [ ] Las limitaciones y decisiones técnicas están documentadas.
+- [x] Las pruebas automatizadas pasan.
+- [x] El build de producción es exitoso.
+- [x] Los cambios están integrados en main.
+- [x] El despliegue en GitHub Pages es exitoso.
+- [x] Las limitaciones y decisiones técnicas están documentadas.
 ````
+
+### Validación de producción de T7 (2026-12-02)
+
+La evidencia directa confirma:
+
+1. El workflow de GitHub Actions `46966175335` y el deployment de GitHub Pages terminaron en `success` para `415a900e80671673d8eb9d017004355722b62710`.
+2. La raíz publicada `https://edwd3v.github.io/AstroPortfolio/` responde HTTP 200 y redirige al fallback `/AstroPortfolio/es/`. La raíz del host `https://edwd3v.github.io/` devuelve 404; el sitio está configurado bajo `/AstroPortfolio/`.
+3. `/es/`, `/en/`, `/es/proyectos/` y `/en/projects/` responden HTTP 200.
+4. `og-image.png` responde HTTP 200 como PNG de 1200 × 630.
+5. El HTML de las cuatro páginas contiene canonical, `hreflang`, Open Graph, Twitter Cards y JSON-LD `Person`/`WebSite`.
+6. `sitemap-index.xml` contiene exactamente las cuatro páginas localizadas y excluye la redirección raíz.
+7. El propietario comprobó la vista previa de LinkedIn y la consideró correcta en general; observó menor resolución aparente en las páginas en español. Todas las páginas usan la misma imagen fuente de 1200 × 630; no se modificó el asset.
+
+Search Console se difiere hasta que el propietario tenga un dominio personalizado; no se afirma ningún estado de indexación.
 
 ## Tasks
 
 - T1 — S1 — inline — done — Consolidate operational plan documents in `odd/tasks/`, refresh the current project status, update README and path references, and preserve OpenSpec archives — commit: `a99c56a`.
 - T2 — S2 — inline when implementation is authorized — done — Fase 1: bilingual academic role, profile copy, and keyword emphasis implemented; automated checks pass and the user confirmed the visual result — commit: `647f043`.
-- T3 — S2 — inline — blocked — Fase 2 implementation and checks pass; strict GGA context expansion is independently verified and live GGA passed, but native high-risk review remains pending — commit: pending.
-- T4 — S2 — inline — partial — Fase 3 implemented in worktree `feat/seo-social-indexing`: generated OG PNG and localized social metadata, `@astrojs/sitemap` with root-redirect exclusion and localized home alternates, `Person`/`WebSite` JSON-LD, and documented the GitHub Pages robots.txt limit. Parent and independent local verification passed, with no reproduced blocker; deployed social-preview validation remains pending. The native high-risk review was started with candidate consent, then abandoned by explicit user disposition after repeated OpenCode relay failures (`provider_failed`); it is not approved. Font provenance is not independently established from the raster PNG — commit: `8e16735` — Risk: item 5 (adds an Astro sitemap dependency and build integration).
+- T3 — S2 — inline — done (closed at the user's direction; native review unacknowledged) — Fase 2 implementation and checks pass; strict GGA context expansion was independently verified, live GGA passed, and the user-created commit is `4374a4c`; no native review approval is claimed — commit: `4374a4c` — Risk: item 2 (expands staged source coverage in the pre-commit guard).
+- T4 — S2 — inline — partial — Fase 3 implementation is committed as `8e16735`, integrated into `main` and pushed in merge commit `c432315`. Generated OG PNG and localized social metadata, sitemap, JSON-LD, and the GitHub Pages robots.txt limitation are implemented/documented. Merged-tree build, typecheck, `test:ci` (86 tests), and independent metadata/sitemap checks passed. Production deployment, route metadata, image, and sitemap were verified during T7. The owner checked LinkedIn previews and noted lower apparent image resolution on Spanish pages; exact font provenance remains unverified. The native high-risk review was abandoned by explicit user disposition after repeated OpenCode relay failures (`provider_failed`) and is not approved — commits: `8e16735`, merge `c432315` — Risk: item 5 (adds an Astro sitemap dependency and build integration).
 - T5 — S2 — inline when implementation is authorized — partial — Phase 4 implemented in worktree `worktrees/portfolio-project-catalog`: added the localized personal-project collection and AstroPortfolio card, extended desktop/mobile catalog navigation, and preserved the three featured Home projects. Build, typecheck, and automated tests pass; browser visual review remains pending because Chromium could not start in this environment — commit: `b73a5ab`.
 - T6 — S2 — inline when implementation is authorized — partial — Phase 5 Quality Gate run on the T5 candidate: `npm run test:ci` passed (69 tests and the five-route build), `npm run typecheck` passed (36 files, zero diagnostics), generated-output/catalog/SEO assertions passed, and a manual GGA 2.10.1 run returned `STATUS: PASSED`. The approved repository URL resolves publicly. Browser visual verification remains pending because Chromium Snap could not start; no native RDD review/approval or deployment was performed — commit: `b73a5ab`.
-- T7 — S2 — inline when implementation is authorized — partial — Fase 6: integration and production verification; GitHub Pages deployment is recorded complete in its ODD task, while Search Console and social-preview checks remain unverified — commit: pending.
-- T8 — S1-S2 — inline — done — Record deployment, metadata, catalog, GGA, and visual-validation state from local source, task logs, and current checks without remote access or source changes — commit: pending.
+- T7 — S2 — inline when implementation is authorized — done (Search Console deferred by owner) — Fase 6: GitHub Pages deployment at `415a900` succeeded; the four localized routes, production SEO metadata, OG image, and sitemap were verified. The owner checked LinkedIn previews, with Spanish previews appearing lower-resolution despite using the same 1200 × 630 source image. Search Console is deferred until a custom domain is available; no indexing status is claimed — target commit: `415a900`.
+- T8 — S1-S2 — inline — done — Record deployment, metadata, catalog, GGA, and visual-validation state from local source, task logs, and current checks without remote access or source changes — commit: `c432315`.
 
 ## Log
 
@@ -967,6 +983,12 @@ L24. On 2026-12-02, the user requested (verbatim): "Listo, has el commit, el pus
 
 L25. After the feature-branch push, the T4 branch was merged into local `main` in the separate `seo-main-fast-forward` worktree, preserving the original T3 checkout. Merge conflicts were resolved by retaining the pushed T4 implementations and main's `.gga`/`tests/gga-review.test.mjs` changes; the T4 source and tests match the pushed branch. Parent `npm run build` (five routes, sitemap emitted), `npm run typecheck` (36 files, zero diagnostics), and `npm run test:ci` passed. The independent verifier reproduced all three passes in a fresh scratch copy (86 tests passed), confirmed canonical/hreflang, OG/Twitter metadata, JSON-LD, sitemap scope, image bytes, and preserved GGA files; no technical blocker was found. A parent typecheck spot-check passed. The native review remains abandoned and unapproved; deployed OG/LinkedIn previews and font provenance remain unverified. The merge commit and main push are pending.
 
-L26. On 2026-12-02, the user chose to implement T5 before T6 and explicitly approved publishing `https://github.com/Edwd3v/AstroPortfolio` on the project card. Created branch `feat/portfolio-project-catalog` from main at `c432315` in `worktrees/portfolio-project-catalog`. Added the required bilingual `personal` collection and catalog section/navigation, localized the repository link label, and added assertions for both localized cards, navigation, repository URL, and Home isolation. `npm ci --offline` used the existing lockfile without dependency changes; `npm run test:ci` passed (69 tests, including the five-route build), `npm run typecheck` passed (36 files, zero diagnostics), and `git diff --check` passed. The available Chromium Snap failed to start because its sandbox denied the home-directory mount; browser visual validation was not completed. Commit `b73a5ab` was created and pushed to `origin/feat/portfolio-project-catalog`; main integration is pending.
+L26. On 2026-12-02, the user reported (verbatim): "Lo hice manual: `git commit -m \"feat(seo): add localized metadata and canonical URLs\"`" and requested "ya podemos cerrar la t3". The user-provided commit output identifies `4374a4c` and reports that all six relevant files passed from cache and GGA returned `CODE REVIEW PASSED (cached)`. T3 is closed at the user's direction; this does not claim native RDD approval because the exact-lineage review had no admitted captures or acknowledgement after both capture attempts returned `provider_failed`.
 
-L27. The T6 Quality Gate was run against the T5 candidate. `npm run test:ci` passed all 69 tests and built five routes; `npm run typecheck` passed for 36 files with zero diagnostics. Existing generated-output assertions verified localized routes, SEO metadata, sitemap, catalog links, and Home's three-project isolation. A read-only fetch confirmed the approved GitHub repository is public. A manual GGA 2.10.1 run returned `STATUS: PASSED`; this is not native RDD review or approval. Chromium Snap could not start due to its home-directory sandbox permission error, so visual review remains unverified and T6 stays partial.
+L27. The merge and push described in L25 completed: `c432315` (`merge(seo): integrate T4 sitemap and social metadata`) is both local `main` and `origin/main`; the original T3 checkout remains untouched. On 2026-12-02, the user requested (verbatim): "Actualiza astroportfolio-v1.md y que se adecue a lo que ya realizamos." Updated task statuses and acceptance checks to reflect T3/T4 delivery, documented the post-deployment validation locations and expected results, and kept deployment/public-preview checks pending because they were not checked live. No claim of native review approval or public preview validation is made.
+
+L28. On 2026-12-02, the user chose to implement T5 before T6 and explicitly approved publishing `https://github.com/Edwd3v/AstroPortfolio` on the project card. Created branch `feat/portfolio-project-catalog` from main at `c432315` in `worktrees/portfolio-project-catalog`. Added the required bilingual `personal` collection and catalog section/navigation, localized the repository link label, and added assertions for both localized cards, navigation, repository URL, and Home isolation. `npm ci --offline` used the existing lockfile without dependency changes; `npm run test:ci` passed (69 tests, including the five-route build), `npm run typecheck` passed (36 files, zero diagnostics), and `git diff --check` passed. The available Chromium Snap failed to start because its sandbox denied the home-directory mount; browser visual validation was not completed. Commit `b73a5ab` was created and pushed to `origin/feat/portfolio-project-catalog`; main integration was pending when recorded.
+
+L29. The T6 Quality Gate was run against the T5 candidate. `npm run test:ci` passed all 69 tests and built five routes; `npm run typecheck` passed for 36 files with zero diagnostics. Existing generated-output assertions verified localized routes, SEO metadata, sitemap, catalog links, and Home's three-project isolation. A read-only fetch confirmed the approved GitHub repository is public. A manual GGA 2.10.1 run returned `STATUS: PASSED`; this is not native RDD review or approval. Chromium Snap could not start due to its home-directory sandbox permission error, so visual review remains unverified and T6 stays partial.
+
+L30. On 2026-12-02, T7 production verification confirmed GitHub Pages deployment success for `415a900e80671673d8eb9d017004355722b62710` (Actions run `46966175335`), HTTP 200 for the four localized routes and OG image, 1200 × 630 PNG dimensions, canonical/hreflang/Open Graph/Twitter/JSON-LD output, and a sitemap containing exactly the four localized pages. The owner checked LinkedIn previews and accepted T7 while deferring Search Console until a custom domain is available; Spanish previews appeared lower-resolution, while all pages reference the same source image. No code or deployment changes were made during verification.
