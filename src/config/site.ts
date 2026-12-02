@@ -65,7 +65,9 @@ export const localizedSite = {
       seo: {
         defaultTitle: "Edwd3v | Python, Datos y Desarrollo de Software",
         titleTemplate: "%s | Edwd3v",
-        ogImage: "",
+        ogImage: "og-image.png",
+        ogImageAlt:
+          "Edwd3v: software que simplifica el trabajo, Python, datos y automatización",
       },
       cta: {
         primary: {
@@ -177,7 +179,9 @@ export const localizedSite = {
       seo: {
         defaultTitle: "Edwd3v | Python, Data & Software Development",
         titleTemplate: "%s | Edwd3v",
-        ogImage: "",
+        ogImage: "og-image.png",
+        ogImageAlt:
+          "Edwd3v: software that simplifies work, Python, data, and automation",
       },
       cta: {
         primary: {

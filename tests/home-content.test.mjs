@@ -381,13 +381,138 @@ test("the root language redirect remains noindex and has no canonical or hreflan
   assert.doesNotMatch(rootHtml, /rel="canonical"|hreflang=/);
 });
 
-test("localized pages omit social image metadata when no Open Graph image is configured", () => {
-  for (const html of [
+test("localized pages expose complete Open Graph and Twitter image metadata", () => {
+  const pages = [
+    [readHtml("es"), "es_CO", "en_US", "Edwd3v: software que simplifica el trabajo, Python, datos y automatización"],
+    [readHtml("en"), "en_US", "es_CO", "Edwd3v: software that simplifies work, Python, data, and automation"],
+    [readCatalogHtml("es"), "es_CO", "en_US", "Edwd3v: software que simplifica el trabajo, Python, datos y automatización"],
+    [readCatalogHtml("en"), "en_US", "es_CO", "Edwd3v: software that simplifies work, Python, data, and automation"],
+  ];
+
+  for (const [html, locale, alternateLocale, imageAlt] of pages) {
+    assert.match(html, new RegExp(`<meta property="og:locale" content="${locale}"`));
+    assert.match(
+      html,
+      new RegExp(`<meta property="og:locale:alternate" content="${alternateLocale}"`),
+    );
+    assert.match(
+      html,
+      /<meta property="og:image" content="https:\/\/edwd3v\.github\.io\/AstroPortfolio\/og-image\.png"/,
+    );
+    assert.match(html, /<meta property="og:image:width" content="1200"/);
+    assert.match(html, /<meta property="og:image:height" content="630"/);
+    assert.ok(html.includes(`<meta property="og:image:alt" content="${imageAlt}"`));
+    assert.match(
+      html,
+      /<meta name="twitter:image" content="https:\/\/edwd3v\.github\.io\/AstroPortfolio\/og-image\.png"/,
+    );
+    assert.ok(html.includes(`<meta name="twitter:image:alt" content="${imageAlt}"`));
+
+    for (const [attribute, value] of [
+      ["property", "og:image"],
+      ["property", "og:image:width"],
+      ["property", "og:image:height"],
+      ["property", "og:image:alt"],
+      ["property", "og:locale:alternate"],
+      ["name", "twitter:image"],
+      ["name", "twitter:image:alt"],
+    ]) {
+      assert.equal(
+        [...html.matchAll(new RegExp(`<meta ${attribute}="${value}"`, "g"))].length,
+        1,
+        `expected one ${value} tag`,
+      );
+    }
+  }
+});
+
+test("the public Open Graph image is an optimized 1200 by 630 PNG", () => {
+  const image = readFileSync(resolve(root, "dist/og-image.png"));
+  const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+
+  assert.ok(image.subarray(0, 8).equals(pngSignature));
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
+  assert.ok(image.byteLength < 500_000, "the social image should remain lightweight");
+});
+
+test("localized JSON-LD describes the verified person and bilingual website", () => {
+  const expectedPageIds = [
     readHtml("es"),
     readHtml("en"),
     readCatalogHtml("es"),
     readCatalogHtml("en"),
-  ]) {
-    assert.doesNotMatch(html, /<meta property="og:image"|<meta name="twitter:image"/);
+  ];
+  const expectedPersonId = "https://edwd3v.github.io/AstroPortfolio/#person";
+  const expectedWebsiteId = "https://edwd3v.github.io/AstroPortfolio/#website";
+
+  for (const html of expectedPageIds) {
+    const scripts = [
+      ...html.matchAll(
+        /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+      ),
+    ];
+
+    assert.equal(scripts.length, 1);
+    const data = JSON.parse(scripts[0][1]);
+    const person = data["@graph"].find((entry) => entry["@type"] === "Person");
+    const website = data["@graph"].find((entry) => entry["@type"] === "WebSite");
+
+    assert.equal(data["@context"], "https://schema.org");
+    assert.equal(person["@id"], expectedPersonId);
+    assert.equal(person.name, "Edwd3v");
+    assert.deepEqual(person.sameAs, [
+      "https://github.com/Edwd3v",
+      "https://www.linkedin.com/in/edwd3v/",
+    ]);
+    assert.ok(person.knowsAbout.some((area) => /Python and SQL|Python y SQL/i.test(area)));
+    assert.equal(website["@id"], expectedWebsiteId);
+    assert.equal(website.url, "https://edwd3v.github.io/AstroPortfolio/");
+    assert.deepEqual(website.inLanguage, ["es", "en"]);
+    assert.equal(website.publisher["@id"], expectedPersonId);
   }
+});
+
+test("the sitemap contains the four indexable localized pages and excludes the root redirect", () => {
+  const dist = resolve(root, "dist");
+  const sitemapFiles = readdirSync(dist).filter((file) => /^sitemap-\d+\.xml$/.test(file));
+  const expectedUrls = [
+    "https://edwd3v.github.io/AstroPortfolio/en/",
+    "https://edwd3v.github.io/AstroPortfolio/en/projects/",
+    "https://edwd3v.github.io/AstroPortfolio/es/",
+    "https://edwd3v.github.io/AstroPortfolio/es/proyectos/",
+  ];
+
+  assert.ok(sitemapFiles.length > 0, "the build should emit sitemap XML");
+  const entries = sitemapFiles.flatMap((file) => {
+    const xml = readFileSync(resolve(dist, file), "utf8");
+    return [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  });
+  const urls = entries
+    .map((entry) => entry.match(/<loc>([^<]+)<\/loc>/)?.[1])
+    .filter(Boolean)
+    .sort();
+
+  assert.deepEqual(urls, expectedUrls);
+  const localizedHomeEntries = entries.filter((entry) =>
+    /<loc>https:\/\/edwd3v\.github\.io\/AstroPortfolio\/(?:en|es)\/<\/loc>/.test(entry),
+  );
+  assert.equal(localizedHomeEntries.length, 2);
+  assert.ok(
+    localizedHomeEntries.every(
+      (entry) => entry.includes('hreflang="es-CO"') && entry.includes('hreflang="en-US"'),
+    ),
+    "matching localized home routes should expose reciprocal sitemap alternates",
+  );
+  assert.ok(
+    entries.every((entry) => !entry.includes("https://edwd3v.github.io/AstroPortfolio/</loc>")),
+    "the noindex root language redirect must not be indexable",
+  );
+});
+
+test("the project subpath does not publish a misleading robots.txt", () => {
+  assert.ok(
+    !readdirSync(resolve(root, "dist")).includes("robots.txt"),
+    "GitHub Pages project subpaths cannot provide the host-root robots.txt",
+  );
 });
