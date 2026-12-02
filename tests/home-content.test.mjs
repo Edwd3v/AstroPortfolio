@@ -9,6 +9,14 @@ function readHtml(locale) {
   return readFileSync(resolve(root, `dist/${locale}/index.html`), "utf8");
 }
 
+function readCatalogHtml(locale) {
+  const path =
+    locale === "es"
+      ? "dist/es/proyectos/index.html"
+      : "dist/en/projects/index.html";
+  return readFileSync(resolve(root, path), "utf8");
+}
+
 function readBuiltCss() {
   const assetDirectory = resolve(root, "dist/_astro");
   const stylesheetCss = readdirSync(assetDirectory)
@@ -26,13 +34,16 @@ function readBuiltCss() {
 test("Spanish home presents a focused technical profile and copy-email contact button", () => {
   const html = readHtml("es");
 
-  assert.match(html, /<title>Edwd3v \| Ingeniería de Sistemas<\/title>/);
+  assert.match(
+    html,
+    /<title>Edwd3v \| Python, Datos y Desarrollo de Software<\/title>/,
+  );
   assert.match(html, /estudiante de ingeniería de sistemas/i);
   assert.doesNotMatch(html, /estudiante de ingeniería de software/i);
   assert.doesNotMatch(html, /Ingeniero de sistemas/i);
   assert.ok(
     html.includes(
-      'name="description" content="Portafolio de Edwd3v, estudiante de ingeniería de sistemas enfocado en Python, SQL, análisis de datos, automatización de procesos y desarrollo asistido por IA."',
+      'name="description" content="Estudiante de Ingeniería de Sistemas enfocado en Python, SQL, análisis de datos, automatización e IA aplicada. Explora mis proyectos de software."',
     ),
   );
   assert.match(html, /Construyo herramientas con Python para automatizar procesos y organizar datos\./);
@@ -62,13 +73,16 @@ test("Spanish home presents a focused technical profile and copy-email contact b
 test("English home presents a focused technical profile and copy-email contact button", () => {
   const html = readHtml("en");
 
-  assert.match(html, /<title>Edwd3v \| Systems Engineering<\/title>/);
+  assert.match(
+    html,
+    /<title>Edwd3v \| Python, Data &amp; Software Development<\/title>/,
+  );
   assert.match(html, /systems engineering student/i);
   assert.doesNotMatch(html, /software engineering student/i);
   assert.doesNotMatch(html, /\bSystems Engineer\b/i);
   assert.ok(
     html.includes(
-      'name="description" content="Portfolio of Edwd3v, a systems engineering student focused on Python, SQL, data analysis, workflow automation, and AI-assisted development."',
+      'name="description" content="Systems Engineering student focused on Python, SQL, data analysis, workflow automation, and applied AI. Explore my software development projects."',
     ),
   );
   assert.match(html, /I build Python tools to automate processes and organize data\./);
@@ -250,4 +264,130 @@ test("GitHub Pages workflow deploys only main with scoped write permissions", ()
     deployJob,
     /permissions:\n\s+pages: write\n\s+id-token: write/,
   );
+});
+
+test("localized SEO titles and descriptions are specific to each page", () => {
+  const pages = [
+    {
+      html: readHtml("es"),
+      lang: "es",
+      title: "Edwd3v | Python, Datos y Desarrollo de Software",
+      description:
+        "Estudiante de Ingeniería de Sistemas enfocado en Python, SQL, análisis de datos, automatización e IA aplicada. Explora mis proyectos de software.",
+    },
+    {
+      html: readHtml("en"),
+      lang: "en",
+      title: "Edwd3v | Python, Data & Software Development",
+      description:
+        "Systems Engineering student focused on Python, SQL, data analysis, workflow automation, and applied AI. Explore my software development projects.",
+    },
+    {
+      html: readCatalogHtml("es"),
+      lang: "es",
+      title: "Proyectos de Desarrollo de Software | Edwd3v",
+      description:
+        "Explora los proyectos de software de Edwd3v y conoce las soluciones, tecnologías y objetivos de cada uno.",
+    },
+    {
+      html: readCatalogHtml("en"),
+      lang: "en",
+      title: "Software Development Projects | Edwd3v",
+      description:
+        "Explore Edwd3v's software projects and learn about the solutions, technologies, and goals behind each one.",
+    },
+  ];
+
+  for (const { html, lang, title, description } of pages) {
+    assert.match(html, new RegExp(`<html lang="${lang}"`));
+    assert.equal([...html.matchAll(/<title>/g)].length, 1);
+    assert.equal([...html.matchAll(/<meta name="description"/g)].length, 1);
+    assert.ok(
+      html.includes(`<title>${title.replaceAll("&", "&amp;")}</title>`),
+      `expected page title: ${title}`,
+    );
+    assert.ok(
+      html.includes(`name="description" content="${description}"`),
+      `expected page description: ${description}`,
+    );
+  }
+});
+
+test("each localized page has one absolute canonical with the GitHub Pages base", () => {
+  const pages = [
+    [readHtml("es"), "https://edwd3v.github.io/AstroPortfolio/es/"],
+    [readHtml("en"), "https://edwd3v.github.io/AstroPortfolio/en/"],
+    [
+      readCatalogHtml("es"),
+      "https://edwd3v.github.io/AstroPortfolio/es/proyectos/",
+    ],
+    [
+      readCatalogHtml("en"),
+      "https://edwd3v.github.io/AstroPortfolio/en/projects/",
+    ],
+  ];
+
+  for (const [html, expectedCanonical] of pages) {
+    const canonicalUrls = [
+      ...html.matchAll(/<link rel="canonical" href="([^"]+)"\s*\/?>/g),
+    ].map((match) => match[1]);
+
+    assert.deepEqual(canonicalUrls, [expectedCanonical]);
+    const ogUrls = [
+      ...html.matchAll(/<meta property="og:url" content="([^"]+)"/g),
+    ].map((match) => match[1]);
+    assert.deepEqual(ogUrls, [expectedCanonical]);
+  }
+});
+
+test("localized pages have reciprocal hreflang links with Spanish x-default", () => {
+  const expectedAlternates = {
+    es: "https://edwd3v.github.io/AstroPortfolio/es/",
+    en: "https://edwd3v.github.io/AstroPortfolio/en/",
+    "x-default": "https://edwd3v.github.io/AstroPortfolio/es/",
+  };
+  const expectedCatalogAlternates = {
+    es: "https://edwd3v.github.io/AstroPortfolio/es/proyectos/",
+    en: "https://edwd3v.github.io/AstroPortfolio/en/projects/",
+    "x-default": "https://edwd3v.github.io/AstroPortfolio/es/proyectos/",
+  };
+  const pages = [
+    [readHtml("es"), expectedAlternates],
+    [readHtml("en"), expectedAlternates],
+    [readCatalogHtml("es"), expectedCatalogAlternates],
+    [readCatalogHtml("en"), expectedCatalogAlternates],
+  ];
+
+  for (const [html, expected] of pages) {
+    const alternateTags = [
+      ...html.matchAll(
+        /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/?>/g,
+      ),
+    ];
+    const alternates = Object.fromEntries(
+      alternateTags.map((match) => [match[1], match[2]]),
+    );
+
+    assert.equal(alternateTags.length, 3);
+    assert.deepEqual(alternates, expected);
+  }
+});
+
+test("the root language redirect remains noindex and has no canonical or hreflang", () => {
+  const rootHtml = readFileSync(resolve(root, "dist/index.html"), "utf8");
+
+  assert.match(rootHtml, /name="robots" content="noindex"/);
+  assert.match(rootHtml, /\/AstroPortfolio\/es\//);
+  assert.doesNotMatch(rootHtml, /rel="canonical"|hreflang=/);
+});
+
+test("localized pages omit social image metadata when no Open Graph image is configured", () => {
+  for (const html of [
+    readHtml("es"),
+    readHtml("en"),
+    readCatalogHtml("es"),
+    readCatalogHtml("en"),
+  ]) {
+    assert.doesNotMatch(html, /<meta property="og:image"|<meta name="twitter:image"/);
+  }
 });

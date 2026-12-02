@@ -5,9 +5,13 @@ import { localizedSite } from "../../config/site";
 
 const locale = "es";
 const copy = localizedSite[locale].projectCatalog;
-const siteName = localizedSite[locale].siteConfig.name;
 ---
 
-<BaseLayout locale={locale} page="projects" pageTitle={`${copy.pageTitle} | ${siteName}`}>
+<BaseLayout
+  locale={locale}
+  page="projects"
+  pageTitle={copy.seoTitle}
+  pageDescription={copy.seoDescription}
+>
   <ProjectCatalog locale={locale} />
 </BaseLayout>

@@ -23,7 +23,8 @@ PROVIDER="opencode"
 #   FILE_PATTERNS="*.ts,*.tsx"
 #   FILE_PATTERNS="*.py"
 #   FILE_PATTERNS="*.go,*.mod"
-FILE_PATTERNS="*.ts,*.tsx,*.js,*.jsx"
+# Include Astro templates and JavaScript module tests so GGA can review generated-output behavior with its source.
+FILE_PATTERNS="*.ts,*.tsx,*.js,*.jsx,*.astro,*.mjs"
 
 # File patterns to exclude from review (comma-separated)
 # Default: none

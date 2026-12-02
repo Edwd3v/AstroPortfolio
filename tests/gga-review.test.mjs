@@ -12,6 +12,10 @@ test("GGA keeps strict review and uses a tool-free primary OpenCode reviewer", (
   const packageJson = JSON.parse(read("package.json"));
 
   assert.match(config, /^PROVIDER="opencode"$/m);
+  const filePatterns =
+    config.match(/^FILE_PATTERNS="([^"]+)"$/m)?.[1].split(",") ?? [];
+  assert.ok(filePatterns.includes("*.astro"));
+  assert.ok(filePatterns.includes("*.mjs"));
   assert.match(config, /^RULES_FILE="AGENTS.md"$/m);
   assert.match(config, /^STRICT_MODE="true"$/m);
   assert.match(config, /^OPENCODE_AGENT="gga-reviewer"$/m);

@@ -1,7 +1,7 @@
 # AstroPortfolio v1 implementation
 
 Objective: Track the approved AstroPortfolio implementation plan and verified status under `odd/tasks/`, including each phase the user explicitly authorizes for implementation.
-Branch: `main` (Phase 1 implementation committed as `647f043`) | Delivery strategy: `ask-on-risk` (forecast ~975 authored lines); chain strategy: `stacked-to-main` (selected for the simpler independent-slice path; no PR creation authorized).
+Branch: `feat/seo-foundation` (from `main`; Phase 1 implementation committed as `647f043`) | Delivery strategy: `ask-on-risk` (forecast ~975 authored lines); chain strategy: `stacked-to-main` (selected for the simpler independent-slice path; no PR creation authorized).
 Test runner: `npm run test:ci`; `npm run typecheck`.
 
 ## Specs
@@ -907,11 +907,11 @@ La implementación se considera completada cuando:
 ## Tasks
 
 - T1 — S1 — inline — done — Consolidate operational plan documents in `odd/tasks/`, refresh the current project status, update README and path references, and preserve OpenSpec archives — commit: `a99c56a`.
-- T2 — S2 — inline when implementation is authorized — partial — Fase 1: bilingual academic role, profile copy, and keyword emphasis implemented; automated checks pass, while visual overflow validation remains pending under T6 — commit: `647f043`.
-- T3 — S2 — inline when implementation is authorized — partial — Fase 2: localized SEO titles/descriptions, canonical URLs, and reciprocal hreflang; base layout exists, but `siteUrl` is empty and final metadata is not configured — commit: pending.
+- T2 — S2 — inline when implementation is authorized — done — Fase 1: bilingual academic role, profile copy, and keyword emphasis implemented; automated checks pass and the user confirmed the visual result — commit: `647f043`.
+- T3 — S2 — inline — blocked — Fase 2 implementation and checks pass; strict GGA context expansion is independently verified and live GGA passed, but native high-risk review remains pending — commit: pending.
 - T4 — S2 — inline when implementation is authorized — partial — Fase 3: social image/tags, sitemap, robots strategy, and JSON-LD; some social tags exist, but the image is empty and sitemap/robots/JSON-LD were not found in the inspected source — commit: pending.
 - T5 — S2 — inline when implementation is authorized — partial — Fase 4: add the personal-project category and AstroPortfolio while preserving the existing three featured projects; current collections have `featured`, `inDevelopment`, and `academic`, with no `personal` category — commit: pending.
-- T6 — S2 — inline when implementation is authorized — partial — Fase 5: quality gate; current `npm run test:ci` and `npm run typecheck` pass, while plan-specific SEO tests and visual validation remain pending — commit: pending.
+- T6 — S2 — inline when implementation is authorized — partial — Fase 5: quality gate; `npm run test:ci` and `npm run typecheck` pass, including new Phase 2 SEO HTML assertions; later-phase checks and visual validation beyond the confirmed Phase 1 home pages remain pending — commit: pending.
 - T7 — S2 — inline when implementation is authorized — partial — Fase 6: integration and production verification; GitHub Pages deployment is recorded complete in its ODD task, while Search Console and social-preview checks remain unverified — commit: pending.
 - T8 — S1-S2 — inline — done — Record deployment, metadata, catalog, GGA, and visual-validation state from local source, task logs, and current checks without remote access or source changes — commit: pending.
 
@@ -946,3 +946,13 @@ L13. User request (verbatim): "Empecemos con la Fase 1". This authorizes impleme
 L14. Phase 1 copy was updated on 2026-12-01 in `src/config/site.ts` for both locales, and `tests/home-content.test.mjs` now checks the academic degree, metadata description, keywords, and sidebar line breaks. The focused test first failed against the old copy, then passed after the update. `npm run test:ci`, `npm run typecheck` (0 errors, warnings, or hints), and `git diff --check` passed. No project-specific SQL/AI claims were added because the existing project descriptions do not support them; JSON-LD remains part of Phase 3. Visual overflow validation is still pending under T6, so T2 remains partial. The RDD assessment was medium with `review_due: false` (`under_budget`); no review lifecycle was started.
 
 L15. Phase 1 implementation was committed locally as `647f043` (`fix: align academic identity across locales`) after the user requested a commit and push; visual overflow validation remains pending.
+
+L16. On 2026-12-02, the user confirmed the Phase 1 visual result (verbatim): "Perfecto, se ve bien podemos darla por cerrada." T2 is complete; broader Phase 5 visual and SEO quality checks remain pending.
+
+L17. User request (verbatim): "Listo, entonces continuemos desde aqui con T3 de la Fase 2". T3 is authorized for implementation on `feat/seo-foundation`; the existing noindex browser-language redirect at the root remains outside canonical/hreflang indexing.
+
+L18. T3 is implemented in `src/config/site.ts`, `src/layouts/BaseLayout.astro`, and both localized catalog pages, with generated-HTML coverage in `tests/home-content.test.mjs`. The layout uses Astro's configured `site` with the base-aware `sitePath`; all four localized pages emit one matching absolute canonical, reciprocal `es`/`en`/`x-default` links, localized titles/descriptions, and a matching `og:url`. The root remains a noindex language redirect. The new SEO tests failed against the baseline, then passed; `npm run test:ci` passed, `npm run typecheck` reported 0 errors/warnings/hints, and `git diff --check` passed. Risk: none.
+
+L19. The work-unit commit was attempted, but the pre-commit Gentleman Guardian Angel review returned `STATUS: FAILED` for `src/config/site.ts`: it could not verify that the GitHub URL was unchanged from the committed baseline and could not inspect whether empty Open Graph image configuration is omitted downstream. Parent verification confirmed the URL is identical in `HEAD` and the worktree and that all four built localized pages omit both `og:image` and `twitter:image`. The hook still did not accept this evidence; no commit was created and the gate was not bypassed. Native assessment was `medium`, with `review_due: false` (`under_budget`). T3 remains blocked pending an approved way to supply this evidence to the hook.
+
+L20. To address the GGA context gap without weakening the gate, `.gga` now includes `*.astro` and `*.mjs` in `FILE_PATTERNS`; `STRICT_MODE`, exclusions, and the tool-free reviewer permissions are unchanged. `tests/gga-review.test.mjs` asserts those patterns, and `tests/home-content.test.mjs` asserts that all four localized pages omit `og:image` and `twitter:image` when no image is configured. The new pattern assertion failed against isolated baseline `18633e2` and passed in the candidate. Independent scratch verification passed `npm run build` (five pages), `npm run typecheck` (37 files, zero errors/warnings/hints), and `npm run test:ci` (64 tests); the parent also reran `node --test tests/gga-review.test.mjs` successfully. `git diff --check` passed. The verifier did not run live GGA. The parent then ran GGA 2.10.1 against the staged candidate: all six relevant files were selected and it returned `STATUS: PASSED`, confirming the approved links and conditional social-image omission. Native review remains pending, so no commit was created. Risk: item 2 (expands staged source coverage in the pre-commit guard).
