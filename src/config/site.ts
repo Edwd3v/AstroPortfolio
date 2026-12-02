@@ -11,6 +11,7 @@ export const projectCatalogSectionIds = {
   featured: "featured-projects",
   inDevelopment: "in-development",
   academic: "university-projects",
+  personal: "personal-projects",
 } as const;
 
 const linkedInUrl = "https://www.linkedin.com/in/edwd3v/";
@@ -138,6 +139,7 @@ export const localizedSite = {
       featuredTitle: "Proyectos destacados",
       inDevelopmentTitle: "En desarrollo",
       academicTitle: "Proyectos universitarios",
+      personalTitle: "Proyectos personales",
     },
   },
   en: {
@@ -252,6 +254,7 @@ export const localizedSite = {
       featuredTitle: "Featured projects",
       inDevelopmentTitle: "In development",
       academicTitle: "University projects",
+      personalTitle: "Personal Projects",
     },
   },
 } as const;

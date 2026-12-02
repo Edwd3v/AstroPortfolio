@@ -29,15 +29,12 @@ const headingId = `project-card-${titleSlug || "item"}`;
 
 const cardClass =
   "project-card group rounded-2xl border border-text/12 bg-bg/35 transition duration-300 ease-out open:border-accent/35 open:bg-bg/45";
-const projectLinks = [
-  ...(repository ? [{ label: "Repository", href: repository }] : []),
-  ...links,
-];
 const labels = {
   es: {
     problem: "Problema",
     solution: "Solución",
     result: "Resultado",
+    repository: "Repositorio",
     stack: "Stack técnico",
     detailCue: "Ver detalles",
     preview: "Vista provisional",
@@ -48,6 +45,7 @@ const labels = {
     problem: "Problem",
     solution: "Solution",
     result: "Result",
+    repository: "Repository",
     stack: "Stack",
     detailCue: "View details",
     preview: "Temporary preview",
@@ -55,6 +53,10 @@ const labels = {
     tech: `Technologies used in ${title}`,
   },
 }[locale];
+const projectLinks = [
+  ...(repository ? [{ label: labels.repository, href: repository }] : []),
+  ...links,
+];
 
 const detailItems = [
   { label: labels.problem, value: problem ?? description },

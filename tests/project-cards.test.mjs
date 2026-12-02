@@ -251,13 +251,15 @@ test("Spanish project catalog renders localized groups and contextual navigation
   const html = readHtml("es", "proyectos");
   const cards = getProjectCardBlocks(html);
 
-  assert.equal(cards.length, 6);
+  assert.equal(cards.length, 7);
   assert.match(html, />\s*Proyectos destacados\s*</);
   assert.match(html, />\s*En desarrollo\s*</);
   assert.match(html, />\s*Proyectos universitarios\s*</);
+  assert.match(html, />\s*Proyectos personales\s*</);
   assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos destacados", "En desarrollo").length, 3);
   assert.equal(getProjectCardsBetweenHeadings(html, "En desarrollo", "Proyectos universitarios").length, 1);
-  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios").length, 2);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios", "Proyectos personales").length, 2);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos personales").length, 1);
   for (const title of [
     "Automatización de indicadores del SISBÉN",
     "Envío de mensajes por WhatsApp",
@@ -265,6 +267,7 @@ test("Spanish project catalog renders localized groups and contextual navigation
     "Panel de control del portafolio de inversión",
     "LogiExpress",
     "Simulador de estacionamiento inteligente",
+    "AstroPortfolio — Portafolio personal",
   ]) {
     assert.match(html, new RegExp(escapeRegExp(title)));
   }
@@ -273,9 +276,23 @@ test("Spanish project catalog renders localized groups and contextual navigation
   assert.match(html, /id="featured-projects"/);
   assert.match(html, /id="in-development"/);
   assert.match(html, /id="university-projects"/);
-  for (const href of ["#featured-projects", "#in-development", "#university-projects"]) {
+  assert.match(html, /id="personal-projects"/);
+  for (const href of ["#featured-projects", "#in-development", "#university-projects", "#personal-projects"]) {
     assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
     assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
+  }
+  const personalCard = getProjectCardsBetweenHeadings(html, "Proyectos personales")[0][0];
+  assert.match(personalCard, /Portafolio web bilingüe desarrollado con Astro/);
+  assert.match(personalCard, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
+  assert.match(personalCard, />\s*Repositorio\s*</);
+  for (const snippet of [
+    "Publicado / En evolución",
+    "Necesitaba un espacio propio para presentar mis proyectos de desarrollo",
+    "Construí un sitio estático bilingüe con componentes reutilizables",
+    "Un portafolio publicado en GitHub Pages",
+    "OpenSpec",
+  ]) {
+    assert.match(personalCard, new RegExp(escapeRegExp(snippet)));
   }
   assert.equal([...html.matchAll(/href="\/AstroPortfolio\/es\/#projects"/g)].length, 1);
   assert.match(html, /href="\/AstroPortfolio\/es\/#top"/);
@@ -283,29 +300,59 @@ test("Spanish project catalog renders localized groups and contextual navigation
   assert.doesNotMatch(html, /href="\/es\/#(?:about|contact)"/);
 });
 
-test("English project catalog renders six projects with localized section navigation", () => {
+test("English project catalog renders seven projects with localized section navigation", () => {
   const html = readHtml("en", "projects");
 
-  assert.equal(getProjectCardBlocks(html).length, 6);
+  assert.equal(getProjectCardBlocks(html).length, 7);
   assert.match(html, />\s*Featured projects\s*</);
   assert.match(html, />\s*In development\s*</);
   assert.match(html, />\s*University projects\s*</);
+  assert.match(html, />\s*Personal Projects\s*</);
   assert.equal(getProjectCardsBetweenHeadings(html, "Featured projects", "In development").length, 3);
   assert.equal(getProjectCardsBetweenHeadings(html, "In development", "University projects").length, 1);
-  assert.equal(getProjectCardsBetweenHeadings(html, "University projects").length, 2);
+  assert.equal(getProjectCardsBetweenHeadings(html, "University projects", "Personal Projects").length, 2);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Personal Projects").length, 1);
+  assert.match(html, />\s*AstroPortfolio — Personal Developer Portfolio\s*</);
   assert.ok(/<h1\b[^>]*>\s*Featured projects\s*<\/h1>/.test(html));
   assert.equal(/<h1\b[^>]*>\s*All projects\s*<\/h1>/.test(html), false);
   assert.match(html, /id="featured-projects"/);
   assert.match(html, /id="in-development"/);
   assert.match(html, /id="university-projects"/);
-  for (const href of ["#featured-projects", "#in-development", "#university-projects"]) {
+  assert.match(html, /id="personal-projects"/);
+  for (const href of ["#featured-projects", "#in-development", "#university-projects", "#personal-projects"]) {
     assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
     assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
+  }
+  const personalCard = getProjectCardsBetweenHeadings(html, "Personal Projects")[0][0];
+  assert.match(personalCard, /Bilingual developer portfolio built with Astro/);
+  assert.match(personalCard, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
+  assert.match(personalCard, />\s*Repository\s*</);
+  for (const snippet of [
+    "Published / Evolving",
+    "I needed a dedicated platform to showcase my software projects",
+    "I built a bilingual static website with reusable components",
+    "A portfolio published on GitHub Pages",
+    "OpenSpec",
+  ]) {
+    assert.match(personalCard, new RegExp(escapeRegExp(snippet)));
   }
   assert.equal([...html.matchAll(/href="\/AstroPortfolio\/en\/#projects"/g)].length, 1);
   assert.match(html, /href="\/AstroPortfolio\/en\/#top"/);
   assert.match(html, /href="\/AstroPortfolio\/es\/proyectos\/"/);
   assert.doesNotMatch(html, /href="\/en\/#(?:about|contact)"/);
+});
+
+test("AstroPortfolio remains outside the three featured home projects", () => {
+  for (const locale of ["es", "en"]) {
+    const cards = getProjectCardBlocks(readHtml(locale));
+
+    assert.equal(cards.length, 3, `Expected three featured project cards on ${locale} home`);
+    assert.equal(
+      cards.some(([markup]) => markup.includes("AstroPortfolio")),
+      false,
+      `Expected AstroPortfolio to remain catalog-only in ${locale}`,
+    );
+  }
 });
 
 test("home project sections link to their localized project catalogs", () => {
@@ -355,7 +402,7 @@ test("catalog keeps one divider before featured projects and later group separat
       ([, attributes]) => attributes.match(/\bclass="([^"]*)"/)?.[1] ?? "",
     );
 
-    assert.equal(sectionClasses.length, 3, `Expected three project groups in ${locale}`);
+    assert.equal(sectionClasses.length, 4, `Expected four project groups in ${locale}`);
 
     for (const [index, className] of sectionClasses.entries()) {
       assert.match(

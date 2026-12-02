@@ -20,6 +20,7 @@ export type ProjectCollection = {
   featured: Project[];
   inDevelopment: Project[];
   academic: Project[];
+  personal: Project[];
 };
 
 export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
@@ -108,6 +109,31 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         status: "Universitario / Concurrencia",
       },
     ],
+    personal: [
+      {
+        title: "AstroPortfolio — Portafolio personal",
+        description:
+          "Portafolio web bilingüe desarrollado con Astro para documentar proyectos, presentar soluciones técnicas y consolidar mi identidad profesional.",
+        problem:
+          "Necesitaba un espacio propio para presentar mis proyectos de desarrollo, explicar los problemas que resuelven y centralizar mi presencia profesional.",
+        solution:
+          "Construí un sitio estático bilingüe con componentes reutilizables, contenido centralizado, transiciones de navegación, pruebas automatizadas y despliegue mediante GitHub Actions.",
+        result:
+          "Un portafolio publicado en GitHub Pages, con una estructura modular que facilita incorporar nuevos proyectos y mantener la coherencia entre idiomas.",
+        tech: [
+          "Astro",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "Node.js",
+          "GitHub Actions",
+          "GitHub Pages",
+          "OpenSpec",
+        ],
+        status: "Publicado / En evolución",
+        repository: "https://github.com/Edwd3v/AstroPortfolio",
+      },
+    ],
   },
   en: {
     featured: [
@@ -194,6 +220,31 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         status: "University / Concurrency",
       },
     ],
+    personal: [
+      {
+        title: "AstroPortfolio — Personal Developer Portfolio",
+        description:
+          "Bilingual developer portfolio built with Astro to document projects, showcase technical solutions, and consolidate my professional identity.",
+        problem:
+          "I needed a dedicated platform to showcase my software projects, explain the problems they solve, and centralize my professional presence.",
+        solution:
+          "I built a bilingual static website with reusable components, centralized content, navigation transitions, automated tests, and deployment through GitHub Actions.",
+        result:
+          "A portfolio published on GitHub Pages with a modular architecture that makes it easier to add projects and maintain consistency across languages.",
+        tech: [
+          "Astro",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "Node.js",
+          "GitHub Actions",
+          "GitHub Pages",
+          "OpenSpec",
+        ],
+        status: "Published / Evolving",
+        repository: "https://github.com/Edwd3v/AstroPortfolio",
+      },
+    ],
   },
 };
 
@@ -201,4 +252,5 @@ export const projects: Project[] = [
   ...localizedProjects.es.featured,
   ...localizedProjects.es.inDevelopment,
   ...localizedProjects.es.academic,
+  ...localizedProjects.es.personal,
 ];
