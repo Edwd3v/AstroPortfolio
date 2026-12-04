@@ -67,7 +67,7 @@ const headingId = `project-card-${id}`;
         height="504"
         loading="lazy"
         decoding="async"
-        class="absolute inset-0 h-full w-full object-cover opacity-60 transition-opacity duration-300 ease-out motion-reduce:transition-none group-hover:opacity-35 group-focus-visible:opacity-35 md:opacity-100"
+        class={`absolute inset-0 h-full w-full ${image.fit === "contain" ? "object-contain" : "object-cover"} opacity-60 transition-opacity duration-300 ease-out motion-reduce:transition-none group-hover:opacity-35 group-focus-visible:opacity-35 md:opacity-100`}
       />
       <span
         aria-hidden="true"

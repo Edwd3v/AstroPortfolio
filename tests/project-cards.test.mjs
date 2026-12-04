@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -93,6 +93,9 @@ function assertProjectCards(locale, expectedCards, page = "") {
     assert.match(cardHtml, /md:group-focus-visible:opacity-100/);
     assert.match(cardHtml, /md:opacity-0/);
     assert.match(cardHtml, /motion-reduce:transition-none/);
+    if (expectedCard.image === "projects/sisben-management-report.png") {
+      assert.match(cardHtml, /object-contain/);
+    }
   }
 }
 
@@ -103,7 +106,16 @@ const expectedCards = {
       description: "Herramienta en Python que convierte archivos preparados de SISBENAPP",
       status: "Funcional / En evolución",
       href: "/AstroPortfolio/es/proyectos/indicadores-sisben/",
-      image: "projects/sisben-indicators.svg",
+      image: "projects/sisben-management-report.png",
+      gallerySources: [
+        "projects/sisben-management-report.png",
+        "projects/sisben-approved-requests.png",
+        "projects/sisben-response-times.png",
+        "projects/sisben-pending-backlog.png",
+        "projects/sisben-terminal-input-checks.png",
+        "projects/sisben-terminal-period-selection.png",
+        "projects/sisben-terminal-report-generation.png",
+      ],
     },
     {
       title: "Convocatorias segmentadas por WhatsApp",
@@ -154,7 +166,16 @@ const expectedCards = {
       description: "Python tool that turns prepared SISBENAPP files",
       status: "Functional / Evolving",
       href: "/AstroPortfolio/en/projects/sisben-indicators/",
-      image: "projects/sisben-indicators.svg",
+      image: "projects/sisben-management-report.png",
+      gallerySources: [
+        "projects/sisben-management-report.png",
+        "projects/sisben-approved-requests.png",
+        "projects/sisben-response-times.png",
+        "projects/sisben-pending-backlog.png",
+        "projects/sisben-terminal-input-checks.png",
+        "projects/sisben-terminal-period-selection.png",
+        "projects/sisben-terminal-report-generation.png",
+      ],
     },
     {
       title: "Segmented WhatsApp Outreach",
@@ -224,7 +245,15 @@ test("all catalog cards show their project visual and link to localized detail p
   }
 });
 
-test("localized project detail pages render single-column narratives and navigable SVG galleries", () => {
+test("localized project detail pages render single-column narratives and navigable image galleries", () => {
+  const compiledCss = readdirSync(resolve(root, "dist/_astro"))
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(resolve(root, "dist/_astro", file), "utf8"))
+    .join("\n");
+
+  assert.match(compiledCss, /\.project-gallery__track\{[^}]*scrollbar-width:\s*none/);
+  assert.match(compiledCss, /\.project-gallery__track::-webkit-scrollbar\{display:none\}/);
+
   for (const locale of ["es", "en"]) {
     const projectPages = locale === "es" ? "proyectos" : "projects";
 
@@ -237,10 +266,11 @@ test("localized project detail pages render single-column narratives and navigab
       const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
       const problemTitle = locale === "es" ? "Problema" : "Problem";
       const backLabel = locale === "es" ? "Volver a todos los proyectos" : "Back to all projects";
+      const gallerySlideCount = project.gallerySources?.length ?? 2;
       const galleryControlsLabel =
         locale === "es"
-          ? "Navegación de la galería 1 de 2"
-          : "Gallery controls 1 of 2";
+          ? `Navegación de la galería 1 de ${gallerySlideCount}`
+          : `Gallery controls 1 of ${gallerySlideCount}`;
       const githubLabel =
         project.href.includes("/astroportfolio/")
           ? locale === "es"
@@ -257,8 +287,47 @@ test("localized project detail pages render single-column narratives and navigab
       const galleryImages = [
         ...html.matchAll(/<img\b[^>]*src="\/AstroPortfolio\/(projects\/[^"]+)"[^>]*alt="([^"]+)"/g),
       ];
-      assert.equal(galleryImages.length, 2, `Expected two gallery slides for ${project.title}`);
-      assert.equal(new Set(galleryImages.map(([, src]) => src)).size, 2);
+      assert.equal(
+        galleryImages.length,
+        gallerySlideCount,
+        `Expected ${gallerySlideCount} gallery slides for ${project.title}`,
+      );
+      assert.equal(
+        new Set(galleryImages.map(([, src]) => src)).size,
+        gallerySlideCount,
+      );
+      if (project.gallerySources) {
+        assert.deepEqual(
+          galleryImages.map(([, src]) => src),
+          project.gallerySources,
+          `Expected the approved SISBÉN images in carousel order for ${locale}`,
+        );
+        assert.match(
+          html,
+          /class="mx-auto aspect-\[10\/7\] w-full max-w-\[640px\] overflow-hidden/,
+          `Expected the SISBÉN gallery frame to stay compact in ${locale}`,
+        );
+        assert.match(
+          html,
+          /<figcaption class="mx-auto flex w-full max-w-\[640px\] items-center justify-between gap-3">/,
+          `Expected the SISBÉN gallery controls to align with the image in ${locale}`,
+        );
+        assert.match(
+          html,
+          /class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text\/55 transition-colors hover:bg-text\/\[0\.06\] hover:text-accent/,
+          `Expected restrained gallery arrows in ${locale}`,
+        );
+        assert.equal(
+          (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
+          gallerySlideCount - 1,
+          `Expected SISBÉN images other than image 07 to retain their full frame in ${locale}`,
+        );
+        assert.match(
+          html,
+          /<img\b(?=[^>]*src="\/AstroPortfolio\/projects\/sisben-terminal-report-generation\.png")(?=[^>]*class="block h-full w-full object-cover object-left")[^>]*>/,
+          `Expected image 07 to crop from the left in ${locale}`,
+        );
+      }
       for (const [, src, alt] of galleryImages) {
         assert.ok(alt.length > 0, `Expected meaningful alt text for ${src}`);
         assert.ok(
@@ -266,7 +335,6 @@ test("localized project detail pages render single-column narratives and navigab
           `Expected ${src} in the production build`,
         );
       }
-      assert.match(html, /Conceptual|conceptual|conceptual/);
       assert.match(html, /class="[^"]*project-gallery__track[^"]*snap-x[^"]*snap-mandatory/);
       assert.match(html, /href="#project-gallery-[a-z-]+-2"/);
       assert.ok(html.includes(`aria-label="${galleryControlsLabel}"`));

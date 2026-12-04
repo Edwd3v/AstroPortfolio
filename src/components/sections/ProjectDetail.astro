@@ -92,6 +92,7 @@ const links = [
     <ul
       tabindex="0"
       aria-label={copy.gallery}
+      data-project-gallery
       class="project-gallery__track flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg motion-reduce:scroll-auto"
     >
       {
@@ -105,7 +106,7 @@ const links = [
               class="min-w-0 shrink-0 basis-full snap-start"
             >
               <figure class="space-y-3">
-                <div class="aspect-[10/7] overflow-hidden rounded-2xl border border-text/12 bg-text/[0.045]">
+                <div class="mx-auto aspect-[10/7] w-full max-w-[640px] overflow-hidden rounded-2xl border border-text/12 bg-text/[0.045]">
                   <img
                     src={sitePath(image.src)}
                     alt={image.alt}
@@ -114,25 +115,26 @@ const links = [
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchpriority={index === 0 ? "high" : "auto"}
                     decoding="async"
-                    class="block h-full w-full object-cover"
+                    class={`block h-full w-full ${image.fit === "contain" ? "object-contain" : "object-cover"}${image.position === "left" ? " object-left" : ""}`}
                   />
                 </div>
-                <figcaption class="flex items-center justify-between gap-4">
-                  <span class="text-sm leading-relaxed text-text/65">
+                <figcaption class="mx-auto flex w-full max-w-[640px] items-center justify-between gap-3">
+                  <span class="min-w-0 flex-1 text-sm leading-relaxed text-text/60">
                     {image.caption}
                   </span>
                   <div
                     role="group"
                     aria-label={`${copy.galleryNavigation} ${index + 1} ${copy.of} ${gallery.length}`}
-                    class="flex shrink-0 items-center gap-2"
+                    class="flex shrink-0 items-center gap-0.5"
                   >
-                    <span class="min-w-12 text-center font-heading text-[10px] tracking-[0.12em] text-text/55">
+                    <span class="min-w-12 text-center font-heading text-[10px] tabular-nums tracking-[0.08em] text-text/45">
                       {String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}
                     </span>
                     <a
                       href={`#${gallerySlideId(previousIndex)}`}
+                      data-gallery-target={gallerySlideId(previousIndex)}
                       aria-label={`${copy.previousImage} ${previousIndex + 1} ${copy.of} ${gallery.length}`}
-                      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/15 bg-bg/40 text-text/75 transition-colors hover:border-accent/35 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                      class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/55 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                     >
                       <svg
                         class="h-4 w-4"
@@ -152,8 +154,9 @@ const links = [
                     </a>
                     <a
                       href={`#${gallerySlideId(nextIndex)}`}
+                      data-gallery-target={gallerySlideId(nextIndex)}
                       aria-label={`${copy.nextImage} ${nextIndex + 1} ${copy.of} ${gallery.length}`}
-                      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/15 bg-bg/40 text-text/75 transition-colors hover:border-accent/35 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                      class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/55 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                     >
                       <svg
                         class="h-4 w-4"

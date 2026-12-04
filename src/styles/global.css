@@ -19,6 +19,15 @@ body {
   overflow-x: hidden;
 }
 
+.project-gallery__track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
 body::before {
   content: "";
   position: fixed;

@@ -11,6 +11,8 @@ export type ProjectImage = {
   src: string;
   alt: string;
   caption: string;
+  fit?: "cover" | "contain";
+  position?: "left";
 };
 
 export type Project = {
@@ -103,15 +105,48 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         tech: ["Python", "Pandas", "OpenPyXL", "Jinja2", "Matplotlib", "Excel"],
         status: "Funcional / En evolución",
         image: {
-          src: "projects/sisben-indicators.svg",
-          alt: "Ilustración conceptual del flujo de registros ficticios a indicadores y seguimiento mensual; no representa datos reales.",
-          caption: "Ilustración conceptual; no muestra datos ni una interfaz real.",
+          src: "projects/sisben-management-report.png",
+          alt: "Tablero ejecutivo de un informe de gestión SISBÉN para el segundo semestre de 2026, con indicadores agregados.",
+          caption: "Extracto del informe de gestión SISBÉN — S2 2026.",
+          fit: "contain",
         },
         gallery: [
           {
-            src: "projects/sisben-indicators-follow-up.svg",
-            alt: "Vista conceptual de indicadores mensuales agrupados por etapa, sin registros ni cifras reales.",
-            caption: "Vista provisional de seguimiento; no contiene datos reales ni representa una interfaz existente.",
+            src: "projects/sisben-approved-requests.png",
+            alt: "Gráfica de barras que compara solicitudes aprobadas locales y foráneas en tres semestres; S2 2026 suma 207 solicitudes.",
+            caption: "Distribución de solicitudes aprobadas por período.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-response-times.png",
+            alt: "Gráfica de tendencia del tiempo promedio de respuesta, desde 12 días en S1 2025 hasta 26 días en S2 2026.",
+            caption: "Tendencia del tiempo promedio de respuesta.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-pending-backlog.png",
+            alt: "Gráfica agregada del rezago al cierre de S2 2026: 33 solicitudes pendientes superan los 31 días y la permanencia promedio es de 92,1 días.",
+            caption: "Antigüedad de las solicitudes pendientes — S2 2026.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-terminal-input-checks.png",
+            alt: "Terminal del generador que muestra la validación de archivos de entrada y las opciones de tipo de informe.",
+            caption: "Validación de archivos y selección del tipo de informe.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-terminal-period-selection.png",
+            alt: "Terminal con las opciones para seleccionar el período semestral de un informe.",
+            caption: "Selección del período del informe.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-terminal-report-generation.png",
+            alt: "Salida de terminal que confirma la generación de un informe PDF de 21 páginas; se ocultaron las rutas locales.",
+            caption: "Generación del informe y confirmación del resultado.",
+            fit: "cover",
+            position: "left",
           },
         ],
       },
@@ -347,15 +382,48 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         tech: ["Python", "Pandas", "OpenPyXL", "Jinja2", "Matplotlib", "Excel"],
         status: "Functional / Evolving",
         image: {
-          src: "projects/sisben-indicators.svg",
-          alt: "Conceptual illustration of fictional records becoming indicators for monthly follow-up; it does not depict real data.",
-          caption: "Conceptual illustration; it does not show real data or an actual interface.",
+          src: "projects/sisben-management-report.png",
+          alt: "Executive dashboard from a SISBÉN management report for the second half of 2026, showing aggregated indicators.",
+          caption: "Excerpt from the SISBÉN management report — H2 2026.",
+          fit: "contain",
         },
         gallery: [
           {
-            src: "projects/sisben-indicators-follow-up.svg",
-            alt: "Conceptual view of monthly indicators grouped by stage, with no real records or figures.",
-            caption: "Provisional follow-up view; it contains no real data and does not depict an existing interface.",
+            src: "projects/sisben-approved-requests.png",
+            alt: "Bar chart comparing locally handled and external approved requests across three semesters; S2 2026 totals 207 requests.",
+            caption: "Approved requests by reporting period.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-response-times.png",
+            alt: "Line chart of average response time, rising from 12 days in S1 2025 to 26 days in S2 2026.",
+            caption: "Average response-time trend.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-pending-backlog.png",
+            alt: "Aggregated S2 2026 backlog chart: 33 pending requests exceed 31 days, with an average age of 92.1 days.",
+            caption: "Age of pending requests — S2 2026.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-terminal-input-checks.png",
+            alt: "Generator terminal showing input-file checks and report-type options.",
+            caption: "Input-file checks and report-type selection.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-terminal-period-selection.png",
+            alt: "Terminal showing options for selecting a semester for the management report.",
+            caption: "Selecting the report period.",
+            fit: "contain",
+          },
+          {
+            src: "projects/sisben-terminal-report-generation.png",
+            alt: "Terminal output confirming a 21-page PDF report was generated; local paths have been removed.",
+            caption: "Report generation and completion confirmation.",
+            fit: "cover",
+            position: "left",
           },
         ],
       },

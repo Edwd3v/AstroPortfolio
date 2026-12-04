@@ -222,6 +222,7 @@ const circuitTracesUrl = sitePath("circuit-traces.svg");
     <script>
       import { initLogoDecode } from "../scripts/logo-decode.js";
       import { initEmailCopy } from "../scripts/email-copy.js";
+      import { initProjectGallery } from "../scripts/project-gallery.js";
       import { initSectionNavigation } from "../scripts/section-nav.js";
       import { initSpotlight } from "../scripts/spotlight.js";
 
@@ -252,6 +253,7 @@ const circuitTracesUrl = sitePath("circuit-traces.svg");
         document.body.dataset.sidebarFooterReady = "true";
 
         trackCleanup(initEmailCopy());
+        trackCleanup(initProjectGallery());
         trackCleanup(initSpotlight());
         trackCleanup(initSectionNavigation());
       }
