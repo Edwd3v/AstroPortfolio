@@ -4,6 +4,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
+const localizedProjectSlugs = [
+  { es: "indicadores-sisben", en: "sisben-indicators" },
+  { es: "envio-mensajes-whatsapp", en: "whatsapp-automation" },
+  { es: "newmann", en: "newmann-notes-agent" },
+  { es: "panel-portafolio-inversion", en: "investment-portfolio" },
+  { es: "logiexpress", en: "logiexpress" },
+  { es: "simulador-estacionamiento", en: "smart-parking-simulator" },
+  { es: "astroportfolio", en: "astroportfolio" },
+];
 
 function readHtml(locale) {
   return readFileSync(resolve(root, `dist/${locale}/index.html`), "utf8");
@@ -15,6 +24,19 @@ function readCatalogHtml(locale) {
       ? "dist/es/proyectos/index.html"
       : "dist/en/projects/index.html";
   return readFileSync(resolve(root, path), "utf8");
+}
+
+function readProjectDetailHtml(locale, slug) {
+  const section = locale === "es" ? "proyectos" : "projects";
+  const path = `dist/${locale}/${section}/${slug}/index.html`;
+
+  return readFileSync(resolve(root, path), "utf8");
+}
+
+function readSisbenDetailHtml(locale) {
+  const slug = locale === "es" ? "indicadores-sisben" : "sisben-indicators";
+
+  return readProjectDetailHtml(locale, slug);
 }
 
 function readBuiltCss() {
@@ -296,6 +318,20 @@ test("localized SEO titles and descriptions are specific to each page", () => {
       description:
         "Explore Edwd3v's software projects and learn about the solutions, technologies, and goals behind each one.",
     },
+    {
+      html: readSisbenDetailHtml("es"),
+      lang: "es",
+      title: "Automatización de indicadores del SISBÉN | Edwd3v",
+      description:
+        "Scripts en Python para convertir históricos de solicitudes en indicadores útiles para el seguimiento mensual.",
+    },
+    {
+      html: readSisbenDetailHtml("en"),
+      lang: "en",
+      title: "SISBÉN Indicators Automation | Edwd3v",
+      description:
+        "Python scripts that turn request history into useful indicators for monthly operational follow-up.",
+    },
   ];
 
   for (const { html, lang, title, description } of pages) {
@@ -313,6 +349,26 @@ test("localized SEO titles and descriptions are specific to each page", () => {
   }
 });
 
+test("all generated project detail pages keep localized titles and descriptions", () => {
+  for (const [locale, slug] of [
+    ...localizedProjectSlugs.map(({ es }) => ["es", es]),
+    ...localizedProjectSlugs.map(({ en }) => ["en", en]),
+  ]) {
+    const html = readProjectDetailHtml(locale, slug);
+    const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.trim();
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const metadataDescription = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    const pageDescription = html
+      .match(/<h1\b[^>]*>[\s\S]*?<\/h1>\s*<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1]
+      ?.replace(/<[^>]+>/g, "")
+      .trim();
+
+    assert.ok(heading, `Expected an h1 on ${locale}/${slug}`);
+    assert.equal(title, `${heading} | Edwd3v`);
+    assert.equal(metadataDescription, pageDescription);
+  }
+});
+
 test("each localized page has one absolute canonical with the GitHub Pages base", () => {
   const pages = [
     [readHtml("es"), "https://edwd3v.github.io/AstroPortfolio/es/"],
@@ -325,6 +381,16 @@ test("each localized page has one absolute canonical with the GitHub Pages base"
       readCatalogHtml("en"),
       "https://edwd3v.github.io/AstroPortfolio/en/projects/",
     ],
+    ...localizedProjectSlugs.flatMap(({ es, en }) => [
+      [
+        readProjectDetailHtml("es", es),
+        `https://edwd3v.github.io/AstroPortfolio/es/proyectos/${es}/`,
+      ],
+      [
+        readProjectDetailHtml("en", en),
+        `https://edwd3v.github.io/AstroPortfolio/en/projects/${en}/`,
+      ],
+    ]),
   ];
 
   for (const [html, expectedCanonical] of pages) {
@@ -356,6 +422,18 @@ test("localized pages have reciprocal hreflang links with Spanish x-default", ()
     [readHtml("en"), expectedAlternates],
     [readCatalogHtml("es"), expectedCatalogAlternates],
     [readCatalogHtml("en"), expectedCatalogAlternates],
+    ...localizedProjectSlugs.flatMap(({ es, en }) => {
+      const expectedAlternates = {
+        es: `https://edwd3v.github.io/AstroPortfolio/es/proyectos/${es}/`,
+        en: `https://edwd3v.github.io/AstroPortfolio/en/projects/${en}/`,
+        "x-default": `https://edwd3v.github.io/AstroPortfolio/es/proyectos/${es}/`,
+      };
+
+      return [
+        [readProjectDetailHtml("es", es), expectedAlternates],
+        [readProjectDetailHtml("en", en), expectedAlternates],
+      ];
+    }),
   ];
 
   for (const [html, expected] of pages) {
@@ -373,6 +451,34 @@ test("localized pages have reciprocal hreflang links with Spanish x-default", ()
   }
 });
 
+test("all project detail pages switch locale and return to the matching catalog", () => {
+  for (const { es, en } of localizedProjectSlugs) {
+    for (const [locale, slug, target, catalog] of [
+      [
+        "es",
+        es,
+        `/AstroPortfolio/en/projects/${en}/`,
+        "/AstroPortfolio/es/proyectos/",
+      ],
+      [
+        "en",
+        en,
+        `/AstroPortfolio/es/proyectos/${es}/`,
+        "/AstroPortfolio/en/projects/",
+      ],
+    ]) {
+      const html = readProjectDetailHtml(locale, slug);
+      const languageSwitches = [
+        ...html.matchAll(/<a\b[^>]*data-language-switch[^>]*>/g),
+      ].map((match) => match[0]);
+
+      assert.equal(languageSwitches.length, 2);
+      assert.ok(languageSwitches.every((anchor) => anchor.includes(`href="${target}"`)));
+      assert.match(html, new RegExp(`<a\\b[^>]*href="${catalog.replaceAll("/", "\\/")}"`));
+    }
+  }
+});
+
 test("the root language redirect remains noindex and has no canonical or hreflang", () => {
   const rootHtml = readFileSync(resolve(root, "dist/index.html"), "utf8");
 
@@ -387,6 +493,10 @@ test("localized pages expose complete Open Graph and Twitter image metadata", ()
     [readHtml("en"), "en_US", "es_CO", "Edwd3v: software that simplifies work, Python, data, and automation"],
     [readCatalogHtml("es"), "es_CO", "en_US", "Edwd3v: software que simplifica el trabajo, Python, datos y automatización"],
     [readCatalogHtml("en"), "en_US", "es_CO", "Edwd3v: software that simplifies work, Python, data, and automation"],
+    ...localizedProjectSlugs.flatMap(({ es, en }) => [
+      [readProjectDetailHtml("es", es), "es_CO", "en_US", "Edwd3v: software que simplifica el trabajo, Python, datos y automatización"],
+      [readProjectDetailHtml("en", en), "en_US", "es_CO", "Edwd3v: software that simplifies work, Python, data, and automation"],
+    ]),
   ];
 
   for (const [html, locale, alternateLocale, imageAlt] of pages) {
@@ -442,6 +552,10 @@ test("localized JSON-LD describes the verified person and bilingual website", ()
     readHtml("en"),
     readCatalogHtml("es"),
     readCatalogHtml("en"),
+    ...localizedProjectSlugs.flatMap(({ es, en }) => [
+      readProjectDetailHtml("es", es),
+      readProjectDetailHtml("en", en),
+    ]),
   ];
   const expectedPersonId = "https://edwd3v.github.io/AstroPortfolio/#person";
   const expectedWebsiteId = "https://edwd3v.github.io/AstroPortfolio/#website";
@@ -473,7 +587,7 @@ test("localized JSON-LD describes the verified person and bilingual website", ()
   }
 });
 
-test("the sitemap contains the four indexable localized pages and excludes the root redirect", () => {
+test("the sitemap contains all eighteen indexable localized pages and excludes the root redirect", () => {
   const dist = resolve(root, "dist");
   const sitemapFiles = readdirSync(dist).filter((file) => /^sitemap-\d+\.xml$/.test(file));
   const expectedUrls = [
@@ -481,7 +595,11 @@ test("the sitemap contains the four indexable localized pages and excludes the r
     "https://edwd3v.github.io/AstroPortfolio/en/projects/",
     "https://edwd3v.github.io/AstroPortfolio/es/",
     "https://edwd3v.github.io/AstroPortfolio/es/proyectos/",
-  ];
+    ...localizedProjectSlugs.flatMap(({ es, en }) => [
+      `https://edwd3v.github.io/AstroPortfolio/en/projects/${en}/`,
+      `https://edwd3v.github.io/AstroPortfolio/es/proyectos/${es}/`,
+    ]),
+  ].sort();
 
   assert.ok(sitemapFiles.length > 0, "the build should emit sitemap XML");
   const entries = sitemapFiles.flatMap((file) => {

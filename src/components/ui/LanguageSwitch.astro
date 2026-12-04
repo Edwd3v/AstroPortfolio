@@ -5,19 +5,26 @@ import { sitePath } from "../../config/paths";
 type Props = {
   class?: string;
   locale?: Locale;
-  page?: "home" | "projects";
+  page?: "home" | "projects" | "project-detail";
+  alternateHref?: string;
 };
 
-const { class: className = "", locale = defaultLocale, page = "home" } = Astro.props as Props;
+const {
+  class: className = "",
+  locale = defaultLocale,
+  page = "home",
+  alternateHref,
+} = Astro.props as Props;
 const isSpanish = locale === "es";
-const targetHref =
+const targetHref = alternateHref ?? (
   page === "projects"
     ? isSpanish
       ? sitePath("en/projects/")
       : sitePath("es/proyectos/")
     : isSpanish
       ? sitePath("en/")
-      : sitePath("es/");
+      : sitePath("es/")
+);
 const spanishState = isSpanish ? "is-active" : "is-idle";
 const englishState = isSpanish ? "is-idle" : "is-active";
 const spanishLabel = "ES";

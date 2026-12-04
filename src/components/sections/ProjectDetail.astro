@@ -1,0 +1,199 @@
+---
+import BackArrowLink from "../ui/BackArrowLink.astro";
+import { sitePath } from "../../config/paths";
+import { localizedSite } from "../../config/site";
+import type { Project, ProjectLocale } from "../../data/projects";
+
+type Props = {
+  locale: ProjectLocale;
+  project: Project;
+};
+
+const { locale, project } = Astro.props as Props;
+const copy = {
+  es: {
+    back: "Volver a todos los proyectos",
+    gallery: "Galería del proyecto",
+    problem: "Problema",
+    workflow: "Cómo funciona",
+    result: "Resultado",
+    stack: "Stack técnico",
+    links: "Enlaces",
+    repository: "Repositorio del proyecto",
+    githubProfile: "Perfil de GitHub",
+  },
+  en: {
+    back: "Back to all projects",
+    gallery: "Project gallery",
+    problem: "Problem",
+    workflow: "How it works",
+    result: "Outcome",
+    stack: "Stack",
+    links: "Links",
+    repository: "Project repository",
+    githubProfile: "GitHub profile",
+  },
+}[locale];
+const catalogHref = sitePath(
+  locale === "es" ? "es/proyectos/" : "en/projects/",
+);
+const gallery = project.gallery?.length ? project.gallery : [project.image];
+const githubProfileHref = localizedSite[locale].socialLinks.find(
+  ({ label }) => label === "GitHub",
+)?.href;
+const projectLink = project.repository
+  ? { href: project.repository, label: copy.repository }
+  : githubProfileHref
+    ? { href: githubProfileHref, label: copy.githubProfile }
+    : undefined;
+const links = [
+  ...(projectLink ? [projectLink] : []),
+  ...(project.links ?? []),
+];
+---
+
+<article class="mx-auto max-w-5xl space-y-10 pb-24">
+  <BackArrowLink href={catalogHref} label={copy.back} />
+
+  <header class="space-y-5 border-b border-text/10 pb-8">
+    {project.status && (
+      <p class="w-fit rounded-full border border-accent/25 bg-accent/8 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-accent/85">
+        {project.status}
+      </p>
+    )}
+    <h1 class="max-w-4xl font-heading text-3xl leading-tight tracking-[0.02em] text-text md:text-4xl lg:text-5xl">
+      {project.title}
+    </h1>
+    <p class="max-w-3xl text-base leading-relaxed text-text/80 md:text-lg">
+      {project.description}
+    </p>
+  </header>
+
+  <section aria-labelledby="project-detail-gallery" class="space-y-5">
+    <h2
+      id="project-detail-gallery"
+      class="font-heading text-lg uppercase tracking-[0.16em] text-accent/85 md:text-xl"
+    >
+      {copy.gallery}
+    </h2>
+    <ul class="grid gap-5 md:grid-cols-2">
+      {gallery.map((image) => (
+        <li>
+          <figure class="space-y-3">
+            <div class="overflow-hidden rounded-2xl border border-text/12 bg-text/[0.045]">
+              <img
+                src={sitePath(image.src)}
+                alt={image.alt}
+                width="720"
+                height="504"
+                fetchpriority="high"
+                decoding="async"
+                class="block h-auto w-full object-cover"
+              />
+            </div>
+            <figcaption class="text-sm leading-relaxed text-text/65">
+              {image.caption}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="grid gap-8 md:grid-cols-2">
+    {project.problem && (
+      <section
+        aria-labelledby="project-detail-problem"
+        class="space-y-3 border-t border-text/10 pt-5"
+      >
+        <h2
+          id="project-detail-problem"
+          class="font-heading text-sm uppercase tracking-[0.18em] text-accent/85 md:text-base"
+        >
+          {copy.problem}
+        </h2>
+        <p class="text-base leading-relaxed text-text/80 md:text-lg">
+          {project.problem}
+        </p>
+      </section>
+    )}
+
+    <section
+      aria-labelledby="project-detail-workflow"
+      class="space-y-3 border-t border-text/10 pt-5"
+    >
+      <h2
+        id="project-detail-workflow"
+        class="font-heading text-sm uppercase tracking-[0.18em] text-accent/85 md:text-base"
+      >
+        {copy.workflow}
+      </h2>
+      <ol class="list-inside list-decimal space-y-3 text-base leading-relaxed text-text/80 md:text-lg">
+        {project.workflow.map((step) => <li>{step}</li>)}
+      </ol>
+    </section>
+
+    {project.result && (
+      <section
+        aria-labelledby="project-detail-result"
+        class="space-y-3 border-t border-text/10 pt-5"
+      >
+        <h2
+          id="project-detail-result"
+          class="font-heading text-sm uppercase tracking-[0.18em] text-accent/85 md:text-base"
+        >
+          {copy.result}
+        </h2>
+        <p class="text-base leading-relaxed text-text/80 md:text-lg">
+          {project.result}
+        </p>
+      </section>
+    )}
+  </div>
+
+  {project.tech.length > 0 && (
+    <section
+      aria-labelledby="project-detail-stack"
+      class="space-y-4 border-t border-text/10 pt-6"
+    >
+      <h2
+        id="project-detail-stack"
+        class="font-heading text-sm uppercase tracking-[0.18em] text-text/65 md:text-base"
+      >
+        {copy.stack}
+      </h2>
+      <ul class="flex flex-wrap gap-2" aria-label={copy.stack}>
+        {project.tech.map((item) => (
+          <li class="rounded-full border border-text/12 bg-text/[0.035] px-3 py-1.5 text-sm text-text/75">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {links.length > 0 && (
+    <section aria-labelledby="project-detail-links" class="space-y-4 border-t border-text/10 pt-6">
+      <h2
+        id="project-detail-links"
+        class="font-heading text-sm uppercase tracking-[0.18em] text-text/65 md:text-base"
+      >
+        {copy.links}
+      </h2>
+      <ul class="flex flex-wrap gap-3">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center rounded-lg border border-accent/30 bg-accent/5 px-4 text-sm text-accent/90 transition-colors hover:border-accent/55 hover:bg-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</article>

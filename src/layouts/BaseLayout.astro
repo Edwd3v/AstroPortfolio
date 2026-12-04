@@ -9,9 +9,14 @@ import "../styles/global.css";
 
 type Props = {
   locale?: Locale;
-  page?: "home" | "projects";
+  page?: "home" | "projects" | "project-detail";
   pageTitle?: string;
   pageDescription?: string;
+  localizedPaths?: {
+    es: string;
+    en: string;
+    default: string;
+  };
 };
 
 const {
@@ -19,6 +24,7 @@ const {
   page = "home",
   pageTitle: pageTitleOverride,
   pageDescription: pageDescriptionOverride,
+  localizedPaths,
 } = Astro.props as Props;
 const { labels, siteConfig, socialLinks } = localizedSite[locale];
 const { locale: ogLocale, name, seo, title } = siteConfig;
@@ -40,7 +46,7 @@ const socialImageUrl =
       ? ogImage
       : absoluteUrl(sitePath(ogImage))
     : "";
-const alternatePaths = isProjectCatalog
+const defaultAlternatePaths = isProjectCatalog
   ? {
       es: sitePath("es/proyectos/"),
       en: sitePath("en/projects/"),
@@ -51,8 +57,10 @@ const alternatePaths = isProjectCatalog
       en: sitePath("en/"),
       default: sitePath("es/"),
     };
+const alternatePaths = localizedPaths ?? defaultAlternatePaths;
 const canonicalPath = locale === "es" ? alternatePaths.es : alternatePaths.en;
 const canonicalUrl = absoluteUrl(canonicalPath);
+const languageSwitchHref = locale === "es" ? alternatePaths.en : alternatePaths.es;
 const alternateUrls = baseUrl
   ? {
       es: absoluteUrl(alternatePaths.es),
@@ -194,11 +202,11 @@ const circuitTracesUrl = sitePath("circuit-traces.svg");
       {labels.skipToContent}
     </a>
 
-    <Header locale={locale} page={page} />
+    <Header locale={locale} page={page} alternateHref={languageSwitchHref} />
 
     <div class="mx-auto max-w-7xl">
       <div class="md:grid md:grid-cols-[420px_1fr] md:gap-12 lg:gap-20">
-        <Sidebar locale={locale} page={page} />
+         <Sidebar locale={locale} page={page} alternateHref={languageSwitchHref} />
 
         <main
           id="main"

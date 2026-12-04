@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -13,22 +13,8 @@ function readHtml(locale, page = "") {
   return readFileSync(resolve(root, route), "utf8");
 }
 
-function readCssBundle(html) {
-  const match = html.match(/<link rel="stylesheet" href="([^"]+\.css)">/);
-
-  assert.ok(match, "Expected built HTML to reference a CSS bundle");
-
-  const assetPath = match[1].replace(/^\/AstroPortfolio\//, "");
-  const bundledCss = readFileSync(resolve(root, "dist", assetPath), "utf8");
-  const inlineCss = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)]
-    .map(([, css]) => css)
-    .join("\n");
-
-  return `${inlineCss}\n${bundledCss}`;
-}
-
 function getProjectCardBlocks(html) {
-  return [...html.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)].filter(
+  return [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].filter(
     ([, attributes]) => /class="[^"]*\bproject-card\b[^"]*"/.test(attributes),
   );
 }
@@ -56,195 +42,233 @@ function getProjectCardsBetweenHeadings(html, heading, nextHeading) {
   return getProjectCardBlocks(html.slice(sectionStart, sectionEnd));
 }
 
-function hasBooleanAttribute(attributes, name) {
-  const withoutQuotedValues = attributes.replace(/="[^"]*"/g, "");
-
-  return new RegExp(`(?:^|\\s)${name}(?:\\s|=|$)`, "i").test(withoutQuotedValues);
-}
-
-function getSummaryHtml(cardHtml) {
-  const match = cardHtml.match(/<summary[^>]*>([\s\S]*?)<\/summary>/);
-
-  assert.ok(match, "Expected project card summary markup");
-
-  return match[1];
-}
-
-function getReducedMotionCss(css) {
-  const match = [...css.matchAll(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*?)\}\}/g)]
-    .find(([, content]) => content.includes(".project-card"));
-
-  assert.ok(match, "Expected reduced-motion CSS block");
-
-  return match[1];
-}
-
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function assertProjectCards(locale, cueText, labels, expectedCards, page = "") {
+function assertProjectCards(locale, expectedCards, page = "") {
   const html = readHtml(locale, page);
-  const css = readCssBundle(html);
-  const reducedMotionCss = getReducedMotionCss(css);
   const cards = getProjectCardBlocks(html);
 
-  assert.ok(cards.length > 0, `Expected project card <details> blocks in ${locale}`);
+  assert.ok(cards.length > 0, `Expected project card blocks in ${locale}`);
   assert.equal(cards.length, expectedCards.length, `Expected ${expectedCards.length} project cards in ${locale}`);
 
   for (const [index, match] of cards.entries()) {
-    const attributes = match[1] ?? "";
     const cardHtml = match[0];
-    const summaryHtml = getSummaryHtml(cardHtml);
     const expectedCard = expectedCards[index];
 
-    assert.equal(
-      hasBooleanAttribute(attributes, "open"),
-      false,
-      `Expected closed project card by default in ${locale}`,
-    );
-    assert.match(
-      summaryHtml,
-      new RegExp(escapeRegExp(cueText)),
-      `Expected localized summary cue in ${locale}`,
-    );
-    assert.match(
-      summaryHtml,
-      /<svg\b[\s\S]*?aria-hidden="true"/,
-      `Expected visible decorative disclosure icon in ${locale} project card ${expectedCard.title}`,
-    );
     assert.doesNotMatch(
-      summaryHtml,
-      /<(?:div|p|ul|li)\b/i,
-      `Expected summary to avoid block/list elements in ${locale} project card ${expectedCard.title}`,
+      cardHtml,
+      /<details\b/,
+      `Expected a direct detail-page link instead of a disclosure card in ${locale}`,
     );
-
-    assert.match(
-      summaryHtml,
-      new RegExp(`>\\s*${escapeRegExp(expectedCard.status)}\\s*<`),
-      `Expected status badge inside summary in ${locale} project card ${expectedCard.title}`,
-    );
-
-    for (const tech of expectedCard.stack) {
-      assert.doesNotMatch(
-        summaryHtml,
-        new RegExp(`>\\s*${escapeRegExp(tech)}\\s*<`),
-        `Expected collapsed summary to avoid repeated stack item ${tech} in ${locale} project card ${expectedCard.title}`,
-      );
-    }
-
-      for (const label of labels) {
-        assert.match(
-          cardHtml,
-          new RegExp(`>\\s*${label}\\s*<`),
-          `Expected ${label} label in ${locale} project card details`,
-        );
-      }
-
     assert.match(
       cardHtml,
-      new RegExp(`>\\s*${escapeRegExp(expectedCard.title)}\\s*<`),
-      `Expected localized title for ${locale} project card ${index + 1}`,
+      new RegExp(`<h3\\b[^>]*>\\s*${escapeRegExp(expectedCard.title)}\\s*</h3>`),
+      `Expected localized heading in ${locale} project card ${index + 1}`,
     );
-
-    for (const snippet of expectedCard.snippets) {
-      assert.match(
-        cardHtml,
-        new RegExp(escapeRegExp(snippet)),
-        `Expected localized content snippet in ${locale} project card ${expectedCard.title}`,
-      );
-    }
-  }
-
-  assert.match(
-    reducedMotionCss,
-    /\.project-card(?:\[[^\]]+\])?,\.project-card__summary(?:\[[^\]]+\])?,\.project-card__reveal(?:\[[^\]]+\])?\{transition:none/,
-    `Expected reduced-motion summary transition override in ${locale}`,
-  );
-  for (const declaration of ["max-height:none", "opacity:1", "transform:none"]) {
+    assert.match(cardHtml, new RegExp(`>\\s*${escapeRegExp(expectedCard.status)}\\s*<`));
     assert.match(
-      reducedMotionCss,
-      new RegExp(`\\.project-card__reveal(?:\\[[^\\]]+\\])?\\{[\\s\\S]*?${declaration}`),
-      `Expected reduced-motion reveal override '${declaration}' in ${locale}`,
+      cardHtml,
+      new RegExp(escapeRegExp(expectedCard.description)),
+      `Expected concise summary in ${locale} project card ${expectedCard.title}`,
     );
+    assert.match(
+      cardHtml,
+      new RegExp(`href="${escapeRegExp(expectedCard.href)}"`),
+      `Expected localized detail route in ${locale} project card ${expectedCard.title}`,
+    );
+    assert.match(
+      cardHtml,
+      new RegExp(`src="/AstroPortfolio/${escapeRegExp(expectedCard.image)}"`),
+      `Expected a project-specific visual in ${locale} project card ${expectedCard.title}`,
+    );
+    assert.match(
+      cardHtml,
+      new RegExp(`aria-label="${escapeRegExp(locale === "es" ? "Ver proyecto" : "View project")}: ${escapeRegExp(expectedCard.title)}"`),
+    );
+    assert.match(cardHtml, /lg:grid-cols-\[minmax\(0,1fr\)_14rem\]/);
+    assert.match(cardHtml, /md:text-lg/);
+    assert.match(cardHtml, /md:group-hover:opacity-100/);
+    assert.match(cardHtml, /md:group-focus-visible:opacity-100/);
+    assert.match(cardHtml, /md:opacity-0/);
+    assert.match(cardHtml, /motion-reduce:transition-none/);
   }
 }
 
-test("Spanish project cards render closed details with localized summary cues", () => {
-  assertProjectCards(
-    "es",
-    "Ver detalles",
-    ["Problema", "Solución", "Resultado"],
-    [
-      {
-        title: "Automatización de indicadores del SISBÉN",
-        snippets: [
-          "no mostraba los tiempos de respuesta, los pendientes, los rechazos ni la evolución de la gestión",
-          "Procesé los datos históricos con scripts en Python",
-        ],
-        status: "Funcional / En evolución",
-        stack: ["Python", "Pandas", "OpenPyXL"],
-      },
-      {
-        title: "Envío de mensajes por WhatsApp",
-        snippets: [
-          "Había que contactar a cerca de 400 personas para depurar errores del SISBÉN",
-          "Construí una automatización para WhatsApp Web",
-          "vereda (localidad rural)",
-        ],
-        status: "Funcional / Mantenimiento",
-        stack: ["Python", "Selenium", "PyAutoGUI"],
-      },
-      {
-        title: "Newmann — agente personal de notas",
-        snippets: [
-          "OpenClaw",
-          "Termux",
-          "Telegram",
-        ],
-        status: "Proyecto personal / Android",
-        stack: ["OpenClaw", "Termux", "Android"],
-      },
-    ],
-  );
+const expectedCards = {
+  es: [
+    {
+      title: "Automatización de indicadores del SISBÉN",
+      description: "Scripts en Python para convertir históricos de solicitudes",
+      status: "Funcional / En evolución",
+      href: "/AstroPortfolio/es/proyectos/indicadores-sisben/",
+      image: "projects/sisben-indicators.svg",
+    },
+    {
+      title: "Envío de mensajes por WhatsApp",
+      description: "Automatización en Python para enviar mensajes por WhatsApp Web",
+      status: "Funcional / Mantenimiento",
+      href: "/AstroPortfolio/es/proyectos/envio-mensajes-whatsapp/",
+      image: "projects/whatsapp-messaging.svg",
+    },
+    {
+      title: "Newmann — agente personal de notas",
+      description: "Agente personal de notas basado en OpenClaw",
+      status: "Proyecto personal / Android",
+      href: "/AstroPortfolio/es/proyectos/newmann/",
+      image: "projects/newmann-notes-agent.svg",
+    },
+    {
+      title: "Panel de control del portafolio de inversión",
+      description: "Panel de control en Django para reemplazar el control manual",
+      status: "Beta / En desarrollo",
+      href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
+      image: "projects/investment-portfolio.svg",
+    },
+    {
+      title: "LogiExpress",
+      description: "Proyecto universitario que compara BFS, DFS y Dijkstra",
+      status: "Universitario / Simulación",
+      href: "/AstroPortfolio/es/proyectos/logiexpress/",
+      image: "projects/logiexpress-routes.svg",
+    },
+    {
+      title: "Simulador de estacionamiento inteligente",
+      description: "Simulador académico de concurrencia para coordinar solicitudes",
+      status: "Universitario / Concurrencia",
+      href: "/AstroPortfolio/es/proyectos/simulador-estacionamiento/",
+      image: "projects/smart-parking.svg",
+    },
+    {
+      title: "AstroPortfolio — Portafolio personal",
+      description: "Portafolio web bilingüe desarrollado con Astro",
+      status: "Publicado / En evolución",
+      href: "/AstroPortfolio/es/proyectos/astroportfolio/",
+      image: "projects/astroportfolio.svg",
+    },
+  ],
+  en: [
+    {
+      title: "SISBÉN Indicators Automation",
+      description: "Python scripts that turn request history",
+      status: "Functional / Evolving",
+      href: "/AstroPortfolio/en/projects/sisben-indicators/",
+      image: "projects/sisben-indicators.svg",
+    },
+    {
+      title: "WhatsApp Message Automation",
+      description: "Python automation for sending WhatsApp Web messages",
+      status: "Functional / Maintenance",
+      href: "/AstroPortfolio/en/projects/whatsapp-automation/",
+      image: "projects/whatsapp-messaging.svg",
+    },
+    {
+      title: "Newmann — Personal Notes Agent",
+      description: "Personal notes agent based on OpenClaw",
+      status: "Personal project / Android",
+      href: "/AstroPortfolio/en/projects/newmann-notes-agent/",
+      image: "projects/newmann-notes-agent.svg",
+    },
+    {
+      title: "Investment Portfolio Dashboard",
+      description: "Django dashboard to replace manual Excel tracking",
+      status: "Beta / In development",
+      href: "/AstroPortfolio/en/projects/investment-portfolio/",
+      image: "projects/investment-portfolio.svg",
+    },
+    {
+      title: "LogiExpress",
+      description: "University project comparing BFS, DFS, and Dijkstra",
+      status: "University / Simulation",
+      href: "/AstroPortfolio/en/projects/logiexpress/",
+      image: "projects/logiexpress-routes.svg",
+    },
+    {
+      title: "Smart Parking Simulator",
+      description: "Academic concurrency simulator for coordinating vehicle requests",
+      status: "University / Concurrency",
+      href: "/AstroPortfolio/en/projects/smart-parking-simulator/",
+      image: "projects/smart-parking.svg",
+    },
+    {
+      title: "AstroPortfolio — Personal Developer Portfolio",
+      description: "Bilingual developer portfolio built with Astro",
+      status: "Published / Evolving",
+      href: "/AstroPortfolio/en/projects/astroportfolio/",
+      image: "projects/astroportfolio.svg",
+    },
+  ],
+};
+
+test("Spanish featured cards show a right-side visual and localized project link", () => {
+  assertProjectCards("es", expectedCards.es.slice(0, 3));
 });
 
-test("English project cards render closed details with localized summary cues", () => {
-  assertProjectCards(
-    "en",
-    "View details",
-    ["Problem", "Solution", "Result"],
-    [
-      {
-        title: "SISBÉN Indicators Automation",
-        snippets: [
-          "it did not show response times, pending work, rejections, or process evolution",
-          "I processed historical request data with Python scripts",
-        ],
-        status: "Functional / Evolving",
-        stack: ["Python", "Pandas", "OpenPyXL"],
-      },
-      {
-        title: "WhatsApp Message Automation",
-        snippets: [
-          "I needed to contact around 400 people to clean SISBÉN data errors",
-          "I built a WhatsApp Web automation",
-        ],
-        status: "Functional / Maintenance",
-        stack: ["Python", "Selenium", "PyAutoGUI"],
-      },
-      {
-        title: "Newmann — Personal Notes Agent",
-        snippets: [
-          "OpenClaw",
-          "Termux",
-          "Telegram",
-        ],
-        status: "Personal project / Android",
-        stack: ["OpenClaw", "Termux", "Android"],
-      },
-    ],
-  );
+test("English featured cards show a right-side visual and localized project link", () => {
+  assertProjectCards("en", expectedCards.en.slice(0, 3));
+});
+
+test("all catalog cards show their project visual and link to localized detail pages", () => {
+  for (const locale of ["es", "en"]) {
+    const catalog = readHtml(locale, locale === "es" ? "proyectos" : "projects");
+    assertProjectCards(locale, expectedCards[locale], locale === "es" ? "proyectos" : "projects");
+
+    for (const project of expectedCards[locale]) {
+      assert.ok(
+        existsSync(resolve(root, "dist", project.image)),
+        `Expected ${project.image} in the production build`,
+      );
+      assert.match(catalog, new RegExp(`href="${escapeRegExp(project.href)}"`));
+    }
+  }
+});
+
+test("all localized project detail pages render galleries, workflow, GitHub, and the shared back arrow", () => {
+  for (const locale of ["es", "en"]) {
+    const projectPages = locale === "es" ? "proyectos" : "projects";
+
+    for (const project of expectedCards[locale]) {
+      const page = project.href
+        .replace(`/AstroPortfolio/${locale}/`, "")
+        .replace(/\/$/, "");
+      const html = readHtml(locale, page);
+      const galleryTitle = locale === "es" ? "Galería del proyecto" : "Project gallery";
+      const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
+      const backLabel = locale === "es" ? "Volver a todos los proyectos" : "Back to all projects";
+      const githubLabel =
+        project.title.startsWith("AstroPortfolio")
+          ? locale === "es"
+            ? "Repositorio del proyecto"
+            : "Project repository"
+          : locale === "es"
+            ? "Perfil de GitHub"
+            : "GitHub profile";
+
+      assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${escapeRegExp(project.title)}\\s*</h1>`));
+      assert.ok(html.includes(galleryTitle));
+      assert.ok(html.includes(workflowTitle));
+      assert.match(html, /<ol\b[^>]*>[\s\S]*?<li>/);
+      assert.match(
+        html,
+        new RegExp(`src="/AstroPortfolio/${escapeRegExp(project.image)}"`),
+      );
+      assert.match(html, /<img\b[^>]*alt="[^"]+"/);
+      assert.match(html, /Conceptual|conceptual|conceptual/);
+      assert.match(html, /href="https:\/\/github\.com\/Edwd3v(?:\/AstroPortfolio)?"/);
+      assert.ok(html.includes(githubLabel));
+      if (project.title.startsWith("AstroPortfolio")) {
+        assert.match(html, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
+      }
+      assert.match(html, new RegExp(`aria-label="${escapeRegExp(backLabel)}"`));
+      assert.match(html, /class="[^"]*h-10 w-10[^"]*rounded-md[^"]*"/);
+      assert.match(html, /<path d="M19 12H5M5 12l6-6M5 12l6 6"/);
+      assert.ok(
+        html.includes(`/AstroPortfolio/${locale}/${projectPages}/`),
+        "Expected the back link to return to the localized project catalog",
+      );
+    }
+  }
 });
 
 test("Spanish project catalog renders localized groups and contextual navigation", () => {
@@ -283,14 +307,10 @@ test("Spanish project catalog renders localized groups and contextual navigation
   }
   const personalCard = getProjectCardsBetweenHeadings(html, "Proyectos personales")[0][0];
   assert.match(personalCard, /Portafolio web bilingüe desarrollado con Astro/);
-  assert.match(personalCard, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
-  assert.match(personalCard, />\s*Repositorio\s*</);
+  assert.match(personalCard, /href="\/AstroPortfolio\/es\/proyectos\/astroportfolio\/"/);
   for (const snippet of [
     "Publicado / En evolución",
-    "Necesitaba un espacio propio para presentar mis proyectos de desarrollo",
-    "Construí un sitio estático bilingüe con componentes reutilizables",
-    "Un portafolio publicado en GitHub Pages",
-    "OpenSpec",
+    "Portafolio web bilingüe desarrollado con Astro",
   ]) {
     assert.match(personalCard, new RegExp(escapeRegExp(snippet)));
   }
@@ -325,14 +345,10 @@ test("English project catalog renders seven projects with localized section navi
   }
   const personalCard = getProjectCardsBetweenHeadings(html, "Personal Projects")[0][0];
   assert.match(personalCard, /Bilingual developer portfolio built with Astro/);
-  assert.match(personalCard, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
-  assert.match(personalCard, />\s*Repository\s*</);
+  assert.match(personalCard, /href="\/AstroPortfolio\/en\/projects\/astroportfolio\/"/);
   for (const snippet of [
     "Published / Evolving",
-    "I needed a dedicated platform to showcase my software projects",
-    "I built a bilingual static website with reusable components",
-    "A portfolio published on GitHub Pages",
-    "OpenSpec",
+    "Bilingual developer portfolio built with Astro",
   ]) {
     assert.match(personalCard, new RegExp(escapeRegExp(snippet)));
   }
@@ -348,7 +364,9 @@ test("AstroPortfolio remains outside the three featured home projects", () => {
 
     assert.equal(cards.length, 3, `Expected three featured project cards on ${locale} home`);
     assert.equal(
-      cards.some(([markup]) => markup.includes("AstroPortfolio")),
+      cards.some(([markup]) =>
+        />\s*AstroPortfolio\s*—\s*(?:Portafolio personal|Personal Developer Portfolio)/.test(markup),
+      ),
       false,
       `Expected AstroPortfolio to remain catalog-only in ${locale}`,
     );
@@ -373,7 +391,7 @@ test("catalog starts with its featured section instead of a separate page-title 
   const catalog = readFileSync(resolve(root, "src/components/sections/ProjectCatalog.astro"), "utf8");
 
   assert.match(hero, /max-w-5xl pt-16 md:pt-24/);
-  assert.match(sidebar, /isProjectCatalog \? "pt-16" : "pt-40"/);
+  assert.match(sidebar, /isProjectCatalog \|\| isProjectDetail \? "pt-16" : "pt-40"/);
   assert.match(layout, /class="px-4 md:px-4 pt-12 md:pt-16"/);
   assert.doesNotMatch(catalog, /<header\b|copy\.pageTitle|copy\.backToHome/);
 

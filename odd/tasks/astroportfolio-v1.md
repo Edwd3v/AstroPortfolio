@@ -800,6 +800,53 @@ La verificación de Search Console y la indexación se difieren por decisión de
 
 ---
 
+# FASE 7 — Imágenes para los proyectos
+
+**Prioridad:** Media
+**Riesgo:** Bajo con ilustraciones sintéticas; alto si se publican capturas con datos de terceros.
+**Impacto visual:** Medio
+**Estado:** Implementado localmente para los siete proyectos; revisión visual pendiente.
+
+## Objetivo
+
+Unificar las tarjetas del catálogo con una imagen a la derecha y un acceso visible a una ficha bilingüe por proyecto. Las fichas reúnen galería, explicación del flujo, resultados, tecnologías y enlaces sin duplicar plantillas.
+
+## Reglas comunes
+
+- Aplicar el patrón compartido a los siete proyectos en una sola implementación; no dividir el desarrollo por proyecto.
+- Usar ilustraciones conceptuales mientras no haya capturas reales revisadas; nunca presentarlas como capturas del producto ni inventar métricas.
+- No publicar datos personales, números de teléfono, conversaciones, saldos, identificadores, credenciales ni endpoints privados.
+- Mantener contenido y textos alternativos localizados en español e inglés.
+- Usar un repositorio de proyecto solo cuando exista una URL confirmada; no inferir ni inventar rutas.
+- No agregar dependencias ni JavaScript de cliente para mostrar imágenes.
+- Los assets conceptuales quedan locales hasta la revisión visual del propietario; las capturas reales requieren revisión explícita antes de publicarse.
+
+## Tarea 7.1 — Tarjetas y fichas bilingües compartidas
+
+**Estado:** Implementado localmente; capturas reales y revisión visual pendientes.
+
+- [x] Confirmar los siete proyectos del catálogo y que no hay imágenes específicas por proyecto.
+- [x] Añadir slugs localizados y visual conceptual con texto alternativo y pie de foto para los siete proyectos.
+- [x] Mostrar la imagen a la derecha en desktop; atenuarla y revelar “Ver proyecto” / “View project” al hover o foco. Mantener el acceso visible en móvil y respetar `prefers-reduced-motion`.
+- [x] Generar fichas estáticas ES/EN desde una plantilla dinámica compartida.
+- [x] Incluir galería visual, flujo de funcionamiento, problema, resultado, stack y enlaces.
+- [x] Reutilizar en catálogo y fichas el botón cuadrado de retorno con flecha.
+- [x] Mantener canonical, `hreflang`, selector de idioma y rutas con la base `/AstroPortfolio/`.
+- [x] Usar el repositorio específico de AstroPortfolio; para los otros proyectos, enlazar al perfil público existente de GitHub sin inventar repositorios.
+- [ ] Revisar manualmente la composición, el recorte y la interacción en desktop y móvil.
+- [ ] Sustituir o ampliar los visuales conceptuales con capturas reales revisadas por el propietario.
+
+## Criterios de aceptación de la fase
+
+- Las siete cards enlazan a sus fichas localizadas y muestran una imagen conceptual coherente.
+- Cada ficha expone una galería identificada honestamente como conceptual mientras no haya capturas aprobadas.
+- Los repositorios enlazados son reales y aprobados; no se infieren URL por nombre de proyecto.
+- La interacción es accesible por teclado, usable en móvil y compatible con movimiento reducido.
+- Canonical, `hreflang`, sitemap y rutas respetan la base `/AstroPortfolio/`.
+- Build, typecheck y pruebas automatizadas pasan; la revisión visual manual continúa pendiente.
+
+---
+
 # Estrategia de versionamiento
 
 ## Ramas sugeridas
@@ -811,6 +858,7 @@ La verificación de Search Console y la indexación se difieren por decisión de
 | Fase 3 | feat/seo-social-indexing |
 | Fase 4 | feat/portfolio-project-catalog |
 | Fase 5 | test/portfolio-quality-gate |
+| Fase 7 | feat/portfolio-project-images |
 
 ## Convenciones de commits
 
@@ -851,6 +899,9 @@ al alcance aprobado.
         |
         v
     FASE 6 — Integración y despliegue
+        |
+        v
+    FASE 7 — Imágenes de proyectos
 
 ---
 
@@ -864,6 +915,7 @@ al alcance aprobado.
 | Fase 4 — Catálogo de proyectos | Media-Alta | Pendiente |
 | Fase 5 — Quality Gate | Obligatoria | Pendiente |
 | Fase 6 — Despliegue | Obligatoria | Completada; Search Console diferido por decisión del usuario |
+| Fase 7 — Imágenes de proyectos | Media | Implementación común para siete proyectos; revisión visual pendiente |
 
 ---
 
@@ -930,6 +982,7 @@ Search Console se difiere hasta que el propietario tenga un dominio personalizad
 - T6 — S2 — inline when implementation is authorized — partial — Phase 5 Quality Gate run on the T5 candidate: `npm run test:ci` passed (69 tests and the five-route build), `npm run typecheck` passed (36 files, zero diagnostics), generated-output/catalog/SEO assertions passed, and a manual GGA 2.10.1 run returned `STATUS: PASSED`. The approved repository URL resolves publicly. Browser visual verification remains pending because Chromium Snap could not start; no native RDD review/approval or deployment was performed — commit: `b73a5ab`.
 - T7 — S2 — inline when implementation is authorized — done (Search Console deferred by owner) — Fase 6: GitHub Pages deployment at `415a900` succeeded; the four localized routes, production SEO metadata, OG image, and sitemap were verified. The owner checked LinkedIn previews, with Spanish previews appearing lower-resolution despite using the same 1200 × 630 source image. Search Console is deferred until a custom domain is available; no indexing status is claimed — target commit: `415a900`.
 - T8 — S1-S2 — inline — done — Record deployment, metadata, catalog, GGA, and visual-validation state from local source, task logs, and current checks without remote access or source changes — commit: `c432315`.
+- T9 — S2 — inline — in progress — Fase 7 now applies one shared card/detail-page pattern to all seven projects in `feat/portfolio-project-images`: localized static routes, right-side conceptual visuals, hover/focus CTA, shared back-arrow link, gallery/workflow/stack sections, and approved GitHub destinations only. Automated validation passes; manual visual review and real approved screenshots remain pending. Publication remains pending review.
 
 ## Log
 
@@ -992,3 +1045,9 @@ L28. On 2026-12-02, the user chose to implement T5 before T6 and explicitly appr
 L29. The T6 Quality Gate was run against the T5 candidate. `npm run test:ci` passed all 69 tests and built five routes; `npm run typecheck` passed for 36 files with zero diagnostics. Existing generated-output assertions verified localized routes, SEO metadata, sitemap, catalog links, and Home's three-project isolation. A read-only fetch confirmed the approved GitHub repository is public. A manual GGA 2.10.1 run returned `STATUS: PASSED`; this is not native RDD review or approval. Chromium Snap could not start due to its home-directory sandbox permission error, so visual review remains unverified and T6 stays partial.
 
 L30. On 2026-12-02, T7 production verification confirmed GitHub Pages deployment success for `415a900e80671673d8eb9d017004355722b62710` (Actions run `46966175335`), HTTP 200 for the four localized routes and OG image, 1200 × 630 PNG dimensions, canonical/hreflang/Open Graph/Twitter/JSON-LD output, and a sitemap containing exactly the four localized pages. The owner checked LinkedIn previews and accepted T7 while deferring Search Console until a custom domain is available; Spanish previews appeared lower-resolution, while all pages reference the same source image. No code or deployment changes were made during verification.
+
+L31. On 2026-12-04, the owner requested project-image tasks by catalog section and asked to begin with the first project. Added Phase 7 to this tracker with a shared implementation task and one privacy-aware task for each of the seven catalog projects. Work began on SISBÉN with a conceptual synthetic illustration; the asset remains a draft pending owner review. No project image is approved for publication by this task entry alone.
+
+L32. Implemented the shared optional image field and base-aware rendering in the existing project card, preserving its provisional visual when no image is set. Added a conceptual SISBÉN SVG with no labels, numerical values, or real records, plus localized alt text and coverage for Home/catalog in both locales. `npm run build`, `npm run typecheck`, `npm run test:ci` (70 tests), and `git diff --check` pass. A new image URL initially triggered a false positive in the AstroPortfolio catalog-only test because `/AstroPortfolio/` is also the GitHub Pages base path; narrowed the assertion to the actual project heading. Desktop/mobile visual review and owner approval remain pending.
+
+L33. On 2026-12-04, the owner changed the Phase 7 direction (verbatim): "Implementa esto a todas las cards manipulemos todo para no segmentar el desarrollo." Replaced the per-project sequence with a single shared implementation for all seven catalog projects. Each card now has a project-specific conceptual SVG on the right and a localized hover/focus CTA; seven static ES/EN detail routes share one template and include a conceptual gallery, workflow explanation, problem/result, stack, and GitHub destination. The catalog and details reuse the same square back-arrow component. Only the already-approved AstroPortfolio repository URL is used as a project repository; other details link to the existing public GitHub profile, without fabricated repository URLs. Real screenshots remain pending owner review. Build, typecheck, `test:ci`, and manual desktop/mobile visual review are tracked separately; publication is pending review.

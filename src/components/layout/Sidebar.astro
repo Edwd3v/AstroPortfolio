@@ -10,15 +10,21 @@ import {
 
 type Props = {
   locale?: Locale;
-  page?: "home" | "projects";
+  page?: "home" | "projects" | "project-detail";
+  alternateHref?: string;
 };
 
-const { locale = defaultLocale, page = "home" } = Astro.props as Props;
+const {
+  locale = defaultLocale,
+  page = "home",
+  alternateHref,
+} = Astro.props as Props;
 const { labels, navItems, siteConfig } = localizedSite[locale];
 const catalogCopy = localizedSite[locale].projectCatalog;
 const name = siteConfig.name ?? "Tu Nombre";
 const role = siteConfig.role ?? "Frontend Developer";
 const isProjectCatalog = page === "projects";
+const isProjectDetail = page === "project-detail";
 const catalogNavItems = [
   { href: `#${projectCatalogSectionIds.featured}`, label: catalogCopy.featuredTitle },
   { href: `#${projectCatalogSectionIds.inDevelopment}`, label: catalogCopy.inDevelopmentTitle },
@@ -27,12 +33,14 @@ const catalogNavItems = [
 ];
 const sidebarNavItems = isProjectCatalog
   ? catalogNavItems
-  : navItems;
+  : isProjectDetail
+    ? []
+    : navItems;
 ---
 
 <aside class="hidden md:block md:sticky md:top-0 h-screen">
   <div
-    class={`h-full px-6 lg:px-10 ${isProjectCatalog ? "pt-16" : "pt-40"} pb-16 flex flex-col justify-between`}
+    class={`h-full px-6 lg:px-10 ${isProjectCatalog || isProjectDetail ? "pt-16" : "pt-40"} pb-16 flex flex-col justify-between`}
   >
     <div class="space-y-8">
       <div class="space-y-5">
@@ -74,7 +82,8 @@ const sidebarNavItems = isProjectCatalog
         </p>
       </div>
 
-      <div class="pt-6">
+      {!isProjectDetail && (
+        <div class="pt-6">
         <nav aria-label={labels.sectionsNavigation} class="space-y-4">
           {sidebarNavItems.map((item) => (
             <a
@@ -89,12 +98,13 @@ const sidebarNavItems = isProjectCatalog
             </a>
           ))}
         </nav>
-      </div>
+        </div>
+      )}
 
     </div>
 
     <div class="sidebar-footer-controls space-y-4">
-      <LanguageSwitch locale={locale} page={page} />
+      <LanguageSwitch locale={locale} page={page} alternateHref={alternateHref} />
     </div>
   </div>
 </aside>

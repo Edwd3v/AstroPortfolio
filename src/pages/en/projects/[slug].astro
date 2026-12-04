@@ -1,0 +1,38 @@
+---
+import ProjectDetail from "../../../components/sections/ProjectDetail.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { sitePath } from "../../../config/paths";
+import {
+  getProjectDetailPaths,
+  type Project,
+} from "../../../data/projects";
+
+export function getStaticPaths() {
+  return getProjectDetailPaths("en");
+}
+
+type Props = {
+  project: Project;
+  localizedSlugs: {
+    es: string;
+    en: string;
+  };
+};
+
+const { project, localizedSlugs } = Astro.props as Props;
+const localizedPaths = {
+  es: sitePath(`es/proyectos/${localizedSlugs.es}/`),
+  en: sitePath(`en/projects/${localizedSlugs.en}/`),
+  default: sitePath(`es/proyectos/${localizedSlugs.es}/`),
+};
+---
+
+<BaseLayout
+  locale="en"
+  page="project-detail"
+  pageTitle={`${project.title} | Edwd3v`}
+  pageDescription={project.description}
+  localizedPaths={localizedPaths}
+>
+  <ProjectDetail locale="en" project={project} />
+</BaseLayout>

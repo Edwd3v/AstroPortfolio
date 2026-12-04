@@ -10,14 +10,20 @@ import { sitePath } from "../../config/paths";
 
 type Props = {
   locale?: Locale;
-  page?: "home" | "projects";
+  page?: "home" | "projects" | "project-detail";
+  alternateHref?: string;
 };
 
-const { locale = defaultLocale, page = "home" } = Astro.props as Props;
+const {
+  locale = defaultLocale,
+  page = "home",
+  alternateHref,
+} = Astro.props as Props;
 const { labels, navItems, siteConfig } = localizedSite[locale];
 const catalogCopy = localizedSite[locale].projectCatalog;
 const name = siteConfig.name ?? "Tu Nombre";
 const isProjectCatalog = page === "projects";
+const isProjectDetail = page === "project-detail";
 const catalogNavItems = [
   { href: `#${projectCatalogSectionIds.featured}`, label: catalogCopy.featuredTitle },
   { href: `#${projectCatalogSectionIds.inDevelopment}`, label: catalogCopy.inDevelopmentTitle },
@@ -27,7 +33,8 @@ const catalogNavItems = [
 const headerNavItems = isProjectCatalog
   ? catalogNavItems
   : navItems;
-const homeHref = isProjectCatalog ? sitePath(`${locale}/#top`) : "#top";
+const homeHref =
+  isProjectCatalog || isProjectDetail ? sitePath(`${locale}/#top`) : "#top";
 ---
 
 <header class="sticky top-0 z-50 md:hidden">
@@ -47,7 +54,7 @@ const homeHref = isProjectCatalog ? sitePath(`${locale}/#top`) : "#top";
           <span>{name.toUpperCase()}</span>
         </a>
 
-        {!isProjectCatalog && (
+        {!isProjectCatalog && !isProjectDetail && (
           <nav aria-label={labels.mainNavigation} class="flex items-center gap-3">
             {headerNavItems.map((item) => (
               <a
@@ -88,6 +95,6 @@ const homeHref = isProjectCatalog ? sitePath(`${locale}/#top`) : "#top";
     )
   }
   <div class="border-b border-text/10 bg-bg/70 px-6 py-3 backdrop-blur">
-      <LanguageSwitch locale={locale} page={page} />
+      <LanguageSwitch locale={locale} page={page} alternateHref={alternateHref} />
   </div>
 </header>
