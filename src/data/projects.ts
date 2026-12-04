@@ -25,6 +25,7 @@ export type Project = {
   tech: string[];
   status?: string;
   image: ProjectImage;
+  /** Additional detail-page slides after the catalog preview. */
   gallery?: ProjectImage[];
   href?: string;
   repository?: string;
@@ -108,9 +109,9 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         },
         gallery: [
           {
-            src: "projects/sisben-indicators.svg",
-            alt: "Flujo conceptual de históricos ficticios hacia indicadores de seguimiento; no representa datos reales.",
-            caption: "Ilustración conceptual, no una captura del proyecto.",
+            src: "projects/sisben-indicators-follow-up.svg",
+            alt: "Vista conceptual de indicadores mensuales agrupados por etapa, sin registros ni cifras reales.",
+            caption: "Vista provisional de seguimiento; no contiene datos reales ni representa una interfaz existente.",
           },
         ],
       },
@@ -138,6 +139,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un flujo de mensajería automatizado, sin contactos ni conversaciones reales.",
           caption: "Visual conceptual; no muestra contactos ni mensajes reales.",
         },
+        gallery: [
+          {
+            src: "projects/whatsapp-messaging-filters.svg",
+            alt: "Vista conceptual de filtros operativos y estados de envío, sin contactos ni conversaciones reales.",
+            caption: "Vista provisional; no representa una captura de WhatsApp Web.",
+          },
+        ],
       },
       {
         id: "newmann-notes-agent",
@@ -163,6 +171,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un agente de notas en un teléfono conectado a un chat, sin conversaciones ni credenciales.",
           caption: "Visual conceptual; no representa una captura del teléfono ni del chat.",
         },
+        gallery: [
+          {
+            src: "projects/newmann-notes-flow.svg",
+            alt: "Diagrama conceptual de la relación entre el agente, las notas y el canal de chat, sin mensajes ni credenciales.",
+            caption: "Diagrama provisional; no contiene conversaciones ni datos de acceso.",
+          },
+        ],
       },
     ],
     inDevelopment: [
@@ -190,6 +205,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un panel financiero con gráficos abstractos, sin saldos ni datos de participantes.",
           caption: "Visual conceptual; no contiene valores financieros ni información personal.",
         },
+        gallery: [
+          {
+            src: "projects/investment-portfolio-views.svg",
+            alt: "Composición conceptual de vistas separadas por participante, sin nombres, saldos ni datos financieros.",
+            caption: "Vista provisional; no contiene información financiera ni personal.",
+          },
+        ],
       },
     ],
     academic: [
@@ -217,6 +239,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Grafo conceptual con ubicaciones y rutas ficticias; no representa una red logística real.",
           caption: "Visual conceptual con nodos y rutas ficticios.",
         },
+        gallery: [
+          {
+            src: "projects/logiexpress-algorithm-flow.svg",
+            alt: "Diagrama conceptual que compara rutas ficticias en un grafo, sin representar una red logística real.",
+            caption: "Vista provisional de rutas y algoritmos sobre nodos ficticios.",
+          },
+        ],
       },
       {
         id: "smart-parking-simulator",
@@ -242,6 +271,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de espacios de estacionamiento y solicitudes simuladas, sin placas ni datos reales.",
           caption: "Visual conceptual de una simulación; no muestra vehículos ni datos reales.",
         },
+        gallery: [
+          {
+            src: "projects/smart-parking-coordination.svg",
+            alt: "Diagrama conceptual de una cola de solicitudes y la asignación simulada de espacios.",
+            caption: "Vista provisional de coordinación; no muestra vehículos ni datos reales.",
+          },
+        ],
       },
     ],
     personal: [
@@ -278,6 +314,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un portafolio web bilingüe con secciones de proyectos, sin representar una captura exacta.",
           caption: "Visual conceptual; no es una captura de la interfaz publicada.",
         },
+        gallery: [
+          {
+            src: "projects/astroportfolio-locales.svg",
+            alt: "Composición conceptual de las versiones en español e inglés del portafolio, no una captura del sitio.",
+            caption: "Vista provisional de la estructura bilingüe; no representa una captura real.",
+          },
+        ],
         repository: "https://github.com/Edwd3v/AstroPortfolio",
       },
     ],
@@ -310,9 +353,9 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         },
         gallery: [
           {
-            src: "projects/sisben-indicators.svg",
-            alt: "Conceptual flow from fictional historical records to follow-up indicators; it does not depict real data.",
-            caption: "Conceptual illustration, not a project screenshot.",
+            src: "projects/sisben-indicators-follow-up.svg",
+            alt: "Conceptual view of monthly indicators grouped by stage, with no real records or figures.",
+            caption: "Provisional follow-up view; it contains no real data and does not depict an existing interface.",
           },
         ],
       },
@@ -340,6 +383,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of an automated messaging flow, with no real contacts or conversations.",
           caption: "Conceptual visual; it contains no real contacts or messages.",
         },
+        gallery: [
+          {
+            src: "projects/whatsapp-messaging-filters.svg",
+            alt: "Conceptual view of operational filters and delivery states, with no real contacts or conversations.",
+            caption: "Provisional view; it is not a WhatsApp Web screenshot.",
+          },
+        ],
       },
       {
         id: "newmann-notes-agent",
@@ -365,6 +415,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of a notes agent on a phone connected to a chat, with no conversations or credentials.",
           caption: "Conceptual visual; it does not depict the actual phone or chat.",
         },
+        gallery: [
+          {
+            src: "projects/newmann-notes-flow.svg",
+            alt: "Conceptual diagram of the agent, notes, and chat channel, with no messages or credentials.",
+            caption: "Provisional diagram; it contains no conversations or access details.",
+          },
+        ],
       },
     ],
     inDevelopment: [
@@ -392,6 +449,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of a finance dashboard with abstract charts and no balances or participant data.",
           caption: "Conceptual visual; no financial values or personal information are included.",
         },
+        gallery: [
+          {
+            src: "projects/investment-portfolio-views.svg",
+            alt: "Conceptual composition of participant-specific views, with no names, balances, or financial data.",
+            caption: "Provisional view; it contains no financial or personal information.",
+          },
+        ],
       },
     ],
     academic: [
@@ -419,6 +483,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual graph of fictional locations and routes; it does not represent a real logistics network.",
           caption: "Conceptual visual with fictional nodes and routes.",
         },
+        gallery: [
+          {
+            src: "projects/logiexpress-algorithm-flow.svg",
+            alt: "Conceptual comparison of fictional routes through a graph, not a real logistics network.",
+            caption: "Provisional view of routes and algorithms over fictional nodes.",
+          },
+        ],
       },
       {
         id: "smart-parking-simulator",
@@ -444,6 +515,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of parking spaces and simulated requests, with no real plates or data.",
           caption: "Conceptual simulation visual; it shows no real vehicles or data.",
         },
+        gallery: [
+          {
+            src: "projects/smart-parking-coordination.svg",
+            alt: "Conceptual diagram of a request queue and simulated space assignment.",
+            caption: "Provisional coordination view; it shows no real vehicles or data.",
+          },
+        ],
       },
     ],
     personal: [
@@ -480,6 +558,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of a bilingual project portfolio with project sections, not an exact screenshot.",
           caption: "Conceptual visual; it is not a screenshot of the published interface.",
         },
+        gallery: [
+          {
+            src: "projects/astroportfolio-locales.svg",
+            alt: "Conceptual composition of the portfolio's Spanish and English versions, not a screenshot of the site.",
+            caption: "Provisional view of the bilingual structure; it is not an actual screenshot.",
+          },
+        ],
         repository: "https://github.com/Edwd3v/AstroPortfolio",
       },
     ],

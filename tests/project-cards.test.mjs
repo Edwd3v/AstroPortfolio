@@ -224,7 +224,7 @@ test("all catalog cards show their project visual and link to localized detail p
   }
 });
 
-test("all localized project detail pages render galleries, workflow, GitHub, and the shared back arrow", () => {
+test("localized project detail pages render single-column narratives and navigable SVG galleries", () => {
   for (const locale of ["es", "en"]) {
     const projectPages = locale === "es" ? "proyectos" : "projects";
 
@@ -235,7 +235,12 @@ test("all localized project detail pages render galleries, workflow, GitHub, and
       const html = readHtml(locale, page);
       const galleryTitle = locale === "es" ? "Galería del proyecto" : "Project gallery";
       const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
+      const problemTitle = locale === "es" ? "Problema" : "Problem";
       const backLabel = locale === "es" ? "Volver a todos los proyectos" : "Back to all projects";
+      const galleryControlsLabel =
+        locale === "es"
+          ? "Navegación de la galería 1 de 2"
+          : "Gallery controls 1 of 2";
       const githubLabel =
         project.title.startsWith("AstroPortfolio")
           ? locale === "es"
@@ -249,12 +254,28 @@ test("all localized project detail pages render galleries, workflow, GitHub, and
       assert.ok(html.includes(galleryTitle));
       assert.ok(html.includes(workflowTitle));
       assert.match(html, /<ol\b[^>]*>[\s\S]*?<li>/);
-      assert.match(
-        html,
-        new RegExp(`src="/AstroPortfolio/${escapeRegExp(project.image)}"`),
-      );
-      assert.match(html, /<img\b[^>]*alt="[^"]+"/);
+      const galleryImages = [
+        ...html.matchAll(/<img\b[^>]*src="\/AstroPortfolio\/(projects\/[^"]+)"[^>]*alt="([^"]+)"/g),
+      ];
+      assert.equal(galleryImages.length, 2, `Expected two gallery slides for ${project.title}`);
+      assert.equal(new Set(galleryImages.map(([, src]) => src)).size, 2);
+      for (const [, src, alt] of galleryImages) {
+        assert.ok(alt.length > 0, `Expected meaningful alt text for ${src}`);
+        assert.ok(
+          existsSync(resolve(root, "dist", src)),
+          `Expected ${src} in the production build`,
+        );
+      }
       assert.match(html, /Conceptual|conceptual|conceptual/);
+      assert.match(html, /class="[^"]*project-gallery__track[^"]*snap-x[^"]*snap-mandatory/);
+      assert.match(html, /href="#project-gallery-[a-z-]+-2"/);
+      assert.ok(html.includes(`aria-label="${galleryControlsLabel}"`));
+      const narrative = html.match(
+        /<div id="project-detail-narrative" class="space-y-8">([\s\S]*?)<\/div>/,
+      )?.[1];
+      assert.ok(narrative, `Expected a narrative column for ${project.title}`);
+      assert.ok(narrative.indexOf(problemTitle) < narrative.indexOf(workflowTitle));
+      assert.doesNotMatch(narrative, /grid-cols-2/);
       assert.match(html, /href="https:\/\/github\.com\/Edwd3v(?:\/AstroPortfolio)?"/);
       assert.ok(html.includes(githubLabel));
       if (project.title.startsWith("AstroPortfolio")) {
