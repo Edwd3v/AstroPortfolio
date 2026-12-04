@@ -805,7 +805,7 @@ La verificación de Search Console y la indexación se difieren por decisión de
 **Prioridad:** Media
 **Riesgo:** Bajo con ilustraciones sintéticas; alto si se publican capturas con datos de terceros.
 **Impacto visual:** Medio
-**Estado:** Implementado localmente para los siete proyectos; revisión visual pendiente.
+**Estado:** Implementado localmente para los siete proyectos; capturas SISBÉN incluidas por solicitud del propietario y revisión visual completa pendiente.
 
 ## Objetivo
 
@@ -814,32 +814,34 @@ Unificar las tarjetas del catálogo con una imagen a la derecha y un acceso visi
 ## Reglas comunes
 
 - Aplicar el patrón compartido a los siete proyectos en una sola implementación; no dividir el desarrollo por proyecto.
-- Usar ilustraciones conceptuales mientras no haya capturas reales revisadas; nunca presentarlas como capturas del producto ni inventar métricas.
+- Usar ilustraciones conceptuales para proyectos sin capturas reales revisadas; nunca presentarlas como capturas del producto ni inventar métricas.
 - No publicar datos personales, números de teléfono, conversaciones, saldos, identificadores, credenciales ni endpoints privados.
 - Mantener contenido y textos alternativos localizados en español e inglés.
 - Usar un repositorio de proyecto solo cuando exista una URL confirmada; no inferir ni inventar rutas.
 - No agregar dependencias ni JavaScript de cliente para mostrar imágenes.
-- Los assets conceptuales quedan locales hasta la revisión visual del propietario; las capturas reales requieren revisión explícita antes de publicarse.
+- Los assets conceptuales quedan locales hasta la revisión visual del propietario; publicar capturas reales solo después de su revisión explícita.
+- Mantener locales los originales SISBÉN con rutas privadas o identificadores de caché; publicar y versionar únicamente las copias sanitizadas.
 
 ## Tarea 7.1 — Tarjetas y fichas bilingües compartidas
 
-**Estado:** Implementado localmente; capturas reales y revisión visual pendientes.
+**Estado:** Implementado localmente; las capturas SISBÉN suministradas se incorporaron a ES/EN y la revisión visual completa sigue pendiente.
 
 - [x] Confirmar los siete proyectos del catálogo y que no hay imágenes específicas por proyecto.
 - [x] Añadir slugs localizados y visual conceptual con texto alternativo y pie de foto para los siete proyectos.
 - [x] Mostrar la imagen a la derecha en desktop; atenuarla y revelar “Ver proyecto” / “View project” al hover o foco. Mantener el acceso visible en móvil y respetar `prefers-reduced-motion`.
 - [x] Generar fichas estáticas ES/EN desde una plantilla dinámica compartida.
 - [x] Incluir galería visual, flujo de funcionamiento, problema, resultado, stack y enlaces.
+- [x] Sustituir el visual conceptual de SISBÉN por la miniatura seleccionada y seis capturas revisadas; retirar rutas locales e identificadores de caché de las copias publicadas.
 - [x] Reutilizar en catálogo y fichas el botón cuadrado de retorno con flecha.
 - [x] Mantener canonical, `hreflang`, selector de idioma y rutas con la base `/AstroPortfolio/`.
 - [x] Usar el repositorio específico de AstroPortfolio; para los otros proyectos, enlazar al perfil público existente de GitHub sin inventar repositorios.
 - [ ] Revisar manualmente la composición, el recorte y la interacción en desktop y móvil.
-- [ ] Sustituir o ampliar los visuales conceptuales con capturas reales revisadas por el propietario.
+- [ ] Evaluar la sustitución de los visuales conceptuales restantes por capturas reales revisadas por el propietario.
 
 ## Criterios de aceptación de la fase
 
-- Las siete cards enlazan a sus fichas localizadas y muestran una imagen conceptual coherente.
-- Cada ficha expone una galería identificada honestamente como conceptual mientras no haya capturas aprobadas.
+- Las siete cards enlazan a sus fichas localizadas y muestran una imagen coherente, conceptual o una captura revisada.
+- Las ilustraciones conceptuales se identifican como tales y las capturas aprobadas tienen descripciones fieles, sin datos privados.
 - Los repositorios enlazados son reales y aprobados; no se infieren URL por nombre de proyecto.
 - La interacción es accesible por teclado, usable en móvil y compatible con movimiento reducido.
 - Canonical, `hreflang`, sitemap y rutas respetan la base `/AstroPortfolio/`.
@@ -1053,3 +1055,5 @@ L32. Implemented the shared optional image field and base-aware rendering in the
 L33. On 2026-12-04, the owner changed the Phase 7 direction (verbatim): "Implementa esto a todas las cards manipulemos todo para no segmentar el desarrollo." Replaced the per-project sequence with a single shared implementation for all seven catalog projects. Each card now has a project-specific conceptual SVG on the right and a localized hover/focus CTA; seven static ES/EN detail routes share one template and include a conceptual gallery, workflow explanation, problem/result, stack, and GitHub destination. The catalog and details reuse the same square back-arrow component. Only the already-approved AstroPortfolio repository URL is used as a project repository; other details link to the existing public GitHub profile, without fabricated repository URLs. Real screenshots remain pending owner review. Build, typecheck, `test:ci`, and manual desktop/mobile visual review are tracked separately; publication is pending review.
 
 L34. On 2026-12-04, the owner requested a single-column narrative and a carousel-like image gallery on every project detail page, using provisional SVGs. Commit `119f0de` stacks Problem, How it works, and Outcome, and adds two-slide galleries to all seven projects in both locales using native scroll snap and anchor controls, with no client-side JavaScript. Seven supplemental SVGs are explicitly identified as conceptual/provisional; no real screenshots or project data were invented. `npm run test:ci` passed (73 tests; 19-page build), `npm run typecheck` passed (40 files, zero diagnostics), SVG XML parsing and `git diff --check` passed. Runtime browser harness: N/A for these static pages; owner visual review is the next step. Rollback boundary: revert `119f0de` to restore the prior detail layout and gallery and remove its seven supplemental SVGs and assertions. No push or publication was requested.
+
+L35. On 2026-12-04, the owner requested that the supplied SISBÉN images be integrated into the bilingual gallery, selected `pdf_01` as the thumbnail, and later requested a left-aligned crop for image 07. Commit `1ed9bd6` replaces the SISBÉN conceptual visuals with the selected report image and six terminal/report slides, keeps image 07 aligned left, hides the horizontal scrollbar, and makes arrow navigation scroll only the gallery. The original review images remain local and untracked by explicit owner instruction because two terminal sources expose local paths and a cache identifier; only sanitized copies are versioned. `npm run typecheck` (42 files, zero diagnostics), `npm run test:ci` (including the 19-page build), `git diff --check`, and ES/EN preview requests (HTTP 200) passed. Complete desktop/mobile visual review remains pending. Runtime harness: GET `/AstroPortfolio/es/proyectos/indicadores-sisben/` and `/AstroPortfolio/en/projects/sisben-indicators/` on `127.0.0.1:4321` returned HTTP 200. Rollback boundary: revert `1ed9bd6` to restore the SISBÉN conceptual SVG assets, previous gallery behavior, and corresponding tests. Main integration and push are not yet performed.
