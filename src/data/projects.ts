@@ -86,19 +86,19 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "sisben-indicators",
         slug: "indicadores-sisben",
-        title: "Automatización de indicadores del SISBÉN",
+        title: "Generador de informes de gestión",
         description:
-          "Scripts en Python para convertir históricos de solicitudes en indicadores útiles para el seguimiento mensual.",
+          "Herramienta en Python que convierte archivos preparados de SISBENAPP en informes de gestión periódicos con indicadores, gráficas y salida en PDF.",
         problem:
-          "La aplicación oficial del DNP administraba solicitudes, pero no mostraba los tiempos de respuesta, los pendientes, los rechazos ni la evolución de la gestión.",
+          "Los datos exportados de SISBENAPP requieren organización y limpieza antes de poder analizar la gestión y comparar períodos.",
         solution:
-          "Procesé los datos históricos con scripts en Python para medir tiempos por etapa, detectar causas de rechazo y ordenar el seguimiento operativo.",
+          "El programa detecta el lote de datos más reciente, permite elegir el tipo y período —mensual, bimestral, trimestral, semestral o anual— y genera un informe con métricas y gráficas.",
         result:
-          "Ayudó a monitorear mejor los pendientes mensuales y a mantener un control más claro y preciso del proceso, sin depender únicamente de la revisión manual.",
+          "Produce un PDF para revisar el estado de las solicitudes, los tiempos de respuesta, los pendientes y la distribución territorial, además de exportar una tabla maestra a Excel.",
         workflow: [
-          "Tomo los históricos de solicitudes como entrada, sin publicar registros personales.",
-          "Los scripts miden tiempos por etapa y agrupan causas de rechazo para el seguimiento.",
-          "Los indicadores resultantes ayudan a revisar pendientes y evolución de la gestión cada mes.",
+          "Organizo y limpio los archivos exportados de SISBENAPP para que puedan procesarse.",
+          "Elijo el tipo de informe y el período que quiero revisar.",
+          "El programa procesa el lote más reciente, genera métricas y gráficas, y entrega el informe en PDF.",
         ],
         tech: ["Python", "Pandas", "OpenPyXL", "Jinja2", "Matplotlib", "Excel"],
         status: "Funcional / En evolución",
@@ -118,19 +118,19 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "whatsapp-messaging",
         slug: "envio-mensajes-whatsapp",
-        title: "Envío de mensajes por WhatsApp",
+        title: "Convocatorias segmentadas por WhatsApp",
         description:
-          "Automatización en Python para enviar mensajes por WhatsApp Web y filtrar contactos según la necesidad operativa.",
+          "Automatización en Python para segmentar mensajes de actualización por tipo de verificación y vereda, revisar destinatarios y enviarlos desde WhatsApp Web.",
         problem:
-          "Había que contactar a cerca de 400 personas para depurar errores del SISBÉN sin presupuesto para una plataforma de pago ni tiempo para llamadas individuales.",
+          "Contactar a cada persona por separado era ineficiente, y una convocatoria sin segmentar podía concentrar solicitudes en la oficina y dificultar la planeación de visitas.",
         solution:
-          "Construí una automatización para WhatsApp Web que envía mensajes a números específicos sin guardarlos como contactos y filtra por tipo de verificación, vereda (localidad rural) o grupo del SISBÉN.",
+          "Desde la terminal se filtran los registros por tipo de verificación y vereda. El operador revisa los destinatarios y confirma antes de que el script abra WhatsApp Web y envíe los mensajes.",
         result:
-          "Ahorra trabajo manual y sigue apoyando la depuración de datos casi todas las semanas, aunque requiere mantenimiento cuando cambia WhatsApp Web.",
+          "Facilita organizar las convocatorias por zona y registra los resultados del envío. Como depende de la interfaz de WhatsApp Web, requiere mantenimiento cuando esta cambia; se evalúa evolucionarlo hacia una integración por API.",
         workflow: [
-          "Se filtran los registros por tipo de verificación, localidad rural o grupo del SISBÉN.",
-          "La automatización en Python interactúa con WhatsApp Web y envía mensajes a números específicos.",
-          "El flujo requiere mantenimiento cuando cambia la interfaz de WhatsApp Web.",
+          "Filtro los registros por tipo de verificación y vereda para organizar las convocatorias y las visitas.",
+          "Reviso en la terminal quiénes recibirán el mensaje y confirmo el envío.",
+          "Inicio sesión en WhatsApp Web y el script envía los mensajes; los logs permiten revisar resultados y fallos.",
         ],
         tech: ["Python", "Selenium", "PyAutoGUI", "Pandas", "OpenPyXL", "Flask", "BeautifulSoup"],
         status: "Funcional / Mantenimiento",
@@ -150,7 +150,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "newmann-notes-agent",
         slug: "newmann",
-        title: "Newmann — agente personal de notas",
+        title: "Agente personal de notas",
         description:
           "Agente personal de notas basado en OpenClaw, autoalojado en un teléfono Android con Termux y accesible desde Telegram.",
         problem:
@@ -186,17 +186,17 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         slug: "panel-portafolio-inversion",
         title: "Panel de control del portafolio de inversión",
         description:
-          "Panel de control en Django para reemplazar el control manual en Excel por una vista segmentada del portafolio de inversión compartido.",
+          "Aplicación Django en desarrollo para organizar inversiones personales por objetivo y registrar asignaciones correspondientes a distintos inversionistas.",
         problem:
-          "La app del bróker no segmentaba la información como se necesitaba y llevar movimientos, precios, dividendos y participaciones en Excel ya era ineficiente.",
+          "Trii no permite hacer seguimiento a las inversiones según el objetivo del ahorro, y separar ese seguimiento de las participaciones de otras personas requiere un control adicional.",
         solution:
-          "Estoy construyendo un panel de control en Django donde cada participante puede ver solo su parte, mientras el sistema organiza movimientos, usuarios y la lectura de extractos PDF.",
+          "El panel registra movimientos y los organiza por inversionista y por bolsillos asociados a objetivos, con resúmenes de posiciones y valorización.",
         result:
-          "Aunque sigue en construcción, ya orienta la transición desde un control manual disperso hacia una plataforma más clara para revisar información y validar cuentas.",
+          "Centraliza el seguimiento de objetivos personales y distintas participaciones en una herramienta propia que continúa en desarrollo.",
         workflow: [
-          "El sistema organiza movimientos, precios, dividendos y participaciones del portafolio compartido.",
-          "La lectura de extractos PDF ayuda a incorporar información al panel.",
-          "Cada participante consulta únicamente la vista que le corresponde; no se muestran saldos en este visual.",
+          "Registro los movimientos de inversión para mantener un historial centralizado.",
+          "Los asigno a objetivos personales mediante bolsillos y a inversionistas distintos cuando corresponde.",
+          "Consulto resúmenes de posición y valorización para seguir por separado cada objetivo y asignación.",
         ],
         tech: ["Django", "PostgreSQL", "HTMX", "Tailwind CSS", "Celery", "Redis", "Chart.js"],
         status: "Beta / En desarrollo",
@@ -284,7 +284,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "astroportfolio",
         slug: "astroportfolio",
-        title: "AstroPortfolio — Portafolio personal",
+        title: "Portafolio personal",
         description:
           "Portafolio web bilingüe desarrollado con Astro para documentar proyectos, presentar soluciones técnicas y consolidar mi identidad profesional.",
         problem:
@@ -330,19 +330,19 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "sisben-indicators",
         slug: "sisben-indicators",
-        title: "SISBÉN Indicators Automation",
+        title: "Management Report Generator",
         description:
-          "Python scripts that turn request history into useful indicators for monthly operational follow-up.",
+          "Python tool that turns prepared SISBENAPP files into periodic management reports with metrics, charts, and PDF output.",
         problem:
-          "The official DNP application managed requests, but it did not show response times, pending work, rejections, or process evolution.",
+          "SISBENAPP exports need to be organized and cleaned before management activity can be analyzed and compared across periods.",
         solution:
-          "I processed historical request data with Python scripts to measure stage-by-stage times, surface rejection causes, and organize operational follow-up.",
+          "The program selects the latest available data batch, lets the operator choose a reporting period—monthly, bimonthly, quarterly, semiannual, or annual—and generates a report with metrics and charts.",
         result:
-          "It helped monitor monthly pending work more clearly and sustain tighter control without relying only on manual review.",
+          "Produces a PDF for reviewing request status, response times, pending cases, and geographic distribution, plus a master Excel export.",
         workflow: [
-          "Historical requests are the input; personal records are not published.",
-          "Scripts measure time by stage and group rejection causes for operational follow-up.",
-          "The resulting indicators help review pending work and process trends each month.",
+          "I organize and clean the files exported from SISBENAPP so the program can process them.",
+          "I select the report type and period I want to review.",
+          "The program processes the latest batch, calculates metrics, creates charts, and produces a PDF report.",
         ],
         tech: ["Python", "Pandas", "OpenPyXL", "Jinja2", "Matplotlib", "Excel"],
         status: "Functional / Evolving",
@@ -362,19 +362,19 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "whatsapp-messaging",
         slug: "whatsapp-automation",
-        title: "WhatsApp Message Automation",
+        title: "Segmented WhatsApp Outreach",
         description:
-          "Python automation for sending WhatsApp Web messages and filtering contacts by the operational need.",
+          "Python automation to segment information-update outreach by verification type and rural locality, preview recipients, and send messages through WhatsApp Web.",
         problem:
-          "I needed to contact around 400 people to clean SISBÉN data errors without budget for a paid platform or time for one-by-one calls.",
+          "One-to-one outreach was inefficient, while unsegmented invitations could concentrate requests at the office and complicate field-visit planning.",
         solution:
-          "I built a WhatsApp Web automation that sends to specific numbers, even unsaved ones, and filters lists by verification type, rural area, or SISBÉN group.",
+          "The terminal workflow filters records by verification type and locality. The operator reviews recipients and confirms before the script opens WhatsApp Web and sends messages.",
         result:
-          "It saves manual work and still helps almost every week to move data cleanup forward, although it needs maintenance when WhatsApp Web changes.",
+          "Supports organizing outreach by area and records sending outcomes. Because it relies on WhatsApp Web's interface, it needs maintenance when that interface changes; an API-based evolution is being evaluated.",
         workflow: [
-          "Records are filtered by verification type, rural locality, or SISBÉN group.",
-          "The Python automation interacts with WhatsApp Web and sends messages to specific numbers.",
-          "The workflow needs maintenance when WhatsApp Web changes.",
+          "I filter records by verification type and locality to organize outreach and visits.",
+          "I review the recipient list in the terminal and confirm before sending.",
+          "I sign in to WhatsApp Web; the script sends the messages, and logs support follow-up of outcomes and failures.",
         ],
         tech: ["Python", "Selenium", "PyAutoGUI", "Pandas", "OpenPyXL", "Flask", "BeautifulSoup"],
         status: "Functional / Maintenance",
@@ -394,7 +394,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "newmann-notes-agent",
         slug: "newmann-notes-agent",
-        title: "Newmann — Personal Notes Agent",
+        title: "Personal Notes Agent",
         description:
           "Personal notes agent based on OpenClaw, self-hosted on an Android phone with Termux and accessible through Telegram.",
         problem:
@@ -430,17 +430,17 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         slug: "investment-portfolio",
         title: "Investment Portfolio Dashboard",
         description:
-          "Django dashboard to replace manual Excel tracking with a segmented view of a shared investment portfolio.",
+          "Django application in development for organizing personal investments by goal and recording allocations across different investors.",
         problem:
-          "The broker app did not segment information the way we needed, and tracking prices, movements, dividends, and ownership in Excel had become inefficient.",
+          "Trii does not track investments by savings goal, and keeping that view separate from other investors' allocations requires additional record-keeping.",
         solution:
-          "I am building a Django dashboard where each participant signs in to see only their own data while the system organizes movements, users, and PDF statement parsing.",
+          "The dashboard records transactions and organizes them by investor and goal-based pockets, with position and valuation summaries.",
         result:
-          "It is still under construction, but it is already shaping the move from scattered manual control to a clearer platform for reviewing information and validating accounts.",
+          "Brings personal goal tracking and separate investor allocations into one custom tool that is still in development.",
         workflow: [
-          "The system organizes movements, prices, dividends, and ownership for the shared portfolio.",
-          "PDF statement reading helps bring information into the dashboard.",
-          "Each participant sees only their own view; this visual contains no financial balances.",
+          "I record investment transactions to keep a centralized history.",
+          "I allocate them to personal goal-based pockets and to different investors when needed.",
+          "I review position and valuation summaries to track each goal and allocation separately.",
         ],
         tech: ["Django", "PostgreSQL", "HTMX", "Tailwind CSS", "Celery", "Redis", "Chart.js"],
         status: "Beta / In development",
@@ -528,7 +528,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
       {
         id: "astroportfolio",
         slug: "astroportfolio",
-        title: "AstroPortfolio — Personal Developer Portfolio",
+        title: "Personal Portfolio",
         description:
           "Bilingual developer portfolio built with Astro to document projects, showcase technical solutions, and consolidate my professional identity.",
         problem:

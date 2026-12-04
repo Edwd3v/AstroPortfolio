@@ -321,16 +321,16 @@ test("localized SEO titles and descriptions are specific to each page", () => {
     {
       html: readSisbenDetailHtml("es"),
       lang: "es",
-      title: "Automatización de indicadores del SISBÉN | Edwd3v",
+      title: "Generador de informes de gestión | Edwd3v",
       description:
-        "Scripts en Python para convertir históricos de solicitudes en indicadores útiles para el seguimiento mensual.",
+        "Herramienta en Python que convierte archivos preparados de SISBENAPP en informes de gestión periódicos con indicadores, gráficas y salida en PDF.",
     },
     {
       html: readSisbenDetailHtml("en"),
       lang: "en",
-      title: "SISBÉN Indicators Automation | Edwd3v",
+      title: "Management Report Generator | Edwd3v",
       description:
-        "Python scripts that turn request history into useful indicators for monthly operational follow-up.",
+        "Python tool that turns prepared SISBENAPP files into periodic management reports with metrics, charts, and PDF output.",
     },
   ];
 

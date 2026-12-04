@@ -99,21 +99,21 @@ function assertProjectCards(locale, expectedCards, page = "") {
 const expectedCards = {
   es: [
     {
-      title: "Automatización de indicadores del SISBÉN",
-      description: "Scripts en Python para convertir históricos de solicitudes",
+      title: "Generador de informes de gestión",
+      description: "Herramienta en Python que convierte archivos preparados de SISBENAPP",
       status: "Funcional / En evolución",
       href: "/AstroPortfolio/es/proyectos/indicadores-sisben/",
       image: "projects/sisben-indicators.svg",
     },
     {
-      title: "Envío de mensajes por WhatsApp",
-      description: "Automatización en Python para enviar mensajes por WhatsApp Web",
+      title: "Convocatorias segmentadas por WhatsApp",
+      description: "Automatización en Python para segmentar mensajes de actualización",
       status: "Funcional / Mantenimiento",
       href: "/AstroPortfolio/es/proyectos/envio-mensajes-whatsapp/",
       image: "projects/whatsapp-messaging.svg",
     },
     {
-      title: "Newmann — agente personal de notas",
+      title: "Agente personal de notas",
       description: "Agente personal de notas basado en OpenClaw",
       status: "Proyecto personal / Android",
       href: "/AstroPortfolio/es/proyectos/newmann/",
@@ -121,7 +121,7 @@ const expectedCards = {
     },
     {
       title: "Panel de control del portafolio de inversión",
-      description: "Panel de control en Django para reemplazar el control manual",
+      description: "Aplicación Django en desarrollo para organizar inversiones personales",
       status: "Beta / En desarrollo",
       href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
       image: "projects/investment-portfolio.svg",
@@ -141,7 +141,7 @@ const expectedCards = {
       image: "projects/smart-parking.svg",
     },
     {
-      title: "AstroPortfolio — Portafolio personal",
+      title: "Portafolio personal",
       description: "Portafolio web bilingüe desarrollado con Astro",
       status: "Publicado / En evolución",
       href: "/AstroPortfolio/es/proyectos/astroportfolio/",
@@ -150,21 +150,21 @@ const expectedCards = {
   ],
   en: [
     {
-      title: "SISBÉN Indicators Automation",
-      description: "Python scripts that turn request history",
+      title: "Management Report Generator",
+      description: "Python tool that turns prepared SISBENAPP files",
       status: "Functional / Evolving",
       href: "/AstroPortfolio/en/projects/sisben-indicators/",
       image: "projects/sisben-indicators.svg",
     },
     {
-      title: "WhatsApp Message Automation",
-      description: "Python automation for sending WhatsApp Web messages",
+      title: "Segmented WhatsApp Outreach",
+      description: "Python automation to segment information-update outreach",
       status: "Functional / Maintenance",
       href: "/AstroPortfolio/en/projects/whatsapp-automation/",
       image: "projects/whatsapp-messaging.svg",
     },
     {
-      title: "Newmann — Personal Notes Agent",
+      title: "Personal Notes Agent",
       description: "Personal notes agent based on OpenClaw",
       status: "Personal project / Android",
       href: "/AstroPortfolio/en/projects/newmann-notes-agent/",
@@ -172,7 +172,7 @@ const expectedCards = {
     },
     {
       title: "Investment Portfolio Dashboard",
-      description: "Django dashboard to replace manual Excel tracking",
+      description: "Django application in development for organizing personal investments",
       status: "Beta / In development",
       href: "/AstroPortfolio/en/projects/investment-portfolio/",
       image: "projects/investment-portfolio.svg",
@@ -192,7 +192,7 @@ const expectedCards = {
       image: "projects/smart-parking.svg",
     },
     {
-      title: "AstroPortfolio — Personal Developer Portfolio",
+      title: "Personal Portfolio",
       description: "Bilingual developer portfolio built with Astro",
       status: "Published / Evolving",
       href: "/AstroPortfolio/en/projects/astroportfolio/",
@@ -242,7 +242,7 @@ test("localized project detail pages render single-column narratives and navigab
           ? "Navegación de la galería 1 de 2"
           : "Gallery controls 1 of 2";
       const githubLabel =
-        project.title.startsWith("AstroPortfolio")
+        project.href.includes("/astroportfolio/")
           ? locale === "es"
             ? "Repositorio del proyecto"
             : "Project repository"
@@ -278,7 +278,7 @@ test("localized project detail pages render single-column narratives and navigab
       assert.doesNotMatch(narrative, /grid-cols-2/);
       assert.match(html, /href="https:\/\/github\.com\/Edwd3v(?:\/AstroPortfolio)?"/);
       assert.ok(html.includes(githubLabel));
-      if (project.title.startsWith("AstroPortfolio")) {
+      if (project.href.includes("/astroportfolio/")) {
         assert.match(html, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
       }
       assert.match(html, new RegExp(`aria-label="${escapeRegExp(backLabel)}"`));
@@ -306,13 +306,13 @@ test("Spanish project catalog renders localized groups and contextual navigation
   assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios", "Proyectos personales").length, 2);
   assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos personales").length, 1);
   for (const title of [
-    "Automatización de indicadores del SISBÉN",
-    "Envío de mensajes por WhatsApp",
-    "Newmann — agente personal de notas",
+    "Generador de informes de gestión",
+    "Convocatorias segmentadas por WhatsApp",
+    "Agente personal de notas",
     "Panel de control del portafolio de inversión",
     "LogiExpress",
     "Simulador de estacionamiento inteligente",
-    "AstroPortfolio — Portafolio personal",
+    "Portafolio personal",
   ]) {
     assert.match(html, new RegExp(escapeRegExp(title)));
   }
@@ -353,7 +353,7 @@ test("English project catalog renders seven projects with localized section navi
   assert.equal(getProjectCardsBetweenHeadings(html, "In development", "University projects").length, 1);
   assert.equal(getProjectCardsBetweenHeadings(html, "University projects", "Personal Projects").length, 2);
   assert.equal(getProjectCardsBetweenHeadings(html, "Personal Projects").length, 1);
-  assert.match(html, />\s*AstroPortfolio — Personal Developer Portfolio\s*</);
+  assert.match(html, />\s*Personal Portfolio\s*</);
   assert.ok(/<h1\b[^>]*>\s*Featured projects\s*<\/h1>/.test(html));
   assert.equal(/<h1\b[^>]*>\s*All projects\s*<\/h1>/.test(html), false);
   assert.match(html, /id="featured-projects"/);
@@ -386,7 +386,7 @@ test("AstroPortfolio remains outside the three featured home projects", () => {
     assert.equal(cards.length, 3, `Expected three featured project cards on ${locale} home`);
     assert.equal(
       cards.some(([markup]) =>
-        />\s*AstroPortfolio\s*—\s*(?:Portafolio personal|Personal Developer Portfolio)/.test(markup),
+        />\s*(?:Portafolio personal|Personal Portfolio)\s*</.test(markup),
       ),
       false,
       `Expected AstroPortfolio to remain catalog-only in ${locale}`,
