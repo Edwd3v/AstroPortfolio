@@ -107,14 +107,15 @@ const expectedCards = {
       status: "Funcional / En evolución",
       href: "/AstroPortfolio/es/proyectos/indicadores-sisben/",
       image: "projects/sisben-management-report.png",
+      catalogImage: "projects/sisben-report-cover.svg",
       gallerySources: [
+        "projects/sisben-terminal-input-checks.png",
+        "projects/sisben-terminal-period-selection.png",
+        "projects/sisben-terminal-report-generation.png",
         "projects/sisben-management-report.png",
         "projects/sisben-approved-requests.png",
         "projects/sisben-response-times.png",
         "projects/sisben-pending-backlog.png",
-        "projects/sisben-terminal-input-checks.png",
-        "projects/sisben-terminal-period-selection.png",
-        "projects/sisben-terminal-report-generation.png",
       ],
     },
     {
@@ -167,14 +168,15 @@ const expectedCards = {
       status: "Functional / Evolving",
       href: "/AstroPortfolio/en/projects/sisben-indicators/",
       image: "projects/sisben-management-report.png",
+      catalogImage: "projects/sisben-report-cover.svg",
       gallerySources: [
+        "projects/sisben-terminal-input-checks.png",
+        "projects/sisben-terminal-period-selection.png",
+        "projects/sisben-terminal-report-generation.png",
         "projects/sisben-management-report.png",
         "projects/sisben-approved-requests.png",
         "projects/sisben-response-times.png",
         "projects/sisben-pending-backlog.png",
-        "projects/sisben-terminal-input-checks.png",
-        "projects/sisben-terminal-period-selection.png",
-        "projects/sisben-terminal-report-generation.png",
       ],
     },
     {
@@ -232,10 +234,15 @@ test("English featured cards show a right-side visual and localized project link
 
 test("all catalog cards show their project visual and link to localized detail pages", () => {
   for (const locale of ["es", "en"]) {
-    const catalog = readHtml(locale, locale === "es" ? "proyectos" : "projects");
-    assertProjectCards(locale, expectedCards[locale], locale === "es" ? "proyectos" : "projects");
+    const page = locale === "es" ? "proyectos" : "projects";
+    const catalog = readHtml(locale, page);
+    const catalogCards = expectedCards[locale].map((project) => ({
+      ...project,
+      image: project.catalogImage ?? project.image,
+    }));
+    assertProjectCards(locale, catalogCards, page);
 
-    for (const project of expectedCards[locale]) {
+    for (const project of catalogCards) {
       assert.ok(
         existsSync(resolve(root, "dist", project.image)),
         `Expected ${project.image} in the production build`,
@@ -262,6 +269,7 @@ test("localized project detail pages render single-column narratives and navigab
         .replace(`/AstroPortfolio/${locale}/`, "")
         .replace(/\/$/, "");
       const html = readHtml(locale, page);
+      assert.doesNotMatch(html, /sisben-report-cover\.svg/);
       const galleryTitle = locale === "es" ? "Galería del proyecto" : "Project gallery";
       const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
       const problemTitle = locale === "es" ? "Problema" : "Problem";
@@ -269,8 +277,8 @@ test("localized project detail pages render single-column narratives and navigab
       const gallerySlideCount = project.gallerySources?.length ?? 2;
       const galleryControlsLabel =
         locale === "es"
-          ? `Navegación de la galería 1 de ${gallerySlideCount}`
-          : `Gallery controls 1 of ${gallerySlideCount}`;
+          ? "Navegación de la galería"
+          : "Gallery controls";
       const githubLabel =
         project.href.includes("/astroportfolio/")
           ? locale === "es"
@@ -300,33 +308,25 @@ test("localized project detail pages render single-column narratives and navigab
         assert.deepEqual(
           galleryImages.map(([, src]) => src),
           project.gallerySources,
-          `Expected the approved SISBÉN images in carousel order for ${locale}`,
-        );
-        assert.match(
-          html,
-          /class="mx-auto aspect-\[10\/7\] w-full max-w-\[640px\] overflow-hidden/,
-          `Expected the SISBÉN gallery frame to stay compact in ${locale}`,
-        );
-        assert.match(
-          html,
-          /<figcaption class="mx-auto flex w-full max-w-\[640px\] items-center justify-between gap-3">/,
-          `Expected the SISBÉN gallery controls to align with the image in ${locale}`,
-        );
-        assert.match(
-          html,
-          /class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text\/55 transition-colors hover:bg-text\/\[0\.06\] hover:text-accent/,
-          `Expected restrained gallery arrows in ${locale}`,
+          `Expected the terminal images before the PDF images in ${locale}`,
         );
         assert.equal(
           (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
-          gallerySlideCount - 1,
-          `Expected SISBÉN images other than image 07 to retain their full frame in ${locale}`,
+          4,
+          `Expected the four PDF images to retain their full frame in ${locale}`,
         );
         assert.match(
           html,
           /<img\b(?=[^>]*src="\/AstroPortfolio\/projects\/sisben-terminal-report-generation\.png")(?=[^>]*class="block h-full w-full object-cover object-left")[^>]*>/,
-          `Expected image 07 to crop from the left in ${locale}`,
+          `Expected terminal screenshots to crop empty space from the right in ${locale}`,
         );
+        for (const src of project.gallerySources.slice(0, 3)) {
+          assert.match(
+            html,
+            new RegExp(`<img\\b(?=[^>]*src="/AstroPortfolio/${escapeRegExp(src)}")(?=[^>]*class="block h-full w-full object-cover object-left")[^>]*>`),
+          );
+        }
+        assert.equal((html.match(/project-gallery__slide[^"]*bg-white/g) ?? []).length, 4);
       }
       for (const [, src, alt] of galleryImages) {
         assert.ok(alt.length > 0, `Expected meaningful alt text for ${src}`);
@@ -338,6 +338,12 @@ test("localized project detail pages render single-column narratives and navigab
       assert.match(html, /class="[^"]*project-gallery__track[^"]*snap-x[^"]*snap-mandatory/);
       assert.match(html, /href="#project-gallery-[a-z-]+-2"/);
       assert.ok(html.includes(`aria-label="${galleryControlsLabel}"`));
+      assert.equal((html.match(/data-gallery-caption/g) ?? []).length, 1);
+      assert.equal((html.match(/data-gallery-previous/g) ?? []).length, 1);
+      assert.equal((html.match(/data-gallery-next/g) ?? []).length, 1);
+      assert.equal((html.match(/data-gallery-expand/g) ?? []).length, 1);
+      assert.match(html, /<dialog\b[^>]*data-gallery-dialog/);
+      assert.equal((html.match(/data-gallery-slide/g) ?? []).length, gallerySlideCount);
       const narrative = html.match(
         /<div id="project-detail-narrative" class="space-y-8">([\s\S]*?)<\/div>/,
       )?.[1];

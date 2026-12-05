@@ -27,7 +27,8 @@ export type Project = {
   tech: string[];
   status?: string;
   image: ProjectImage;
-  /** Additional detail-page slides after the catalog preview. */
+  catalogCover?: string;
+  /** Additional detail-page slides besides the primary image. */
   gallery?: ProjectImage[];
   href?: string;
   repository?: string;
@@ -110,6 +111,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           caption: "Extracto del informe de gestión SISBÉN — S2 2026.",
           fit: "contain",
         },
+        catalogCover: "projects/sisben-report-cover.svg",
         gallery: [
           {
             src: "projects/sisben-approved-requests.png",
@@ -387,6 +389,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           caption: "Excerpt from the SISBÉN management report — H2 2026.",
           fit: "contain",
         },
+        catalogCover: "projects/sisben-report-cover.svg",
         gallery: [
           {
             src: "projects/sisben-approved-requests.png",

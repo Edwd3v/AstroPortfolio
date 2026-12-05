@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <title>Report pages</title>
+  <desc>Three report pages show a bar chart, a trend and a small set of summary rows; all data is illustrative.</desc>
+  <defs><linearGradient id="back" x2="640" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#233b4e"/><stop offset="1" stop-color="#111c2b"/></linearGradient></defs>
+  <path fill="url(#back)" d="M0 0h640v400H0z"/>
+  <circle cx="318" cy="200" r="152" fill="#344f62"/>
+  <circle cx="318" cy="200" r="178" stroke="#779da9" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M42 198h48m458 0h49M320 28v22m0 299v23" stroke="#8db9c3" stroke-opacity=".6" stroke-width="2"/>
+  <g transform="translate(110 140) rotate(-12 80 100)">
+    <rect x="5" y="7" width="150" height="195" rx="11" fill="#172838"/>
+    <rect width="150" height="195" rx="11" fill="#adc7d1"/>
+    <path d="M21 32h56m-56 22h104" stroke="#526f7a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22 145h104M34 142v-28m27 28V91m27 51v-41m27 41V74" stroke="#477d94" stroke-width="12"/>
+  </g>
+  <g transform="translate(375 139) rotate(12 80 100)">
+    <rect x="5" y="7" width="150" height="195" rx="11" fill="#172838"/>
+    <rect width="150" height="195" rx="11" fill="#b9d0ce"/>
+    <path d="M24 39h101M24 61h67" stroke="#547672" stroke-width="6" stroke-linecap="round"/>
+    <path d="M26 93h98m-98 25h98m-98 25h98" stroke="#819f9a" stroke-width="4"/>
+    <path d="M34 93h42m-42 25h62m-62 25h27" stroke="#365e59" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <rect x="230" y="69" width="195" height="272" rx="14" fill="#142533" opacity=".8"/>
+  <rect x="221" y="58" width="195" height="272" rx="14" fill="#f4f5ef" stroke="#dce8e6" stroke-width="2"/>
+  <rect x="241" y="80" width="64" height="29" rx="6" fill="#265e72"/>
+  <text x="253" y="101" fill="#f3fcfc" font-family="monospace" font-size="19" font-weight="bold">PDF</text>
+  <path d="M242 127h149m-149 15h88m-88 134h149m-149 18h102" stroke="#a2b6b8" stroke-width="5" stroke-linecap="round"/>
+  <rect x="241" y="164" width="154" height="88" rx="5" fill="#e0edea"/>
+  <path d="M250 188h135m-135 24h135m-135 24h135" stroke="#a8c4c8" stroke-width="2"/>
+  <path d="m253 229 31-14 30 3 31-21 37-17" stroke="#2c7788" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#2c7788"><circle cx="253" cy="229" r="5"/><circle cx="314" cy="218" r="5"/><circle cx="382" cy="180" r="6"/></g>
+</svg>

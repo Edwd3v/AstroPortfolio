@@ -70,7 +70,13 @@ const groups = [
           )}
           <ul class="mt-6 space-y-4">
             {group.items.map((project) => (
-              <ProjectCard {...project} locale={locale} />
+              <ProjectCard
+                {...project}
+                image={project.catalogCover
+                  ? { ...project.image, src: project.catalogCover, fit: "cover" }
+                  : project.image}
+                locale={locale}
+              />
             ))}
           </ul>
         </section>
