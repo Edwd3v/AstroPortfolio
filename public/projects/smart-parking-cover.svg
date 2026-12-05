@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <title>Smart parking simulator</title>
+  <desc>A top-down parking layout shows simulated cars queueing at an entry and an available parking bay.</desc>
+  <defs>
+    <linearGradient id="bg" x2="640" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#324344"/><stop offset="1" stop-color="#162329"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" stroke="#b4d8ca" stroke-opacity=".11"/></pattern>
+    <g id="car"><rect width="37" height="64" rx="11" fill="currentColor"/><path d="M6 19h25l-4-9H10Zm1 25h23l-4 9H11Z" fill="#293c43"/><path d="M8 5h6m9 0h6" stroke="#eef8ee" stroke-width="3" stroke-linecap="round"/></g>
+  </defs>
+  <path d="M0 0h640v400H0z" fill="url(#bg)"/>
+  <path d="M0 0h640v400H0z" fill="url(#grid)"/>
+  <rect x="202" y="58" width="376" height="284" rx="23" fill="#263438" stroke="#779387" stroke-width="3"/>
+  <path d="M226 170V84h328v86m-328 60v86h328v-86m-262-146v86m65-86v86m66-86v86m66-86v86m-197 60v86m65-86v86m66-86v86m66-86v86" stroke="#9dafa7" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M222 200h332" stroke="#d6c68b" stroke-width="3" stroke-dasharray="13 12"/>
+  <rect x="359" y="86" width="62" height="81" rx="6" fill="#345b48" stroke="#a3dfad" stroke-width="3"/>
+  <use href="#car" x="240" y="95" color="#a1b9cc"/>
+  <use href="#car" x="306" y="95" color="#b3c6d2"/>
+  <use href="#car" x="505" y="95" color="#7da5a2"/>
+  <use href="#car" x="306" y="240" color="#c4b28b"/>
+  <use href="#car" x="437" y="240" color="#92acab"/>
+  <path d="M38 174h164m-164 52h164" stroke="#859d96" stroke-width="3" stroke-linecap="round"/>
+  <use href="#car" transform="translate(44 219) rotate(-90)" color="#cea765"/>
+  <use href="#car" transform="translate(119 219) rotate(-90)" color="#e4c786"/>
+  <path d="M211 201h179v-49m-10 10 10-10 10 10" stroke="#a3dfad" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="390" cy="124" r="16" fill="#c1e8bf"/><path d="m382 124 5 5 11-11" stroke="#345b48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(66 78)"><rect width="54" height="54" rx="12" fill="#b5d0ce"/><text x="17" y="37" font-family="system-ui,sans-serif" font-size="30" font-weight="750" fill="#28434a">P</text></g>
+</svg>

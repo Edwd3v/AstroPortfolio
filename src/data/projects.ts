@@ -176,6 +176,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un flujo de mensajería automatizado, sin contactos ni conversaciones reales.",
           caption: "Visual conceptual; no muestra contactos ni mensajes reales.",
         },
+        catalogCover: "projects/whatsapp-outreach-cover.svg",
         gallery: [
           {
             src: "projects/whatsapp-messaging-filters.svg",
@@ -242,6 +243,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un panel financiero con gráficos abstractos, sin saldos ni datos de participantes.",
           caption: "Visual conceptual; no contiene valores financieros ni información personal.",
         },
+        catalogCover: "projects/investment-portfolio-cover.svg",
         gallery: [
           {
             src: "projects/investment-portfolio-views.svg",
@@ -276,6 +278,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Grafo conceptual con ubicaciones y rutas ficticias; no representa una red logística real.",
           caption: "Visual conceptual con nodos y rutas ficticios.",
         },
+        catalogCover: "projects/logiexpress-cover.png",
         gallery: [
           {
             src: "projects/logiexpress-algorithm-flow.svg",
@@ -308,6 +311,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de espacios de estacionamiento y solicitudes simuladas, sin placas ni datos reales.",
           caption: "Visual conceptual de una simulación; no muestra vehículos ni datos reales.",
         },
+        catalogCover: "projects/smart-parking-cover.svg",
         gallery: [
           {
             src: "projects/smart-parking-coordination.svg",
@@ -351,6 +355,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Ilustración conceptual de un portafolio web bilingüe con secciones de proyectos, sin representar una captura exacta.",
           caption: "Visual conceptual; no es una captura de la interfaz publicada.",
         },
+        catalogCover: "projects/astroportfolio-cover.png",
         gallery: [
           {
             src: "projects/astroportfolio-locales.svg",
@@ -454,6 +459,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of an automated messaging flow, with no real contacts or conversations.",
           caption: "Conceptual visual; it contains no real contacts or messages.",
         },
+        catalogCover: "projects/whatsapp-outreach-cover.svg",
         gallery: [
           {
             src: "projects/whatsapp-messaging-filters.svg",
@@ -520,6 +526,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of a finance dashboard with abstract charts and no balances or participant data.",
           caption: "Conceptual visual; no financial values or personal information are included.",
         },
+        catalogCover: "projects/investment-portfolio-cover.svg",
         gallery: [
           {
             src: "projects/investment-portfolio-views.svg",
@@ -554,6 +561,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual graph of fictional locations and routes; it does not represent a real logistics network.",
           caption: "Conceptual visual with fictional nodes and routes.",
         },
+        catalogCover: "projects/logiexpress-cover.png",
         gallery: [
           {
             src: "projects/logiexpress-algorithm-flow.svg",
@@ -586,6 +594,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of parking spaces and simulated requests, with no real plates or data.",
           caption: "Conceptual simulation visual; it shows no real vehicles or data.",
         },
+        catalogCover: "projects/smart-parking-cover.svg",
         gallery: [
           {
             src: "projects/smart-parking-coordination.svg",
@@ -629,6 +638,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           alt: "Conceptual illustration of a bilingual project portfolio with project sections, not an exact screenshot.",
           caption: "Conceptual visual; it is not a screenshot of the published interface.",
         },
+        catalogCover: "projects/astroportfolio-cover.png",
         gallery: [
           {
             src: "projects/astroportfolio-locales.svg",

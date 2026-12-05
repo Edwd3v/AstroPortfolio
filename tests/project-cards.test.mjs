@@ -124,6 +124,7 @@ const expectedCards = {
       status: "Funcional / Mantenimiento",
       href: "/AstroPortfolio/es/proyectos/envio-mensajes-whatsapp/",
       image: "projects/whatsapp-messaging.svg",
+      catalogImage: "projects/whatsapp-outreach-cover.svg",
     },
     {
       title: "Agente personal de notas",
@@ -138,6 +139,7 @@ const expectedCards = {
       status: "Beta / En desarrollo",
       href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
       image: "projects/investment-portfolio.svg",
+      catalogImage: "projects/investment-portfolio-cover.svg",
     },
     {
       title: "LogiExpress",
@@ -145,6 +147,7 @@ const expectedCards = {
       status: "Universitario / Simulación",
       href: "/AstroPortfolio/es/proyectos/logiexpress/",
       image: "projects/logiexpress-routes.svg",
+      catalogImage: "projects/logiexpress-cover.png",
     },
     {
       title: "Simulador de estacionamiento inteligente",
@@ -152,6 +155,7 @@ const expectedCards = {
       status: "Universitario / Concurrencia",
       href: "/AstroPortfolio/es/proyectos/simulador-estacionamiento/",
       image: "projects/smart-parking.svg",
+      catalogImage: "projects/smart-parking-cover.svg",
     },
     {
       title: "Portafolio personal",
@@ -159,6 +163,7 @@ const expectedCards = {
       status: "Publicado / En evolución",
       href: "/AstroPortfolio/es/proyectos/astroportfolio/",
       image: "projects/astroportfolio.svg",
+      catalogImage: "projects/astroportfolio-cover.png",
     },
   ],
   en: [
@@ -185,6 +190,7 @@ const expectedCards = {
       status: "Functional / Maintenance",
       href: "/AstroPortfolio/en/projects/whatsapp-automation/",
       image: "projects/whatsapp-messaging.svg",
+      catalogImage: "projects/whatsapp-outreach-cover.svg",
     },
     {
       title: "Personal Notes Agent",
@@ -199,6 +205,7 @@ const expectedCards = {
       status: "Beta / In development",
       href: "/AstroPortfolio/en/projects/investment-portfolio/",
       image: "projects/investment-portfolio.svg",
+      catalogImage: "projects/investment-portfolio-cover.svg",
     },
     {
       title: "LogiExpress",
@@ -206,6 +213,7 @@ const expectedCards = {
       status: "University / Simulation",
       href: "/AstroPortfolio/en/projects/logiexpress/",
       image: "projects/logiexpress-routes.svg",
+      catalogImage: "projects/logiexpress-cover.png",
     },
     {
       title: "Smart Parking Simulator",
@@ -213,6 +221,7 @@ const expectedCards = {
       status: "University / Concurrency",
       href: "/AstroPortfolio/en/projects/smart-parking-simulator/",
       image: "projects/smart-parking.svg",
+      catalogImage: "projects/smart-parking-cover.svg",
     },
     {
       title: "Personal Portfolio",
@@ -220,6 +229,7 @@ const expectedCards = {
       status: "Published / Evolving",
       href: "/AstroPortfolio/en/projects/astroportfolio/",
       image: "projects/astroportfolio.svg",
+      catalogImage: "projects/astroportfolio-cover.png",
     },
   ],
 };
@@ -269,7 +279,9 @@ test("localized project detail pages render single-column narratives and navigab
         .replace(`/AstroPortfolio/${locale}/`, "")
         .replace(/\/$/, "");
       const html = readHtml(locale, page);
-      assert.doesNotMatch(html, /sisben-report-cover\.svg/);
+      if (project.catalogImage) {
+        assert.doesNotMatch(html, new RegExp(escapeRegExp(project.catalogImage)));
+      }
       const galleryTitle = locale === "es" ? "Galería del proyecto" : "Project gallery";
       const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
       const problemTitle = locale === "es" ? "Problema" : "Problem";
