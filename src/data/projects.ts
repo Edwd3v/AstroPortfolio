@@ -47,6 +47,28 @@ export type ProjectCollection = {
   personal: Project[];
 };
 
+export function getProjectCatalogImage(
+  project: Project,
+  locale: ProjectLocale,
+): ProjectImage {
+  if (!project.catalogCover) {
+    return project.image;
+  }
+
+  return {
+    src: project.catalogCover,
+    alt:
+      locale === "es"
+        ? `Portada del proyecto: ${project.title}`
+        : `Project cover: ${project.title}`,
+    caption:
+      locale === "es"
+        ? "Portada utilizada en el catálogo de proyectos."
+        : "Cover image used in the project catalog.",
+    fit: "cover",
+  };
+}
+
 export function getProjectsForLocale(locale: ProjectLocale): Project[] {
   const collection = localizedProjects[locale];
 

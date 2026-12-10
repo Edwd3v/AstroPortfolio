@@ -2,7 +2,11 @@
 import ProjectCard from "../ui/ProjectCard.astro";
 import { siteConfig, type SiteConfig } from "../../config/site";
 import { sitePath } from "../../config/paths";
-import { localizedProjects, type ProjectLocale } from "../../data/projects";
+import {
+  getProjectCatalogImage,
+  localizedProjects,
+  type ProjectLocale,
+} from "../../data/projects";
 
 type Props = {
   config?: SiteConfig;
@@ -28,7 +32,13 @@ const catalogHref = sitePath(
     {
       hasProjects ? (
         <ul class="space-y-4">
-          {projects.map((project) => <ProjectCard {...project} locale={locale} />)}
+          {projects.map((project) => (
+            <ProjectCard
+              {...project}
+              image={getProjectCatalogImage(project, locale)}
+              locale={locale}
+            />
+          ))}
         </ul>
       ) : (
         <div class="rounded-2xl border border-dashed border-text/15 bg-bg/30 p-6 md:p-7">

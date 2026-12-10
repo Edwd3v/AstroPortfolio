@@ -2,7 +2,11 @@
 import BackArrowLink from "../ui/BackArrowLink.astro";
 import { sitePath } from "../../config/paths";
 import { localizedSite } from "../../config/site";
-import type { Project, ProjectLocale } from "../../data/projects";
+import {
+  getProjectCatalogImage,
+  type Project,
+  type ProjectLocale,
+} from "../../data/projects";
 
 type Props = {
   locale: ProjectLocale;
@@ -50,13 +54,22 @@ const catalogHref = sitePath(
   locale === "es" ? "es/proyectos/" : "en/projects/",
 );
 const additionalImages = project.gallery ?? [];
+const catalogImage = getProjectCatalogImage(project, locale);
+const hasDistinctCatalogCover = Boolean(
+  project.catalogCover && project.catalogCover !== project.image.src,
+);
 const gallery = project.id === "sisben-indicators"
   ? [
+      ...(hasDistinctCatalogCover ? [catalogImage] : []),
       ...additionalImages.filter(({ src }) => src.includes("sisben-terminal-")),
       project.image,
       ...additionalImages.filter(({ src }) => !src.includes("sisben-terminal-")),
     ]
-  : [project.image, ...additionalImages];
+  : [
+      catalogImage,
+      ...(hasDistinctCatalogCover ? [project.image] : []),
+      ...additionalImages,
+    ];
 const gallerySlideId = (index: number) =>
   `project-gallery-${project.id}-${index + 1}`;
 const githubProfileHref = localizedSite[locale].socialLinks.find(
@@ -113,7 +126,7 @@ const links = [
             data-gallery-slide
             data-caption={image.caption}
             data-active={index === 0 ? "true" : "false"}
-            class={`project-gallery__slide min-w-0 shrink-0 snap-center${project.id === "sisben-indicators" && !image.src.includes("sisben-terminal-") ? " bg-white" : ""}`}
+            class={`project-gallery__slide min-w-0 shrink-0 snap-center${project.id === "sisben-indicators" && !image.src.includes("sisben-terminal-") && image.src !== project.catalogCover ? " bg-white" : ""}`}
           >
             <img
               src={sitePath(image.src)}

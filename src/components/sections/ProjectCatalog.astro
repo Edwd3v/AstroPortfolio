@@ -7,7 +7,7 @@ import {
   type Locale,
 } from "../../config/site";
 import { sitePath } from "../../config/paths";
-import { localizedProjects } from "../../data/projects";
+import { getProjectCatalogImage, localizedProjects } from "../../data/projects";
 
 type Props = {
   locale: Locale;
@@ -72,9 +72,7 @@ const groups = [
             {group.items.map((project) => (
               <ProjectCard
                 {...project}
-                image={project.catalogCover
-                  ? { ...project.image, src: project.catalogCover, fit: "cover" }
-                  : project.image}
+                image={getProjectCatalogImage(project, locale)}
                 locale={locale}
               />
             ))}

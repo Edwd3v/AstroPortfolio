@@ -109,6 +109,7 @@ const expectedCards = {
       image: "projects/sisben-management-report.png",
       catalogImage: "projects/sisben-report-cover.svg",
       gallerySources: [
+        "projects/sisben-report-cover.svg",
         "projects/sisben-terminal-input-checks.png",
         "projects/sisben-terminal-period-selection.png",
         "projects/sisben-terminal-report-generation.png",
@@ -175,6 +176,7 @@ const expectedCards = {
       image: "projects/sisben-management-report.png",
       catalogImage: "projects/sisben-report-cover.svg",
       gallerySources: [
+        "projects/sisben-report-cover.svg",
         "projects/sisben-terminal-input-checks.png",
         "projects/sisben-terminal-period-selection.png",
         "projects/sisben-terminal-report-generation.png",
@@ -234,22 +236,26 @@ const expectedCards = {
   ],
 };
 
-test("Spanish featured cards show a right-side visual and localized project link", () => {
-  assertProjectCards("es", expectedCards.es.slice(0, 3));
+function getCatalogCards(locale) {
+  return expectedCards[locale].map((project) => ({
+    ...project,
+    image: project.catalogImage ?? project.image,
+  }));
+}
+
+test("Spanish featured cards use the catalog visual and localized project link", () => {
+  assertProjectCards("es", getCatalogCards("es").slice(0, 3));
 });
 
-test("English featured cards show a right-side visual and localized project link", () => {
-  assertProjectCards("en", expectedCards.en.slice(0, 3));
+test("English featured cards use the catalog visual and localized project link", () => {
+  assertProjectCards("en", getCatalogCards("en").slice(0, 3));
 });
 
 test("all catalog cards show their project visual and link to localized detail pages", () => {
   for (const locale of ["es", "en"]) {
     const page = locale === "es" ? "proyectos" : "projects";
     const catalog = readHtml(locale, page);
-    const catalogCards = expectedCards[locale].map((project) => ({
-      ...project,
-      image: project.catalogImage ?? project.image,
-    }));
+    const catalogCards = getCatalogCards(locale);
     assertProjectCards(locale, catalogCards, page);
 
     for (const project of catalogCards) {
@@ -279,14 +285,12 @@ test("localized project detail pages render single-column narratives and navigab
         .replace(`/AstroPortfolio/${locale}/`, "")
         .replace(/\/$/, "");
       const html = readHtml(locale, page);
-      if (project.catalogImage) {
-        assert.doesNotMatch(html, new RegExp(escapeRegExp(project.catalogImage)));
-      }
       const galleryTitle = locale === "es" ? "Galería del proyecto" : "Project gallery";
       const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
       const problemTitle = locale === "es" ? "Problema" : "Problem";
       const backLabel = locale === "es" ? "Volver a todos los proyectos" : "Back to all projects";
-      const gallerySlideCount = project.gallerySources?.length ?? 2;
+      const gallerySlideCount =
+        project.gallerySources?.length ?? (project.catalogImage ? 3 : 2);
       const galleryControlsLabel =
         locale === "es"
           ? "Navegación de la galería"
@@ -307,6 +311,11 @@ test("localized project detail pages render single-column narratives and navigab
       const galleryImages = [
         ...html.matchAll(/<img\b[^>]*src="\/AstroPortfolio\/(projects\/[^"]+)"[^>]*alt="([^"]+)"/g),
       ];
+      assert.equal(
+        galleryImages[0]?.[1],
+        project.catalogImage ?? project.image,
+        `Expected the detail gallery to start with the catalog visual for ${project.title}`,
+      );
       assert.equal(
         galleryImages.length,
         gallerySlideCount,
@@ -332,7 +341,9 @@ test("localized project detail pages render single-column narratives and navigab
           /<img\b(?=[^>]*src="\/AstroPortfolio\/projects\/sisben-terminal-report-generation\.png")(?=[^>]*class="block h-full w-full object-cover object-left")[^>]*>/,
           `Expected terminal screenshots to crop empty space from the right in ${locale}`,
         );
-        for (const src of project.gallerySources.slice(0, 3)) {
+        for (const src of project.gallerySources.filter((src) =>
+          src.includes("sisben-terminal-"),
+        )) {
           assert.match(
             html,
             new RegExp(`<img\\b(?=[^>]*src="/AstroPortfolio/${escapeRegExp(src)}")(?=[^>]*class="block h-full w-full object-cover object-left")[^>]*>`),
