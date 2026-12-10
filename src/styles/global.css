@@ -54,6 +54,23 @@ body {
   background: #fff;
 }
 
+.project-gallery__slide.bg-black {
+  background: #000;
+  opacity: 1;
+  filter: none;
+}
+
+.project-gallery__slide.bg-black img {
+  opacity: 0.5;
+  filter: blur(2px);
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.project-gallery__slide.bg-black[data-active="true"] img {
+  opacity: 1;
+  filter: none;
+}
+
 .project-gallery__slide[data-active="true"] {
   opacity: 1;
   filter: none;
@@ -101,6 +118,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .project-gallery__slide {
+    transition: none;
+  }
+
+  .project-gallery__slide.bg-black img {
     transition: none;
   }
 }

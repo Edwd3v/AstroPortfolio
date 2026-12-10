@@ -83,6 +83,7 @@ function assertProjectCards(locale, expectedCards, page = "") {
       new RegExp(`src="/AstroPortfolio/${escapeRegExp(expectedCard.image)}"`),
       `Expected a project-specific visual in ${locale} project card ${expectedCard.title}`,
     );
+    assert.match(cardHtml, /aspect-\[16\/10\]/);
     assert.match(
       cardHtml,
       new RegExp(`aria-label="${escapeRegExp(locale === "es" ? "Ver proyecto" : "View project")}: ${escapeRegExp(expectedCard.title)}"`),
@@ -109,7 +110,6 @@ const expectedCards = {
       image: "projects/sisben-management-report.png",
       catalogImage: "projects/sisben-report-cover.svg",
       gallerySources: [
-        "projects/sisben-report-cover.svg",
         "projects/sisben-terminal-input-checks.png",
         "projects/sisben-terminal-period-selection.png",
         "projects/sisben-terminal-report-generation.png",
@@ -124,8 +124,18 @@ const expectedCards = {
       description: "Automatización en Python para segmentar mensajes de actualización",
       status: "Funcional / Mantenimiento",
       href: "/AstroPortfolio/es/proyectos/envio-mensajes-whatsapp/",
-      image: "projects/whatsapp-messaging.svg",
+      image: "projects/whatsapp-outreach-01-menu.png",
       catalogImage: "projects/whatsapp-outreach-cover.svg",
+      gallerySources: [
+        "projects/whatsapp-outreach-01-menu.png",
+        "projects/whatsapp-outreach-02-localities.png",
+        "projects/whatsapp-outreach-03-locality-selection.png",
+        "projects/whatsapp-outreach-04-locality-filter.png",
+        "projects/whatsapp-outreach-05-verification-types.png",
+        "projects/whatsapp-outreach-06-recipient-preview.png",
+        "projects/whatsapp-outreach-07-no-survey.png",
+        "projects/whatsapp-outreach-08-no-eps.png",
+      ],
     },
     {
       title: "Agente personal de notas",
@@ -133,6 +143,7 @@ const expectedCards = {
       status: "Proyecto personal / Android",
       href: "/AstroPortfolio/es/proyectos/newmann/",
       image: "projects/newmann-notes-agent.svg",
+      gallerySources: [],
     },
     {
       title: "Panel de control del portafolio de inversión",
@@ -141,6 +152,7 @@ const expectedCards = {
       href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
       image: "projects/investment-portfolio.svg",
       catalogImage: "projects/investment-portfolio-cover.svg",
+      gallerySources: [],
     },
     {
       title: "LogiExpress",
@@ -149,6 +161,7 @@ const expectedCards = {
       href: "/AstroPortfolio/es/proyectos/logiexpress/",
       image: "projects/logiexpress-routes.svg",
       catalogImage: "projects/logiexpress-cover.png",
+      gallerySources: ["projects/logiexpress-cover.png"],
     },
     {
       title: "Simulador de estacionamiento inteligente",
@@ -157,6 +170,7 @@ const expectedCards = {
       href: "/AstroPortfolio/es/proyectos/simulador-estacionamiento/",
       image: "projects/smart-parking.svg",
       catalogImage: "projects/smart-parking-cover.svg",
+      gallerySources: [],
     },
     {
       title: "Portafolio personal",
@@ -165,6 +179,7 @@ const expectedCards = {
       href: "/AstroPortfolio/es/proyectos/astroportfolio/",
       image: "projects/astroportfolio.svg",
       catalogImage: "projects/astroportfolio-cover.png",
+      gallerySources: ["projects/astroportfolio-cover.png"],
     },
   ],
   en: [
@@ -176,7 +191,6 @@ const expectedCards = {
       image: "projects/sisben-management-report.png",
       catalogImage: "projects/sisben-report-cover.svg",
       gallerySources: [
-        "projects/sisben-report-cover.svg",
         "projects/sisben-terminal-input-checks.png",
         "projects/sisben-terminal-period-selection.png",
         "projects/sisben-terminal-report-generation.png",
@@ -191,8 +205,18 @@ const expectedCards = {
       description: "Python automation to segment information-update outreach",
       status: "Functional / Maintenance",
       href: "/AstroPortfolio/en/projects/whatsapp-automation/",
-      image: "projects/whatsapp-messaging.svg",
+      image: "projects/whatsapp-outreach-01-menu.png",
       catalogImage: "projects/whatsapp-outreach-cover.svg",
+      gallerySources: [
+        "projects/whatsapp-outreach-01-menu.png",
+        "projects/whatsapp-outreach-02-localities.png",
+        "projects/whatsapp-outreach-03-locality-selection.png",
+        "projects/whatsapp-outreach-04-locality-filter.png",
+        "projects/whatsapp-outreach-05-verification-types.png",
+        "projects/whatsapp-outreach-06-recipient-preview.png",
+        "projects/whatsapp-outreach-07-no-survey.png",
+        "projects/whatsapp-outreach-08-no-eps.png",
+      ],
     },
     {
       title: "Personal Notes Agent",
@@ -200,6 +224,7 @@ const expectedCards = {
       status: "Personal project / Android",
       href: "/AstroPortfolio/en/projects/newmann-notes-agent/",
       image: "projects/newmann-notes-agent.svg",
+      gallerySources: [],
     },
     {
       title: "Investment Portfolio Dashboard",
@@ -208,6 +233,7 @@ const expectedCards = {
       href: "/AstroPortfolio/en/projects/investment-portfolio/",
       image: "projects/investment-portfolio.svg",
       catalogImage: "projects/investment-portfolio-cover.svg",
+      gallerySources: [],
     },
     {
       title: "LogiExpress",
@@ -216,6 +242,7 @@ const expectedCards = {
       href: "/AstroPortfolio/en/projects/logiexpress/",
       image: "projects/logiexpress-routes.svg",
       catalogImage: "projects/logiexpress-cover.png",
+      gallerySources: ["projects/logiexpress-cover.png"],
     },
     {
       title: "Smart Parking Simulator",
@@ -224,6 +251,7 @@ const expectedCards = {
       href: "/AstroPortfolio/en/projects/smart-parking-simulator/",
       image: "projects/smart-parking.svg",
       catalogImage: "projects/smart-parking-cover.svg",
+      gallerySources: [],
     },
     {
       title: "Personal Portfolio",
@@ -232,6 +260,7 @@ const expectedCards = {
       href: "/AstroPortfolio/en/projects/astroportfolio/",
       image: "projects/astroportfolio.svg",
       catalogImage: "projects/astroportfolio-cover.png",
+      gallerySources: ["projects/astroportfolio-cover.png"],
     },
   ],
 };
@@ -242,6 +271,27 @@ function getCatalogCards(locale) {
     image: project.catalogImage ?? project.image,
   }));
 }
+
+test("WhatsApp catalog keeps its SVG cover and carousel orders all eight screenshots", () => {
+  assert.ok(existsSync(resolve(root, "public/projects/whatsapp-outreach-cover.svg")));
+  assert.ok(existsSync(resolve(root, "public/projects/whatsapp-outreach-01-menu.png")));
+
+  for (const locale of ["es", "en"]) {
+    const project = expectedCards[locale].find(({ image }) =>
+      image === "projects/whatsapp-outreach-01-menu.png",
+    );
+
+    assert.equal(project.catalogImage, "projects/whatsapp-outreach-cover.svg");
+    assert.equal(project.gallerySources.includes(project.catalogImage), false);
+    assert.equal(project.gallerySources.length, 8);
+    assert.equal(
+      project.gallerySources.some((src) => src.toLowerCase().endsWith(".svg")),
+      false,
+    );
+    assert.equal(project.gallerySources[0], "projects/whatsapp-outreach-01-menu.png");
+    assert.equal(project.gallerySources[7], "projects/whatsapp-outreach-08-no-eps.png");
+  }
+});
 
 test("Spanish featured cards use the catalog visual and localized project link", () => {
   assertProjectCards("es", getCatalogCards("es").slice(0, 3));
@@ -276,6 +326,10 @@ test("localized project detail pages render single-column narratives and navigab
 
   assert.match(compiledCss, /\.project-gallery__track\{[^}]*scrollbar-width:\s*none/);
   assert.match(compiledCss, /\.project-gallery__track::-webkit-scrollbar\{display:none\}/);
+  assert.match(compiledCss, /\.project-gallery__slide\.bg-black\{[^}]*background:#000/);
+  assert.match(compiledCss, /\.project-gallery__slide\.bg-black\{[^}]*opacity:1[^}]*filter:none/);
+  assert.match(compiledCss, /\.project-gallery__slide\.bg-black img\{[^}]*opacity:\.5[^}]*filter:blur\(2px\)/);
+  assert.match(compiledCss, /\.project-gallery__slide\.bg-black\[data-active=true\] img(?:,[^{}]+)?\{[^}]*opacity:1[^}]*filter:none/);
 
   for (const locale of ["es", "en"]) {
     const projectPages = locale === "es" ? "proyectos" : "projects";
@@ -289,8 +343,7 @@ test("localized project detail pages render single-column narratives and navigab
       const workflowTitle = locale === "es" ? "Cómo funciona" : "How it works";
       const problemTitle = locale === "es" ? "Problema" : "Problem";
       const backLabel = locale === "es" ? "Volver a todos los proyectos" : "Back to all projects";
-      const gallerySlideCount =
-        project.gallerySources?.length ?? (project.catalogImage ? 3 : 2);
+      const gallerySlideCount = project.gallerySources.length;
       const galleryControlsLabel =
         locale === "es"
           ? "Navegación de la galería"
@@ -305,36 +358,60 @@ test("localized project detail pages render single-column narratives and navigab
             : "GitHub profile";
 
       assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${escapeRegExp(project.title)}\\s*</h1>`));
-      assert.ok(html.includes(galleryTitle));
       assert.ok(html.includes(workflowTitle));
       assert.match(html, /<ol\b[^>]*>[\s\S]*?<li>/);
       const galleryImages = [
         ...html.matchAll(/<img\b[^>]*src="\/AstroPortfolio\/(projects\/[^"]+)"[^>]*alt="([^"]+)"/g),
       ];
       assert.equal(
-        galleryImages[0]?.[1],
-        project.catalogImage ?? project.image,
-        `Expected the detail gallery to start with the catalog visual for ${project.title}`,
-      );
-      assert.equal(
         galleryImages.length,
         gallerySlideCount,
         `Expected ${gallerySlideCount} gallery slides for ${project.title}`,
+      );
+      assert.deepEqual(
+        galleryImages.map(([, src]) => src),
+        project.gallerySources,
+        `Expected the raster gallery images in ${locale} for ${project.title}`,
       );
       assert.equal(
         new Set(galleryImages.map(([, src]) => src)).size,
         gallerySlideCount,
       );
-      if (project.gallerySources) {
-        assert.deepEqual(
-          galleryImages.map(([, src]) => src),
-          project.gallerySources,
-          `Expected the terminal images before the PDF images in ${locale}`,
+      assert.equal(
+        galleryImages.some(([, src]) => src.toLowerCase().endsWith(".svg")),
+        false,
+        `Expected no SVG assets in the ${project.title} gallery`,
+      );
+      for (const [, src, alt] of galleryImages) {
+        assert.ok(alt.length > 0, `Expected meaningful alt text for ${src}`);
+        assert.ok(
+          existsSync(resolve(root, "dist", src)),
+          `Expected ${src} in the production build`,
         );
+      }
+      if (gallerySlideCount === 0) {
+        assert.doesNotMatch(
+          html,
+          /id="project-detail-gallery"|data-project-gallery|data-gallery-slide|data-gallery-dialog/,
+          `Expected no empty carousel for ${project.title}`,
+        );
+      } else {
+        assert.ok(html.includes(galleryTitle));
+        assert.match(html, /class="[^"]*project-gallery__track[^"]*snap-x[^"]*snap-mandatory/);
+        assert.match(html, /href="#project-gallery-[a-z-]+-\d+"/);
+        assert.ok(html.includes(`aria-label="${galleryControlsLabel}"`));
+        assert.equal((html.match(/data-gallery-caption/g) ?? []).length, 1);
+        assert.equal((html.match(/data-gallery-previous/g) ?? []).length, 1);
+        assert.equal((html.match(/data-gallery-next/g) ?? []).length, 1);
+        assert.equal((html.match(/data-gallery-expand/g) ?? []).length, 1);
+        assert.match(html, /<dialog\b[^>]*data-gallery-dialog/);
+        assert.equal((html.match(/data-gallery-slide/g) ?? []).length, gallerySlideCount);
+      }
+      if (project.image === "projects/sisben-management-report.png") {
         assert.equal(
           (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
           4,
-          `Expected the four PDF images to retain their full frame in ${locale}`,
+          `Expected the SISBÉN report images to retain their full frame in ${locale}`,
         );
         assert.match(
           html,
@@ -351,22 +428,20 @@ test("localized project detail pages render single-column narratives and navigab
         }
         assert.equal((html.match(/project-gallery__slide[^"]*bg-white/g) ?? []).length, 4);
       }
-      for (const [, src, alt] of galleryImages) {
-        assert.ok(alt.length > 0, `Expected meaningful alt text for ${src}`);
-        assert.ok(
-          existsSync(resolve(root, "dist", src)),
-          `Expected ${src} in the production build`,
+      if (project.image === "projects/whatsapp-outreach-01-menu.png") {
+        assert.equal(
+          (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
+          8,
+          `Expected all WhatsApp screenshots to retain their full frame in ${locale}`,
         );
+        assert.equal(
+          (html.match(/project-gallery__slide[^"]*bg-black/g) ?? []).length,
+          8,
+          `Expected WhatsApp slide backgrounds to match its black screenshots in ${locale}`,
+        );
+        assert.equal(project.gallerySources.includes("projects/whatsapp-outreach-cover.svg"), false);
+        assert.equal(project.gallerySources[0], "projects/whatsapp-outreach-01-menu.png");
       }
-      assert.match(html, /class="[^"]*project-gallery__track[^"]*snap-x[^"]*snap-mandatory/);
-      assert.match(html, /href="#project-gallery-[a-z-]+-2"/);
-      assert.ok(html.includes(`aria-label="${galleryControlsLabel}"`));
-      assert.equal((html.match(/data-gallery-caption/g) ?? []).length, 1);
-      assert.equal((html.match(/data-gallery-previous/g) ?? []).length, 1);
-      assert.equal((html.match(/data-gallery-next/g) ?? []).length, 1);
-      assert.equal((html.match(/data-gallery-expand/g) ?? []).length, 1);
-      assert.match(html, /<dialog\b[^>]*data-gallery-dialog/);
-      assert.equal((html.match(/data-gallery-slide/g) ?? []).length, gallerySlideCount);
       const narrative = html.match(
         /<div id="project-detail-narrative" class="space-y-8">([\s\S]*?)<\/div>/,
       )?.[1];

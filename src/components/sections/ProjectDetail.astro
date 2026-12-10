@@ -5,6 +5,7 @@ import { localizedSite } from "../../config/site";
 import {
   getProjectCatalogImage,
   type Project,
+  type ProjectImage,
   type ProjectLocale,
 } from "../../data/projects";
 
@@ -55,21 +56,42 @@ const catalogHref = sitePath(
 );
 const additionalImages = project.gallery ?? [];
 const catalogImage = getProjectCatalogImage(project, locale);
+const includeCatalogCoverInGallery =
+  project.includeCatalogCoverInGallery !== false;
 const hasDistinctCatalogCover = Boolean(
   project.catalogCover && project.catalogCover !== project.image.src,
 );
-const gallery = project.id === "sisben-indicators"
-  ? [
-      ...(hasDistinctCatalogCover ? [catalogImage] : []),
-      ...additionalImages.filter(({ src }) => src.includes("sisben-terminal-")),
-      project.image,
-      ...additionalImages.filter(({ src }) => !src.includes("sisben-terminal-")),
-    ]
-  : [
-      catalogImage,
-      ...(hasDistinctCatalogCover ? [project.image] : []),
-      ...additionalImages,
-    ];
+const gallery = (
+  project.id === "sisben-indicators"
+    ? [
+        ...(includeCatalogCoverInGallery && hasDistinctCatalogCover
+          ? [catalogImage]
+          : []),
+        ...additionalImages.filter(({ src }) => src.includes("sisben-terminal-")),
+        project.image,
+        ...additionalImages.filter(({ src }) => !src.includes("sisben-terminal-")),
+      ]
+    : [
+        ...(includeCatalogCoverInGallery ? [catalogImage] : []),
+        ...(hasDistinctCatalogCover ? [project.image] : []),
+        ...additionalImages,
+      ]
+).filter(({ src }) => !src.toLowerCase().endsWith(".svg"));
+const gallerySlideBackgroundClass = (image: ProjectImage) => {
+  if (project.id === "whatsapp-messaging") {
+    return " bg-black";
+  }
+
+  if (
+    project.id === "sisben-indicators" &&
+    !image.src.includes("sisben-terminal-") &&
+    image.src !== project.catalogCover
+  ) {
+    return " bg-white";
+  }
+
+  return "";
+};
 const gallerySlideId = (index: number) =>
   `project-gallery-${project.id}-${index + 1}`;
 const githubProfileHref = localizedSite[locale].socialLinks.find(
@@ -103,114 +125,116 @@ const links = [
     </p>
   </header>
 
-  <section
-    aria-labelledby="project-detail-gallery"
-    class="space-y-5"
-  >
-    <h2
-      id="project-detail-gallery"
-      class="font-heading text-lg uppercase tracking-[0.16em] text-accent/85 md:text-xl"
+  {gallery.length > 0 && (
+    <section
+      aria-labelledby="project-detail-gallery"
+      class="space-y-5"
     >
-      {copy.gallery}
-    </h2>
-    <div data-gallery-root>
-      <ul
-        tabindex="0"
-        aria-label={copy.gallery}
-        data-project-gallery
-        class="project-gallery__track relative flex snap-x snap-mandatory gap-4 overflow-x-auto py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+      <h2
+        id="project-detail-gallery"
+        class="font-heading text-lg uppercase tracking-[0.16em] text-accent/85 md:text-xl"
       >
-        {gallery.map((image, index) => (
-          <li
-            id={gallerySlideId(index)}
-            data-gallery-slide
-            data-caption={image.caption}
-            data-active={index === 0 ? "true" : "false"}
-            class={`project-gallery__slide min-w-0 shrink-0 snap-center${project.id === "sisben-indicators" && !image.src.includes("sisben-terminal-") && image.src !== project.catalogCover ? " bg-white" : ""}`}
-          >
-            <img
-              src={sitePath(image.src)}
-              alt={image.alt}
-              width="720"
-              height="504"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : "auto"}
-              decoding="async"
-              class={`block h-full w-full ${project.id === "sisben-indicators" && image.src.includes("sisben-terminal-") ? "object-cover object-left" : image.fit === "contain" ? "object-contain" : "object-cover"}${project.id !== "sisben-indicators" && image.position === "left" ? " object-left" : ""}`}
-            />
-          </li>
-        ))}
-      </ul>
-      <div class="mx-auto mt-3 flex w-full max-w-[620px] items-start justify-between gap-3">
-        <p data-gallery-caption aria-live="polite" class="min-w-0 flex-1 text-sm leading-relaxed text-text/75 md:text-base">
-          {gallery[0].caption}
-        </p>
-        <div role="group" aria-label={copy.galleryNavigation} class="flex shrink-0 items-center gap-0.5">
-          <span data-gallery-count class="min-w-12 text-center font-heading text-xs tabular-nums tracking-[0.06em] text-text/65">
-            01 / {String(gallery.length).padStart(2, "0")}
-          </span>
-          <a
-            href={`#${gallerySlideId(gallery.length - 1)}`}
-            data-gallery-previous
-            data-gallery-target={gallerySlideId(gallery.length - 1)}
-            aria-label={copy.previousImage}
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/75 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-          >
-            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <a
-            href={`#${gallerySlideId(gallery.length > 1 ? 1 : 0)}`}
-            data-gallery-next
-            data-gallery-target={gallerySlideId(gallery.length > 1 ? 1 : 0)}
-            aria-label={copy.nextImage}
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/75 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-          >
-            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <button
-            type="button"
-            data-gallery-expand
-            aria-label={copy.expandImage}
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/75 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
+        {copy.gallery}
+      </h2>
+      <div data-gallery-root>
+        <ul
+          tabindex="0"
+          aria-label={copy.gallery}
+          data-project-gallery
+          class="project-gallery__track relative flex snap-x snap-mandatory gap-4 overflow-x-auto py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+        >
+          {gallery.map((image, index) => (
+            <li
+              id={gallerySlideId(index)}
+              data-gallery-slide
+              data-caption={image.caption}
+              data-active={index === 0 ? "true" : "false"}
+              class={`project-gallery__slide min-w-0 shrink-0 snap-center${gallerySlideBackgroundClass(image)}`}
+            >
+              <img
+                src={sitePath(image.src)}
+                alt={image.alt}
+                width="720"
+                height="504"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "auto"}
+                decoding="async"
+                class={`block h-full w-full ${project.id === "sisben-indicators" && image.src.includes("sisben-terminal-") ? "object-cover object-left" : image.fit === "contain" ? "object-contain" : "object-cover"}${project.id !== "sisben-indicators" && image.position === "left" ? " object-left" : ""}`}
+              />
+            </li>
+          ))}
+        </ul>
+        <div class="mx-auto mt-3 flex w-full max-w-[620px] items-start justify-between gap-3">
+          <p data-gallery-caption aria-live="polite" class="min-w-0 flex-1 text-sm leading-relaxed text-text/75 md:text-base">
+            {gallery[0].caption}
+          </p>
+          <div role="group" aria-label={copy.galleryNavigation} class="flex shrink-0 items-center gap-0.5">
+            <span data-gallery-count class="min-w-12 text-center font-heading text-xs tabular-nums tracking-[0.06em] text-text/65">
+              01 / {String(gallery.length).padStart(2, "0")}
+            </span>
+            <a
+              href={`#${gallerySlideId(gallery.length - 1)}`}
+              data-gallery-previous
+              data-gallery-target={gallerySlideId(gallery.length - 1)}
+              aria-label={copy.previousImage}
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/75 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href={`#${gallerySlideId(gallery.length > 1 ? 1 : 0)}`}
+              data-gallery-next
+              data-gallery-target={gallerySlideId(gallery.length > 1 ? 1 : 0)}
+              aria-label={copy.nextImage}
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/75 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              data-gallery-expand
+              aria-label={copy.expandImage}
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full text-text/75 transition-colors hover:bg-text/[0.06] hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
+        <dialog data-gallery-dialog aria-label={copy.expandImage} class="project-gallery__dialog">
+          <div class="flex items-center justify-between gap-3">
+            <span data-gallery-dialog-count class="min-w-14 font-heading text-sm tabular-nums text-text/85">
+              01 / {String(gallery.length).padStart(2, "0")}
+            </span>
+            <button type="button" data-gallery-close aria-label={copy.closeImage} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/35 bg-text/10 text-text transition-colors hover:border-accent hover:bg-text/20 focus-visible:outline-2 focus-visible:outline-accent">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="project-gallery__dialog-stage" role="group" aria-label={copy.galleryNavigation}>
+            <button type="button" data-gallery-dialog-previous aria-label={copy.previousImage} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/25 text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <img data-gallery-full-image alt="" class="project-gallery__dialog-image" />
+            <button type="button" data-gallery-dialog-next aria-label={copy.nextImage} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/25 text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <p data-gallery-full-caption class="min-h-10 text-center text-sm leading-relaxed text-text/80 md:text-base"></p>
+        </dialog>
       </div>
-      <dialog data-gallery-dialog aria-label={copy.expandImage} class="project-gallery__dialog">
-        <div class="flex items-center justify-between gap-3">
-          <span data-gallery-dialog-count class="min-w-14 font-heading text-sm tabular-nums text-text/85">
-            01 / {String(gallery.length).padStart(2, "0")}
-          </span>
-          <button type="button" data-gallery-close aria-label={copy.closeImage} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/35 bg-text/10 text-text transition-colors hover:border-accent hover:bg-text/20 focus-visible:outline-2 focus-visible:outline-accent">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
-        <div class="project-gallery__dialog-stage" role="group" aria-label={copy.galleryNavigation}>
-          <button type="button" data-gallery-dialog-previous aria-label={copy.previousImage} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/25 text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-          <img data-gallery-full-image alt="" class="project-gallery__dialog-image" />
-          <button type="button" data-gallery-dialog-next aria-label={copy.nextImage} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-text/25 text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-        <p data-gallery-full-caption class="min-h-10 text-center text-sm leading-relaxed text-text/80 md:text-base"></p>
-      </dialog>
-    </div>
-  </section>
+    </section>
+  )}
 
   <div id="project-detail-narrative" class="space-y-8">
     {project.problem && (

@@ -28,6 +28,8 @@ export type Project = {
   status?: string;
   image: ProjectImage;
   catalogCover?: string;
+  /** Whether the catalog cover also appears in the detail gallery (default: true). */
+  includeCatalogCoverInGallery?: boolean;
   /** Additional detail-page slides besides the primary image. */
   gallery?: ProjectImage[];
   href?: string;
@@ -194,16 +196,55 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         tech: ["Python", "Selenium", "PyAutoGUI", "Pandas", "OpenPyXL", "Flask", "BeautifulSoup"],
         status: "Funcional / Mantenimiento",
         image: {
-          src: "projects/whatsapp-messaging.svg",
-          alt: "Ilustración conceptual de un flujo de mensajería automatizado, sin contactos ni conversaciones reales.",
-          caption: "Visual conceptual; no muestra contactos ni mensajes reales.",
+          src: "projects/whatsapp-outreach-01-menu.png",
+          alt: "Menú de la terminal con opciones para casos en verificación, personas sin encuesta del SISBÉN y personas sin afiliación a una EPS.",
+          caption: "Menú para seleccionar el flujo de convocatoria.",
+          fit: "contain",
         },
         catalogCover: "projects/whatsapp-outreach-cover.svg",
+        includeCatalogCoverInGallery: false,
         gallery: [
           {
-            src: "projects/whatsapp-messaging-filters.svg",
-            alt: "Vista conceptual de filtros operativos y estados de envío, sin contactos ni conversaciones reales.",
-            caption: "Vista provisional; no representa una captura de WhatsApp Web.",
+            src: "projects/whatsapp-outreach-02-localities.png",
+            alt: "Terminal que muestra las veredas disponibles para filtrar una convocatoria.",
+            caption: "Veredas disponibles para segmentar.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-03-locality-selection.png",
+            alt: "Terminal con más veredas disponibles y la solicitud de sus códigos.",
+            caption: "Selección de veredas para la convocatoria.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-04-locality-filter.png",
+            alt: "Terminal que confirma los códigos de vereda y pregunta si se aplicará un filtro por tipo de verificación.",
+            caption: "Confirmación del filtro territorial.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-05-verification-types.png",
+            alt: "Terminal con los tipos de verificación disponibles para refinar la convocatoria.",
+            caption: "Tipos de verificación disponibles.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-06-recipient-preview.png",
+            alt: "Tabla de destinatarios segmentados; los campos de nombre solo conservan el primer nombre.",
+            caption: "Vista previa segmentada; se ocultan documentos, teléfonos, edades, segundos nombres y apellidos.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-07-no-survey.png",
+            alt: "Vista previa filtrada de destinatarios sin encuesta; los campos de nombre solo conservan el primer nombre.",
+            caption: "Vista previa sin encuesta; los documentos, teléfonos y apellidos están censurados.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-08-no-eps.png",
+            alt: "Vista previa filtrada de destinatarios sin afiliación a una EPS; los campos de nombre solo conservan el primer nombre.",
+            caption: "Vista previa sin afiliación a una EPS; los documentos, teléfonos y apellidos están censurados.",
+            fit: "contain",
           },
         ],
       },
@@ -477,16 +518,55 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         tech: ["Python", "Selenium", "PyAutoGUI", "Pandas", "OpenPyXL", "Flask", "BeautifulSoup"],
         status: "Functional / Maintenance",
         image: {
-          src: "projects/whatsapp-messaging.svg",
-          alt: "Conceptual illustration of an automated messaging flow, with no real contacts or conversations.",
-          caption: "Conceptual visual; it contains no real contacts or messages.",
+          src: "projects/whatsapp-outreach-01-menu.png",
+          alt: "Terminal menu listing options for cases under verification, people without a SISBÉN survey, and people without EPS affiliation.",
+          caption: "Menu for choosing an outreach workflow.",
+          fit: "contain",
         },
         catalogCover: "projects/whatsapp-outreach-cover.svg",
+        includeCatalogCoverInGallery: false,
         gallery: [
           {
-            src: "projects/whatsapp-messaging-filters.svg",
-            alt: "Conceptual view of operational filters and delivery states, with no real contacts or conversations.",
-            caption: "Provisional view; it is not a WhatsApp Web screenshot.",
+            src: "projects/whatsapp-outreach-02-localities.png",
+            alt: "Terminal listing localities available for filtering an outreach segment.",
+            caption: "Localities available for segmentation.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-03-locality-selection.png",
+            alt: "Terminal showing additional localities and prompting for their codes.",
+            caption: "Selecting localities for the outreach segment.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-04-locality-filter.png",
+            alt: "Terminal confirming locality codes and asking whether to filter by verification type.",
+            caption: "Confirming the locality filter.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-05-verification-types.png",
+            alt: "Terminal listing verification types available to refine the outreach segment.",
+            caption: "Available verification types.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-06-recipient-preview.png",
+            alt: "Segmented recipient table; name fields retain only first given names.",
+            caption: "Segmented preview; documents, phone numbers, ages, additional given names, and surnames are redacted.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-07-no-survey.png",
+            alt: "Filtered preview of recipients without a survey; name fields retain only first given names.",
+            caption: "No-survey preview; documents, phone numbers, and surnames are redacted.",
+            fit: "contain",
+          },
+          {
+            src: "projects/whatsapp-outreach-08-no-eps.png",
+            alt: "Filtered preview of recipients without EPS affiliation; name fields retain only first given names.",
+            caption: "No-EPS preview; documents, phone numbers, and surnames are redacted.",
+            fit: "contain",
           },
         ],
       },
