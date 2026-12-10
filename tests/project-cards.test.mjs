@@ -168,9 +168,16 @@ const expectedCards = {
       description: "Proyecto universitario que compara BFS, DFS y Dijkstra",
       status: "Universitario / Simulación",
       href: "/AstroPortfolio/es/proyectos/logiexpress/",
-      image: "projects/logiexpress-routes.svg",
+      image: "projects/logiexpress-01-planner.png",
       catalogImage: "projects/logiexpress-cover.png",
-      gallerySources: ["projects/logiexpress-cover.png"],
+      gallerySources: [
+        "projects/logiexpress-01-planner.png",
+        "projects/logiexpress-02-graph.png",
+        "projects/logiexpress-03-route.png",
+        "projects/logiexpress-04-result.png",
+        "projects/logiexpress-05-comparison.png",
+        "projects/logiexpress-06-analysis.png",
+      ],
     },
     {
       title: "Simulador de estacionamiento inteligente",
@@ -258,9 +265,16 @@ const expectedCards = {
       description: "University project comparing BFS, DFS, and Dijkstra",
       status: "University / Simulation",
       href: "/AstroPortfolio/en/projects/logiexpress/",
-      image: "projects/logiexpress-routes.svg",
+      image: "projects/logiexpress-01-planner.png",
       catalogImage: "projects/logiexpress-cover.png",
-      gallerySources: ["projects/logiexpress-cover.png"],
+      gallerySources: [
+        "projects/logiexpress-01-planner.png",
+        "projects/logiexpress-02-graph.png",
+        "projects/logiexpress-03-route.png",
+        "projects/logiexpress-04-result.png",
+        "projects/logiexpress-05-comparison.png",
+        "projects/logiexpress-06-analysis.png",
+      ],
     },
     {
       title: "Smart Parking Simulator",
@@ -482,6 +496,15 @@ test("localized project detail pages render single-column narratives and navigab
           `Expected all Telegram screenshots to retain their full frame in ${locale}`,
         );
         assert.equal((html.match(/width="738" height="1600"/g) ?? []).length, 4);
+        assert.equal(project.gallerySources.includes(project.catalogImage), false);
+      }
+      if (project.image === "projects/logiexpress-01-planner.png") {
+        assert.equal(
+          (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
+          6,
+          `Expected all LogiExpress screenshots to retain their full frame in ${locale}`,
+        );
+        assert.equal((html.match(/project-gallery__slide[^"]*bg-white/g) ?? []).length, 6);
         assert.equal(project.gallerySources.includes(project.catalogImage), false);
       }
       const narrative = html.match(
