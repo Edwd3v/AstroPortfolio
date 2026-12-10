@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <title>Personal notes agent: message to note</title>
+  <desc>A simple message passes through a personal agent and becomes a note. All symbols are generic and no brand logos are used.</desc>
+  <defs>
+    <linearGradient id="bg" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#233b4e"/>
+      <stop offset="1" stop-color="#111c2b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v400H0z"/>
+  <circle cx="320" cy="200" r="150" fill="#344f62" opacity=".7"/>
+  <circle cx="320" cy="200" r="177" stroke="#779da9" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M42 200h44m468 0h44M320 28v22m0 300v22" stroke="#8db9c3" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M97 139h125a19 19 0 0 1 19 19v85a19 19 0 0 1-19 19h-79l-31 23 5-23H97a19 19 0 0 1-19-19v-85a19 19 0 0 1 19-19Z" fill="#10242f" opacity=".65" transform="translate(5 7)"/>
+  <path d="M97 139h125a19 19 0 0 1 19 19v85a19 19 0 0 1-19 19h-79l-31 23 5-23H97a19 19 0 0 1-19-19v-85a19 19 0 0 1 19-19Z" fill="#e8f0e9" stroke="#aec9c8" stroke-width="2"/>
+  <path d="M103 170h111m-111 24h87m-87 24h100" stroke="#709b98" stroke-width="7" stroke-linecap="round"/>
+  <path d="M248 201h24m-8-8 8 8-8 8M368 201h30m-8-8 8 8-8 8" stroke="#a6d0c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="200" r="58" fill="#10242f" opacity=".65" transform="translate(5 7)"/>
+  <circle cx="320" cy="200" r="58" fill="#dceae5" stroke="#a9c7c2" stroke-width="2"/>
+  <path d="M320 145v-14m-6 0a6 6 0 1 1 12 0 6 6 0 0 1-12 0Z" stroke="#39796a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="282" y="167" width="76" height="60" rx="17" fill="#265e72"/>
+  <path d="M282 190h-9m85 0h9" stroke="#39796a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="303" cy="190" r="6" fill="#c8f0e6"/>
+  <circle cx="337" cy="190" r="6" fill="#c8f0e6"/>
+  <path d="M308 211q12 8 24 0" stroke="#c8f0e6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M302 243h36" stroke="#739d98" stroke-width="5" stroke-linecap="round"/>
+  <rect x="408" y="107" width="154" height="194" rx="13" fill="#10242f" opacity=".65" transform="translate(6 8)"/>
+  <rect x="408" y="107" width="154" height="194" rx="13" fill="#f4f5ef" stroke="#dce8e6" stroke-width="2"/>
+  <rect x="426" y="125" width="54" height="25" rx="6" fill="#265e72"/>
+  <path d="M439 137h28" stroke="#f3fcfc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M426 171h117m-117 21h85" stroke="#a2b6b8" stroke-width="6" stroke-linecap="round"/>
+  <rect x="425" y="216" width="120" height="61" rx="7" fill="#e0edea"/>
+  <circle cx="441" cy="235" r="5" fill="#39796a"/>
+  <path d="M453 235h76M438 255h84" stroke="#709b98" stroke-width="5" stroke-linecap="round"/>
+</svg>

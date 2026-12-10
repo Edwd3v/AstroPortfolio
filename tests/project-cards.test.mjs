@@ -143,7 +143,7 @@ const expectedCards = {
       status: "Proyecto personal / Android",
       href: "/AstroPortfolio/es/proyectos/newmann/",
       image: "projects/newmann-notes-01-chat.jpeg",
-      catalogImage: "projects/newmann-notes-cover.webp",
+      catalogImage: "projects/newmann-notes-cover.svg",
       gallerySources: [
         "projects/newmann-notes-01-chat.jpeg",
         "projects/newmann-notes-02-video.jpeg",
@@ -240,7 +240,7 @@ const expectedCards = {
       status: "Personal project / Android",
       href: "/AstroPortfolio/en/projects/newmann-notes-agent/",
       image: "projects/newmann-notes-01-chat.jpeg",
-      catalogImage: "projects/newmann-notes-cover.webp",
+      catalogImage: "projects/newmann-notes-cover.svg",
       gallerySources: [
         "projects/newmann-notes-01-chat.jpeg",
         "projects/newmann-notes-02-video.jpeg",
@@ -322,6 +322,22 @@ test("WhatsApp catalog keeps its SVG cover and carousel orders all eight screens
     );
     assert.equal(project.gallerySources[0], "projects/whatsapp-outreach-01-menu.png");
     assert.equal(project.gallerySources[7], "projects/whatsapp-outreach-08-no-eps.png");
+  }
+});
+
+test("Newmann catalog uses a self-contained logo-free cover outside its gallery", () => {
+  const cover = readFileSync(resolve(root, "public/projects/newmann-notes-cover.svg"), "utf8");
+
+  assert.match(cover, /viewBox="0 0 640 400"/);
+  assert.doesNotMatch(cover, /telegram|obsidian|openclaw|<image\b|#2aabee|#6c31e3/i);
+
+  for (const locale of ["es", "en"]) {
+    const project = expectedCards[locale].find(({ image }) =>
+      image === "projects/newmann-notes-01-chat.jpeg",
+    );
+
+    assert.equal(project.catalogImage, "projects/newmann-notes-cover.svg");
+    assert.equal(project.gallerySources.includes(project.catalogImage), false);
   }
 });
 

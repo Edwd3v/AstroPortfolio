@@ -273,7 +273,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           caption: "Inicio de sesión y consulta de notas desde Telegram.",
           fit: "contain",
         },
-        catalogCover: "projects/newmann-notes-cover.webp",
+        catalogCover: "projects/newmann-notes-cover.svg",
         includeCatalogCoverInGallery: false,
         gallery: [
           {
@@ -689,7 +689,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
           caption: "Starting a session and asking about notes in Telegram.",
           fit: "contain",
         },
-        catalogCover: "projects/newmann-notes-cover.webp",
+        catalogCover: "projects/newmann-notes-cover.svg",
         includeCatalogCoverInGallery: false,
         gallery: [
           {
