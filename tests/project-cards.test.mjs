@@ -150,9 +150,12 @@ const expectedCards = {
       description: "Aplicación Django en desarrollo para organizar inversiones personales",
       status: "Beta / En desarrollo",
       href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
-      image: "projects/investment-portfolio.svg",
+      image: "projects/investment-portfolio-01.png",
       catalogImage: "projects/investment-portfolio-cover.svg",
-      gallerySources: [],
+      gallerySources: Array.from(
+        { length: 10 },
+        (_, index) => `projects/investment-portfolio-${String(index + 1).padStart(2, "0")}.png`,
+      ),
     },
     {
       title: "LogiExpress",
@@ -231,9 +234,12 @@ const expectedCards = {
       description: "Django application in development for organizing personal investments",
       status: "Beta / In development",
       href: "/AstroPortfolio/en/projects/investment-portfolio/",
-      image: "projects/investment-portfolio.svg",
+      image: "projects/investment-portfolio-01.png",
       catalogImage: "projects/investment-portfolio-cover.svg",
-      gallerySources: [],
+      gallerySources: Array.from(
+        { length: 10 },
+        (_, index) => `projects/investment-portfolio-${String(index + 1).padStart(2, "0")}.png`,
+      ),
     },
     {
       title: "LogiExpress",
@@ -441,6 +447,16 @@ test("localized project detail pages render single-column narratives and navigab
         );
         assert.equal(project.gallerySources.includes("projects/whatsapp-outreach-cover.svg"), false);
         assert.equal(project.gallerySources[0], "projects/whatsapp-outreach-01-menu.png");
+      }
+      if (project.image === "projects/investment-portfolio-01.png") {
+        assert.equal(
+          (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
+          10,
+          `Expected all investment dashboard images to retain their full frame in ${locale}`,
+        );
+        assert.equal((html.match(/project-gallery__slide[^"]*bg-white/g) ?? []).length, 10);
+        assert.equal(project.gallerySources.includes(project.catalogImage), false);
+        assert.match(html, locale === "es" ? /datos ficticios/ : /fictional data/);
       }
       const narrative = html.match(
         /<div id="project-detail-narrative" class="space-y-8">([\s\S]*?)<\/div>/,

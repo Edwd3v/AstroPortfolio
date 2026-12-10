@@ -83,9 +83,10 @@ const gallerySlideBackgroundClass = (image: ProjectImage) => {
   }
 
   if (
-    project.id === "sisben-indicators" &&
-    !image.src.includes("sisben-terminal-") &&
-    image.src !== project.catalogCover
+    project.id === "investment-portfolio" ||
+    (project.id === "sisben-indicators" &&
+      !image.src.includes("sisben-terminal-") &&
+      image.src !== project.catalogCover)
   ) {
     return " bg-white";
   }
