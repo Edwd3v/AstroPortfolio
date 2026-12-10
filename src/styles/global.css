@@ -38,6 +38,16 @@ body {
   }
 }
 
+.project-gallery__track--portrait {
+  --gallery-slide-width: min(21.27vw, 160.85px);
+}
+
+@media (min-width: 768px) {
+  .project-gallery__track--portrait {
+    --gallery-slide-width: min(17.64vw, 160.85px);
+  }
+}
+
 .project-gallery__slide {
   width: var(--gallery-slide-width);
   aspect-ratio: 16 / 9;
@@ -48,6 +58,11 @@ body {
   opacity: 0.5;
   filter: blur(2px);
   transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.project-gallery__track--portrait .project-gallery__slide {
+  aspect-ratio: 738 / 1600;
+  background: #192632;
 }
 
 .project-gallery__slide.bg-white {

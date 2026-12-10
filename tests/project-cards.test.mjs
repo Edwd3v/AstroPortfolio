@@ -142,8 +142,14 @@ const expectedCards = {
       description: "Agente personal de notas basado en OpenClaw",
       status: "Proyecto personal / Android",
       href: "/AstroPortfolio/es/proyectos/newmann/",
-      image: "projects/newmann-notes-agent.svg",
-      gallerySources: [],
+      image: "projects/newmann-notes-01-chat.jpeg",
+      catalogImage: "projects/newmann-notes-cover.webp",
+      gallerySources: [
+        "projects/newmann-notes-01-chat.jpeg",
+        "projects/newmann-notes-02-video.jpeg",
+        "projects/newmann-notes-03-sync.jpeg",
+        "projects/newmann-notes-04-explanation.jpeg",
+      ],
     },
     {
       title: "Panel de control del portafolio de inversión",
@@ -226,8 +232,14 @@ const expectedCards = {
       description: "Personal notes agent based on OpenClaw",
       status: "Personal project / Android",
       href: "/AstroPortfolio/en/projects/newmann-notes-agent/",
-      image: "projects/newmann-notes-agent.svg",
-      gallerySources: [],
+      image: "projects/newmann-notes-01-chat.jpeg",
+      catalogImage: "projects/newmann-notes-cover.webp",
+      gallerySources: [
+        "projects/newmann-notes-01-chat.jpeg",
+        "projects/newmann-notes-02-video.jpeg",
+        "projects/newmann-notes-03-sync.jpeg",
+        "projects/newmann-notes-04-explanation.jpeg",
+      ],
     },
     {
       title: "Investment Portfolio Dashboard",
@@ -336,6 +348,10 @@ test("localized project detail pages render single-column narratives and navigab
   assert.match(compiledCss, /\.project-gallery__slide\.bg-black\{[^}]*opacity:1[^}]*filter:none/);
   assert.match(compiledCss, /\.project-gallery__slide\.bg-black img\{[^}]*opacity:\.5[^}]*filter:blur\(2px\)/);
   assert.match(compiledCss, /\.project-gallery__slide\.bg-black\[data-active=true\] img(?:,[^{}]+)?\{[^}]*opacity:1[^}]*filter:none/);
+  assert.match(
+    compiledCss,
+    /\.project-gallery__track--portrait \.project-gallery__slide\{[^}]*aspect-ratio:738\/1600/,
+  );
 
   for (const locale of ["es", "en"]) {
     const projectPages = locale === "es" ? "proyectos" : "projects";
@@ -457,6 +473,16 @@ test("localized project detail pages render single-column narratives and navigab
         assert.equal((html.match(/project-gallery__slide[^"]*bg-white/g) ?? []).length, 10);
         assert.equal(project.gallerySources.includes(project.catalogImage), false);
         assert.match(html, locale === "es" ? /datos ficticios/ : /fictional data/);
+      }
+      if (project.image === "projects/newmann-notes-01-chat.jpeg") {
+        assert.match(html, /project-gallery__track project-gallery__track--portrait/);
+        assert.equal(
+          (html.match(/class="block h-full w-full object-contain"/g) ?? []).length,
+          4,
+          `Expected all Telegram screenshots to retain their full frame in ${locale}`,
+        );
+        assert.equal((html.match(/width="738" height="1600"/g) ?? []).length, 4);
+        assert.equal(project.gallerySources.includes(project.catalogImage), false);
       }
       const narrative = html.match(
         /<div id="project-detail-narrative" class="space-y-8">([\s\S]*?)<\/div>/,

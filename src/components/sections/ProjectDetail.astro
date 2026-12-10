@@ -142,7 +142,7 @@ const links = [
           tabindex="0"
           aria-label={copy.gallery}
           data-project-gallery
-          class="project-gallery__track relative flex snap-x snap-mandatory gap-4 overflow-x-auto py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          class={`project-gallery__track${project.id === "newmann-notes-agent" ? " project-gallery__track--portrait" : ""} relative flex snap-x snap-mandatory gap-4 overflow-x-auto py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg`}
         >
           {gallery.map((image, index) => (
             <li
@@ -155,8 +155,8 @@ const links = [
               <img
                 src={sitePath(image.src)}
                 alt={image.alt}
-                width="720"
-                height="504"
+                width={project.id === "newmann-notes-agent" ? 738 : 720}
+                height={project.id === "newmann-notes-agent" ? 1600 : 504}
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
                 decoding="async"
