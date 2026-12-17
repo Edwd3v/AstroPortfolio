@@ -940,6 +940,48 @@ test("catalog returns home through a restrained language-switch-style arrow", ()
   }
 });
 
+test("project detail pages render only one vertical brand watermark", () => {
+  for (const [locale, catalogPath] of [
+    ["es", "proyectos"],
+    ["en", "projects"],
+  ]) {
+    const catalogRoot = resolve(root, "dist", locale, catalogPath);
+    const projectSlugs = readdirSync(catalogRoot, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+
+    assert.ok(projectSlugs.length > 0, `Expected built project pages in ${locale}`);
+
+    for (const slug of projectSlugs) {
+      const html = readHtml(locale, `${catalogPath}/${slug}`);
+
+      assert.equal(
+        (html.match(/class="brand-watermark brand-watermark-primary"/g) ?? []).length,
+        1,
+        `Expected one primary watermark on ${locale} project ${slug}`,
+      );
+      assert.equal(
+        (html.match(/class="brand-watermark brand-watermark-reflection"/g) ?? []).length,
+        0,
+        `Expected no reflected watermark on ${locale} project ${slug}`,
+      );
+    }
+  }
+
+  for (const [locale, catalogPath] of [
+    ["es", "proyectos"],
+    ["en", "projects"],
+  ]) {
+    for (const html of [readHtml(locale), readHtml(locale, catalogPath)]) {
+      assert.equal(
+        (html.match(/class="brand-watermark brand-watermark-reflection"/g) ?? []).length,
+        1,
+        `Expected the reflected watermark to remain on taller ${locale} pages`,
+      );
+    }
+  }
+});
+
 test("Astro ClientRouter slides only the main panel without a delayed entrance", () => {
   const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
 

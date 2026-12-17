@@ -184,14 +184,18 @@ const circuitTracesUrl = sitePath("circuit-traces.svg");
       decoding="async"
       aria-hidden="true"
     />
-    <img
-      src={brandVertical.src}
-      alt=""
-      class="brand-watermark brand-watermark-reflection"
-      loading="eager"
-      decoding="async"
-      aria-hidden="true"
-    />
+    {
+      page !== "project-detail" && (
+        <img
+          src={brandVertical.src}
+          alt=""
+          class="brand-watermark brand-watermark-reflection"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+        />
+      )
+    }
 
     <a
       href="#main"
