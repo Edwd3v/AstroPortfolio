@@ -32,9 +32,15 @@ The replacement idea is not approved yet; keep it as a proposal until the owner 
 
 Do not create the Smart Parking work-unit commit until the owner has reviewed the running preview and decided based on its result.
 
+### S6. Expand an image when it is clicked
+
+> "En la rama actual vamos a corregir esto: 2. Algo que no me está terminando de encajar en las galerías es que al momento de yo hacer clic sobre una imagen, no se expande. ¿Sí? Tengo que ir necesariamente al botón de la parte inferior derecha que es como el que agranda la imagen a tamaño completo. Entonces creo que tenemos que modificar esto de que al momento de yo dar clic, ya sea en ese botón de la parte inferior derecha o sobre la imagen, se amplíe. ¿Sí? Entonces en cualquiera de los dos secciones al yo espichar o dar clic, la imagen se tiene que ampliar."
+
+Clicking any gallery image must open that exact image in the existing full-size dialog; keep the bottom-right expand button working. Use a keyboard-operable native control for the image action and apply the behavior to every localized project detail gallery.
+
 ## Tasks
 
-- T1 — S1, S3-S5 — direct inline — owner approved the refreshed preview and authorized the work-unit commit — commit: pending.
+- T1 — S1, S3-S6 — direct inline — owner approved the refreshed preview and explicitly requested the work-unit commit — commit: pending.
 - T2 — S2 — direct inline — pending owner approval of a static architecture-flow diagram instead of a screenshot carousel — commit: pending.
 
 ## Log
@@ -66,3 +72,9 @@ L12. Test-first evidence for the correction: a new localized assertion failed ag
 L13. Verification after the correction: `npm run build` passed (19 pages); focused `node --test tests/project-cards.test.mjs` passed (15 tests); `npm run typecheck` passed (42 files, zero diagnostics); `npm run test:ci` passed (83 tests); `git diff --check` passed. The live preview serves five navy-backed slides in both Spanish and English (HTTP 200). The commit remains deferred until owner review.
 
 L14. On 2026-12-16, the user approved the latest visual change and explicitly authorized committing the work (verbatim): "Perfecto, hagamos commit".
+
+L15. On 2026-12-16, the user requested that clicking a gallery image open it full-size, while preserving the existing expand button (verbatim): "En la rama actual vamos a corregir esto: 2. Algo que no me está terminando de encajar en las galerías es que al momento de yo hacer clic sobre una imagen, no se expande. ¿Sí? Tengo que ir necesariamente al botón de la parte inferior derecha que es como el que agranda la imagen a tamaño completo. Entonces creo que tenemos que modificar esto de que al momento de yo dar clic, ya sea en ese botón de la parte inferior derecha o sobre la imagen, se amplíe. ¿Sí? Entonces en cualquiera de los dos secciones al yo espichar o dar clic, la imagen se tiene que ampliar."
+
+L16. Test-first evidence for S6: the new gallery-image click and native-button assertions failed before implementation (the clicked image did not open and the slide had no keyboard-operable button); after adding an indexed button to each slide and routing its click through the existing dialog, `node --test tests/project-gallery.test.mjs` passed all 9 tests. Verification: `npm run test:ci` passed (84 tests and its build); `npm run typecheck` passed (42 files, zero diagnostics); `npm run build` passed (19 pages); `git diff --check` passed. The existing preview server at `http://127.0.0.1:4321/AstroPortfolio` serves both Smart Parking detail routes (HTTP 200), with all five image triggers in each locale. RDD assessment: medium, `under_budget`, no review due. The new behavior awaits owner visual review before commit.
+
+L17. On 2026-12-16, the user approved the image-click behavior and explicitly requested its commit (verbatim): "Perfecto, esta funcionando muy bien. Has el commit".

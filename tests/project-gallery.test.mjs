@@ -12,6 +12,10 @@ test("project detail uses one persistent caption and control bar outside the tra
   for (const attribute of ["data-gallery-caption", "data-gallery-previous", "data-gallery-next", "data-gallery-expand", "data-gallery-dialog"]) {
     assert.match(source, new RegExp(attribute));
   }
+  const slide = track.split("data-gallery-slide")[1]?.split("</li>")[0] ?? "";
+  assert.match(slide, /<button[\s\S]*?type="button"[\s\S]*?data-gallery-image=\{index\}/);
+  assert.match(slide, /aria-label=\{[\s\S]*?copy\.expandImage/);
+  assert.match(slide, /<img/);
   assert.match(source, /data-gallery-dialog-previous/);
   assert.match(source, /data-gallery-dialog-next/);
   assert.match(source, /data-gallery-dialog-count/);
@@ -50,6 +54,12 @@ function createGallery({ reducedMotion = false, slideCount = 2, zoom = 1 } = {})
     },
     querySelector(selector) { return selector === "img" ? image : null; },
   }));
+  const imageTriggers = slides.map((_, index) => {
+    const trigger = element();
+    trigger.dataset.galleryImage = String(index);
+    trigger.closest = (selector) => selector === "[data-gallery-image]" ? trigger : null;
+    return trigger;
+  });
   const previous = element("previous");
   const next = element("next");
   const caption = element("caption");
@@ -89,7 +99,7 @@ function createGallery({ reducedMotion = false, slideCount = 2, zoom = 1 } = {})
   const root = {
     addEventListener(event, callback) { listeners.set(event, callback); },
     removeEventListener(event) { listeners.delete(event); },
-    contains(value) { return value === previous || value === next; },
+    contains(value) { return value === previous || value === next || imageTriggers.includes(value); },
     querySelector(selector) { return elements[selector]; },
   };
   const track = {
@@ -125,7 +135,15 @@ function createGallery({ reducedMotion = false, slideCount = 2, zoom = 1 } = {})
     });
     return prevented;
   };
-  return { caption, click, close, count, dialog, dialogCount, dialogNext, dialogPrevious, doc, expand, fullCaption, fullImage, historyCalls, listeners, next, previous, scrollCalls, slides, track, win };
+  const clickImage = (index) => {
+    let prevented = false;
+    listeners.get("click")({
+      target: imageTriggers[index],
+      preventDefault() { prevented = true; },
+    });
+    return prevented;
+  };
+  return { caption, click, clickImage, close, count, dialog, dialogCount, dialogNext, dialogPrevious, doc, expand, fullCaption, fullImage, historyCalls, imageTriggers, listeners, next, previous, scrollCalls, slides, track, win };
 }
 
 test("fixed arrows center the selected image and update caption, counter and target links", () => {
@@ -158,6 +176,19 @@ test("scrolling updates the caption and expansion opens the active image", () =>
   assert.equal(gallery.fullCaption.textContent, "Caption 2");
   gallery.close.listeners.get("click")();
   assert.equal(gallery.dialog.open, false);
+});
+
+test("clicking a gallery image opens that exact image at full size", () => {
+  const gallery = createGallery();
+  initProjectGallery(gallery.doc, gallery.win);
+
+  assert.equal(gallery.clickImage(1), true);
+  assert.equal(gallery.dialog.open, true);
+  assert.equal(gallery.fullImage.src, "/image-2.svg");
+  assert.equal(gallery.fullImage.alt, "Image 2");
+  assert.equal(gallery.fullCaption.textContent, "Caption 2");
+  assert.equal(gallery.caption.textContent, "Caption 2");
+  assert.equal(gallery.count.textContent, "02 / 02");
 });
 
 test("gallery navigation respects reduced motion", () => {

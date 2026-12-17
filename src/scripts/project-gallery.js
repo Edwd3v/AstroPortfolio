@@ -68,7 +68,30 @@ export function initProjectGallery(doc = document, win = window) {
       setActive(index);
     };
 
+    const handleExpand = (index = activeIndex) => {
+      const slide = slides[index];
+      const image = slide?.querySelector("img");
+      if (!image || !dialog?.showModal || !fullImage) return;
+      setActive(index);
+      fullImage.src = image.src;
+      fullImage.alt = image.alt;
+      fullCaption.textContent = slide.dataset.caption || "";
+      dialog.showModal();
+    };
+
     const handleClick = (event) => {
+      const imageButton = event.target?.closest?.("[data-gallery-image]");
+      if (imageButton && root?.contains(imageButton)) {
+        const index = Number(imageButton.dataset.galleryImage);
+        if (!Number.isInteger(index) || index < 0 || index >= slides.length) {
+          return;
+        }
+
+        event.preventDefault();
+        handleExpand(index);
+        return;
+      }
+
       const link = event.target?.closest?.("a[data-gallery-target]");
 
       if (!link || !root?.contains(link)) {
@@ -105,14 +128,6 @@ export function initProjectGallery(doc = document, win = window) {
       setActive(nearest);
     };
 
-    const handleExpand = () => {
-      const image = slides[activeIndex]?.querySelector("img");
-      if (!image || !dialog?.showModal || !fullImage) return;
-      fullImage.src = image.src;
-      fullImage.alt = image.alt;
-      fullCaption.textContent = slides[activeIndex].dataset.caption || "";
-      dialog.showModal();
-    };
     const handleClose = () => dialog?.close();
     const handleDialogClose = () => navigateTo(activeIndex, true);
     const handleDialogPrevious = () => setActive((activeIndex - 1 + slides.length) % slides.length);

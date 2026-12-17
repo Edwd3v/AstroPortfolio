@@ -157,16 +157,23 @@ const links = [
               data-active={index === 0 ? "true" : "false"}
               class={`project-gallery__slide min-w-0 shrink-0 snap-center${gallerySlideBackgroundClass(image)}`}
             >
-              <img
-                src={sitePath(image.src)}
-                alt={image.alt}
-                width={project.id === "newmann-notes-agent" ? 738 : 720}
-                height={project.id === "newmann-notes-agent" ? 1600 : 504}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchpriority={index === 0 ? "high" : "auto"}
-                decoding="async"
-                class={`block h-full w-full ${project.id === "sisben-indicators" && image.src.includes("sisben-terminal-") ? "object-cover object-left" : image.fit === "contain" ? "object-contain" : "object-cover"}${project.id !== "sisben-indicators" && image.position === "left" ? " object-left" : ""}`}
-              />
+              <button
+                type="button"
+                data-gallery-image={index}
+                aria-label={`${copy.expandImage}: ${image.alt}`}
+                class="block h-full w-full cursor-zoom-in border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <img
+                  src={sitePath(image.src)}
+                  alt={image.alt}
+                  width={project.id === "newmann-notes-agent" ? 738 : 720}
+                  height={project.id === "newmann-notes-agent" ? 1600 : 504}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
+                  class={`block h-full w-full ${project.id === "sisben-indicators" && image.src.includes("sisben-terminal-") ? "object-cover object-left" : image.fit === "contain" ? "object-contain" : "object-cover"}${project.id !== "sisben-indicators" && image.position === "left" ? " object-left" : ""}`}
+                />
+              </button>
             </li>
           ))}
         </ul>
