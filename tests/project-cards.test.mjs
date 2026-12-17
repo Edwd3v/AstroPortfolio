@@ -186,7 +186,15 @@ const expectedCards = {
       href: "/AstroPortfolio/es/proyectos/simulador-estacionamiento/",
       image: "projects/smart-parking.svg",
       catalogImage: "projects/smart-parking-cover.svg",
-      gallerySources: [],
+      gallerySources: [
+        "projects/smart-parking-01.png",
+        "projects/smart-parking-02.png",
+        "projects/smart-parking-03.png",
+        "projects/smart-parking-04.png",
+        "projects/smart-parking-05.png",
+      ],
+      galleryFit: "contain",
+      galleryBackgroundClass: "bg-smart-parking",
     },
     {
       title: "Portafolio personal",
@@ -283,7 +291,15 @@ const expectedCards = {
       href: "/AstroPortfolio/en/projects/smart-parking-simulator/",
       image: "projects/smart-parking.svg",
       catalogImage: "projects/smart-parking-cover.svg",
-      gallerySources: [],
+      gallerySources: [
+        "projects/smart-parking-01.png",
+        "projects/smart-parking-02.png",
+        "projects/smart-parking-03.png",
+        "projects/smart-parking-04.png",
+        "projects/smart-parking-05.png",
+      ],
+      galleryFit: "contain",
+      galleryBackgroundClass: "bg-smart-parking",
     },
     {
       title: "Personal Portfolio",
@@ -378,6 +394,19 @@ test("localized project detail pages render single-column narratives and navigab
   assert.match(compiledCss, /\.project-gallery__slide\.bg-black\{[^}]*opacity:1[^}]*filter:none/);
   assert.match(compiledCss, /\.project-gallery__slide\.bg-black img\{[^}]*opacity:\.5[^}]*filter:blur\(2px\)/);
   assert.match(compiledCss, /\.project-gallery__slide\.bg-black\[data-active=true\] img(?:,[^{}]+)?\{[^}]*opacity:1[^}]*filter:none/);
+  const smartParkingSlideRule =
+    compiledCss.match(/\.project-gallery__slide\.bg-smart-parking\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(smartParkingSlideRule, /background:#0f172a/);
+  assert.match(smartParkingSlideRule, /opacity:1/);
+  assert.match(smartParkingSlideRule, /filter:none/);
+  assert.match(
+    compiledCss,
+    /\.project-gallery__slide\.bg-smart-parking img\{[^}]*opacity:\.5[^}]*filter:blur\(2px\)/,
+  );
+  assert.match(
+    compiledCss,
+    /\.project-gallery__slide\.bg-smart-parking\[data-active=true\] img(?:,[^{}]+)?\{[^}]*opacity:1[^}]*filter:none/,
+  );
   assert.match(
     compiledCss,
     /\.project-gallery__track--portrait \.project-gallery__slide\{[^}]*aspect-ratio:738\/1600/,
@@ -413,13 +442,33 @@ test("localized project detail pages render single-column narratives and navigab
       assert.ok(html.includes(workflowTitle));
       assert.match(html, /<ol\b[^>]*>[\s\S]*?<li>/);
       const galleryImages = [
-        ...html.matchAll(/<img\b[^>]*src="\/AstroPortfolio\/(projects\/[^"]+)"[^>]*alt="([^"]+)"/g),
+        ...html.matchAll(/<img\b[^>]*src="\/AstroPortfolio\/(projects\/[^"]+)"[^>]*alt="([^"]+)"[^>]*>/g),
       ];
+      if (project.galleryFit === "contain") {
+        assert.ok(
+          galleryImages.every(([image]) => /\bobject-contain\b/.test(image)),
+          `Expected all ${project.title} screenshots to display without cropping`,
+        );
+      }
       assert.equal(
         galleryImages.length,
         gallerySlideCount,
         `Expected ${gallerySlideCount} gallery slides for ${project.title}`,
       );
+      if (project.galleryBackgroundClass) {
+        const gallerySlideClasses = [
+          ...html.matchAll(/<li\b(?=[^>]*\bdata-gallery-slide\b)([^>]*)>/g),
+        ].map(([, attributes]) =>
+          attributes.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [],
+        );
+        assert.equal(gallerySlideClasses.length, gallerySlideCount);
+        assert.ok(
+          gallerySlideClasses.every((classes) =>
+            classes.includes(project.galleryBackgroundClass),
+          ),
+          `Expected every ${project.title} slide to use ${project.galleryBackgroundClass}`,
+        );
+      }
       assert.deepEqual(
         galleryImages.map(([, src]) => src),
         project.gallerySources,

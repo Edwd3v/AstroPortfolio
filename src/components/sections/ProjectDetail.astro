@@ -78,6 +78,10 @@ const gallery = (
       ]
 ).filter(({ src }) => !src.toLowerCase().endsWith(".svg"));
 const gallerySlideBackgroundClass = (image: ProjectImage) => {
+  if (project.id === "smart-parking-simulator") {
+    return " bg-smart-parking";
+  }
+
   if (project.id === "whatsapp-messaging") {
     return " bg-black";
   }
