@@ -1,5 +1,6 @@
 ---
 import ProjectCard from "../ui/ProjectCard.astro";
+import BackArrowLink from "../ui/BackArrowLink.astro";
 import { siteConfig, type SiteConfig } from "../../config/site";
 import { sitePath } from "../../config/paths";
 import {
@@ -52,13 +53,12 @@ const catalogHref = sitePath(
       )
     }
     <div class="flex justify-end">
-      <a
+      <BackArrowLink
         href={catalogHref}
-        class="inline-flex min-h-11 items-center gap-3 rounded-lg border border-accent/35 bg-accent/5 px-5 font-heading text-xs uppercase tracking-[0.16em] text-accent transition-colors hover:border-accent/60 hover:bg-accent/10 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:text-sm"
-      >
-        {config.projects.allProjectsLabel}
-        <span aria-hidden="true">→</span>
-      </a>
+        label={config.projects.allProjectsLabel}
+        direction="right"
+        revealLabel
+      />
     </div>
   </div>
 </section>

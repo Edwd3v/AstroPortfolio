@@ -73,9 +73,25 @@ const headingId = `project-card-${id}`;
         aria-hidden="true"
         class="absolute inset-0 flex items-center justify-center bg-bg/55 opacity-100 transition-opacity duration-300 motion-reduce:transition-none md:bg-bg/70 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100"
       >
-        <span class="inline-flex items-center gap-3 rounded-full border border-accent/45 bg-bg/70 px-4 py-2 font-heading text-xs uppercase tracking-[0.14em] text-accent">
+        <span class="inline-flex items-center gap-3 rounded-full border border-accent/60 bg-bg/90 px-4 py-2 font-heading text-xs uppercase tracking-[0.14em] text-accent shadow-lg transition-colors duration-200 group-hover:border-accent group-hover:bg-bg group-focus-visible:border-accent motion-reduce:transition-none">
           <span>{labels.viewProject}</span>
-          <span>→</span>
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent text-bg">
+            <svg
+              class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M5 12h14m-7-7 7 7-7 7"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
         </span>
       </span>
     </a>

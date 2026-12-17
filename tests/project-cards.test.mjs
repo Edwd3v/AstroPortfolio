@@ -94,6 +94,11 @@ function assertProjectCards(locale, expectedCards, page = "") {
     assert.match(cardHtml, /md:group-focus-visible:opacity-100/);
     assert.match(cardHtml, /md:opacity-0/);
     assert.match(cardHtml, /motion-reduce:transition-none/);
+    assert.match(cardHtml, /d="M5 12h14m-7-7 7 7-7 7"/);
+    assert.match(
+      cardHtml,
+      /inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent text-bg/,
+    );
     if (expectedCard.image === "projects/sisben-management-report.png") {
       assert.match(cardHtml, /object-contain/);
     }
@@ -824,12 +829,14 @@ test("localized project catalog entry links have clear hit areas and no return l
   ]) {
     const homeHtml = readHtml(locale);
     const catalogHtml = readHtml(locale, locale === "es" ? "proyectos" : "projects");
-    const ctaClass = getClassName(getAnchorByHref(homeHtml, catalogPath, ctaLabel));
+    const ctaLink = getAnchorByHref(homeHtml, catalogPath, ctaLabel);
+    const ctaClass = getClassName(ctaLink);
 
-    assert.match(ctaClass, /(?:^|\s)min-h-11(?:\s|$)/);
-    assert.match(ctaClass, /(?:^|\s)px-5(?:\s|$)/);
-    assert.match(ctaClass, /(?:^|\s)border-accent\/35(?:\s|$)/);
-    assert.match(ctaClass, /(?:^|\s)bg-accent\/5(?:\s|$)/);
+    assert.match(ctaLink, /data-reveal-label/);
+    assert.match(ctaLink, /aria-label="[^"]+"/);
+    assert.match(ctaLink, /d="M5 12h14m-7-7 7 7-7 7"/);
+    assert.match(ctaLink, /back-arrow-link__label[^"]*font-heading/);
+    assert.match(ctaClass, /(?:^|\s)back-arrow-link--reveal(?:\s|$)/);
     assert.equal(/(?:Volver al inicio|Back to home)/.test(catalogHtml), false);
     assert.doesNotMatch(catalogHtml, new RegExp(escapeRegExp(intro)));
     assert.match(homeHtml, new RegExp(escapeRegExp(ctaLabel)));

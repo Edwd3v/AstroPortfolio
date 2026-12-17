@@ -226,6 +226,51 @@ test("social contact icons reuse the decode on hover and keyboard focus", () => 
   );
 });
 
+test("homepage text buttons share typography and reveal the project catalog arrow label", () => {
+  const arrowLinkSource = readFileSync(
+    resolve(root, "src/components/ui/BackArrowLink.astro"),
+    "utf8",
+  );
+
+  for (const locale of ["es", "en"]) {
+    const html = readHtml(locale);
+    const hero = html.match(
+      /<section aria-labelledby="hero-title">([\s\S]*?)<\/section>/,
+    )?.[1];
+    const contact = html.match(
+      /<section id="contact"[\s\S]*?<\/section>/,
+    )?.[0];
+    const projectLink = html.match(
+      /<a\b[^>]*data-reveal-label[^>]*>[\s\S]*?<\/a>/,
+    )?.[0];
+    const heroLinks = [
+      ...(hero ?? "").matchAll(/<a\b[^>]*class="([^"]*)"[^>]*>/g),
+    ];
+
+    assert.equal(heroLinks.length, 2, `Expected two hero links in ${locale}`);
+    for (const [, className] of heroLinks) {
+      assert.match(className, /\bfont-heading\b/);
+    }
+
+    assert.ok(projectLink, `Expected the project catalog reveal link in ${locale}`);
+    assert.match(projectLink, /\baria-label="/);
+    assert.match(projectLink, /font-heading/);
+    assert.match(projectLink, /d="M5 12h14m-7-7 7 7-7 7"/);
+    assert.match(
+      contact ?? "",
+      /data-copy-feedback[\s\S]*?font-heading/,
+      `Expected copy-email feedback typography in ${locale}`,
+    );
+  }
+
+  assert.match(
+    arrowLinkSource,
+    /\.back-arrow-link--reveal:hover\s*,\s*\.back-arrow-link--reveal:focus-visible/,
+  );
+  assert.match(arrowLinkSource, /@media \(hover: none\)/);
+  assert.match(arrowLinkSource, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
 test("both locales link to the confirmed LinkedIn profile and retain GitHub", () => {
   for (const locale of ["es", "en"]) {
     const html = readHtml(locale);
