@@ -260,8 +260,14 @@ test("GitHub Pages routes and public assets include the project base path", () =
   assert.match(englishCatalog, /href="\/AstroPortfolio\/en\/#projects"/);
 
   for (const html of [spanishHome, englishHome, spanishCatalog, englishCatalog]) {
-    assert.match(html, /href="\/AstroPortfolio\/favicon\.svg"/);
-    assert.match(html, /href="\/AstroPortfolio\/favicon\.ico"/);
+    const logoSource = html.match(/<img src="([^"]+)" alt="Edwd3v logo"/)?.[1];
+
+    assert.ok(logoSource, "the sidebar logo should be present");
+    assert.ok(
+      html.includes(`rel="icon" type="image/png" href="${logoSource}"`),
+      "the browser tab icon should reuse the sidebar logo image",
+    );
+    assert.doesNotMatch(html, /href="\/AstroPortfolio\/favicon\.(?:svg|ico)"/);
   }
 
   assert.match(spanishHome, /\/AstroPortfolio\/circuit-traces\.svg/);

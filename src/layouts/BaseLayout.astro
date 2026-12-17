@@ -2,6 +2,7 @@
 import { ClientRouter, slide } from "astro:transitions";
 import Header from "../components/layout/Header.astro";
 import Sidebar from "../components/layout/Sidebar.astro";
+import principalLogo from "../assets/brand/edwd3v_principal_logo.png";
 import brandVertical from "../assets/brand/edwd3v-vertical.png";
 import { defaultLocale, localizedSite, type Locale } from "../config/site";
 import { sitePath } from "../config/paths";
@@ -140,8 +141,7 @@ const circuitTracesUrl = sitePath("circuit-traces.svg");
         set:html={structuredDataJson}
       />
     )}
-    <link rel="icon" type="image/svg+xml" href={sitePath("favicon.svg")} />
-    <link rel="icon" href={sitePath("favicon.ico")} />
+    <link rel="icon" type="image/png" href={principalLogo.src} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
