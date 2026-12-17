@@ -152,16 +152,13 @@ const expectedCards = {
       ],
     },
     {
-      title: "Panel de control del portafolio de inversión",
-      description: "Aplicación Django en desarrollo para organizar inversiones personales",
-      status: "Beta / En desarrollo",
-      href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
-      image: "projects/investment-portfolio-01.png",
-      catalogImage: "projects/investment-portfolio-cover.svg",
-      gallerySources: Array.from(
-        { length: 10 },
-        (_, index) => `projects/investment-portfolio-${String(index + 1).padStart(2, "0")}.png`,
-      ),
+      title: "Portafolio personal",
+      description: "Portafolio web bilingüe desarrollado con Astro",
+      status: "Publicado / En evolución",
+      href: "/AstroPortfolio/es/proyectos/astroportfolio/",
+      image: "projects/astroportfolio.svg",
+      catalogImage: "projects/astroportfolio-cover.png",
+      gallerySources: ["projects/astroportfolio-cover.png"],
     },
     {
       title: "LogiExpress",
@@ -197,13 +194,16 @@ const expectedCards = {
       galleryBackgroundClass: "bg-smart-parking",
     },
     {
-      title: "Portafolio personal",
-      description: "Portafolio web bilingüe desarrollado con Astro",
-      status: "Publicado / En evolución",
-      href: "/AstroPortfolio/es/proyectos/astroportfolio/",
-      image: "projects/astroportfolio.svg",
-      catalogImage: "projects/astroportfolio-cover.png",
-      gallerySources: ["projects/astroportfolio-cover.png"],
+      title: "Panel de control del portafolio de inversión",
+      description: "Aplicación Django en desarrollo para organizar inversiones personales",
+      status: "Beta / En desarrollo",
+      href: "/AstroPortfolio/es/proyectos/panel-portafolio-inversion/",
+      image: "projects/investment-portfolio-01.png",
+      catalogImage: "projects/investment-portfolio-cover.svg",
+      gallerySources: Array.from(
+        { length: 10 },
+        (_, index) => `projects/investment-portfolio-${String(index + 1).padStart(2, "0")}.png`,
+      ),
     },
   ],
   en: [
@@ -257,16 +257,13 @@ const expectedCards = {
       ],
     },
     {
-      title: "Investment Portfolio Dashboard",
-      description: "Django application in development for organizing personal investments",
-      status: "Beta / In development",
-      href: "/AstroPortfolio/en/projects/investment-portfolio/",
-      image: "projects/investment-portfolio-01.png",
-      catalogImage: "projects/investment-portfolio-cover.svg",
-      gallerySources: Array.from(
-        { length: 10 },
-        (_, index) => `projects/investment-portfolio-${String(index + 1).padStart(2, "0")}.png`,
-      ),
+      title: "Personal Portfolio",
+      description: "Bilingual developer portfolio built with Astro",
+      status: "Published / Evolving",
+      href: "/AstroPortfolio/en/projects/astroportfolio/",
+      image: "projects/astroportfolio.svg",
+      catalogImage: "projects/astroportfolio-cover.png",
+      gallerySources: ["projects/astroportfolio-cover.png"],
     },
     {
       title: "LogiExpress",
@@ -302,13 +299,16 @@ const expectedCards = {
       galleryBackgroundClass: "bg-smart-parking",
     },
     {
-      title: "Personal Portfolio",
-      description: "Bilingual developer portfolio built with Astro",
-      status: "Published / Evolving",
-      href: "/AstroPortfolio/en/projects/astroportfolio/",
-      image: "projects/astroportfolio.svg",
-      catalogImage: "projects/astroportfolio-cover.png",
-      gallerySources: ["projects/astroportfolio-cover.png"],
+      title: "Investment Portfolio Dashboard",
+      description: "Django application in development for organizing personal investments",
+      status: "Beta / In development",
+      href: "/AstroPortfolio/en/projects/investment-portfolio/",
+      image: "projects/investment-portfolio-01.png",
+      catalogImage: "projects/investment-portfolio-cover.svg",
+      gallerySources: Array.from(
+        { length: 10 },
+        (_, index) => `projects/investment-portfolio-${String(index + 1).padStart(2, "0")}.png`,
+      ),
     },
   ],
 };
@@ -597,16 +597,24 @@ test("localized project detail pages render single-column narratives and navigab
 test("Spanish project catalog renders localized groups and contextual navigation", () => {
   const html = readHtml("es", "proyectos");
   const cards = getProjectCardBlocks(html);
+  const expectedSectionIds = [
+    "featured-projects",
+    "university-projects",
+    "in-development",
+  ];
 
   assert.equal(cards.length, 7);
   assert.match(html, />\s*Proyectos destacados\s*</);
   assert.match(html, />\s*En desarrollo\s*</);
   assert.match(html, />\s*Proyectos universitarios\s*</);
-  assert.match(html, />\s*Proyectos personales\s*</);
-  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos destacados", "En desarrollo").length, 3);
-  assert.equal(getProjectCardsBetweenHeadings(html, "En desarrollo", "Proyectos universitarios").length, 1);
-  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios", "Proyectos personales").length, 2);
-  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos personales").length, 1);
+  assert.doesNotMatch(html, />\s*Proyectos personales\s*</);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos destacados", "Proyectos universitarios").length, 4);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Proyectos universitarios", "En desarrollo").length, 2);
+  assert.equal(getProjectCardsBetweenHeadings(html, "En desarrollo").length, 1);
+  assert.deepEqual(
+    [...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(([, id]) => id),
+    expectedSectionIds,
+  );
   for (const title of [
     "Generador de informes de gestión",
     "Convocatorias segmentadas por WhatsApp",
@@ -620,22 +628,29 @@ test("Spanish project catalog renders localized groups and contextual navigation
   }
   assert.ok(/<h1\b[^>]*>\s*Proyectos destacados\s*<\/h1>/.test(html));
   assert.equal(/<h1\b[^>]*>\s*Todos los proyectos\s*<\/h1>/.test(html), false);
-  assert.match(html, /id="featured-projects"/);
-  assert.match(html, /id="in-development"/);
-  assert.match(html, /id="university-projects"/);
-  assert.match(html, /id="personal-projects"/);
-  for (const href of ["#featured-projects", "#in-development", "#university-projects", "#personal-projects"]) {
+  for (const sectionIds of [
+    ...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g),
+  ].map(([, nav]) =>
+    [...nav.matchAll(/data-nav-section="([^"]+)"/g)].map(([, id]) => id),
+  ).filter((ids) => ids.length)) {
+    assert.deepEqual(sectionIds, expectedSectionIds);
+  }
+  for (const href of ["#featured-projects", "#university-projects", "#in-development"]) {
     assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
     assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
   }
-  const personalCard = getProjectCardsBetweenHeadings(html, "Proyectos personales")[0][0];
-  assert.match(personalCard, /Portafolio web bilingüe desarrollado con Astro/);
-  assert.match(personalCard, /href="\/AstroPortfolio\/es\/proyectos\/astroportfolio\/"/);
+  assert.doesNotMatch(html, /(?:id|href|data-nav-section)="personal-projects"/);
+  const featuredCards = getProjectCardsBetweenHeadings(html, "Proyectos destacados", "Proyectos universitarios");
+  const personalPortfolioCard =
+    featuredCards.find(([card]) => card.includes("/es/proyectos/astroportfolio/"))?.[0] ?? "";
+  assert.notEqual(personalPortfolioCard, "");
+  assert.match(personalPortfolioCard, /Portafolio web bilingüe desarrollado con Astro/);
+  assert.match(personalPortfolioCard, /href="\/AstroPortfolio\/es\/proyectos\/astroportfolio\/"/);
   for (const snippet of [
     "Publicado / En evolución",
     "Portafolio web bilingüe desarrollado con Astro",
   ]) {
-    assert.match(personalCard, new RegExp(escapeRegExp(snippet)));
+    assert.match(personalPortfolioCard, new RegExp(escapeRegExp(snippet)));
   }
   assert.equal([...html.matchAll(/href="\/AstroPortfolio\/es\/#projects"/g)].length, 1);
   assert.match(html, /href="\/AstroPortfolio\/es\/#top"/);
@@ -645,35 +660,50 @@ test("Spanish project catalog renders localized groups and contextual navigation
 
 test("English project catalog renders seven projects with localized section navigation", () => {
   const html = readHtml("en", "projects");
+  const expectedSectionIds = [
+    "featured-projects",
+    "university-projects",
+    "in-development",
+  ];
 
   assert.equal(getProjectCardBlocks(html).length, 7);
   assert.match(html, />\s*Featured projects\s*</);
   assert.match(html, />\s*In development\s*</);
   assert.match(html, />\s*University projects\s*</);
-  assert.match(html, />\s*Personal Projects\s*</);
-  assert.equal(getProjectCardsBetweenHeadings(html, "Featured projects", "In development").length, 3);
-  assert.equal(getProjectCardsBetweenHeadings(html, "In development", "University projects").length, 1);
-  assert.equal(getProjectCardsBetweenHeadings(html, "University projects", "Personal Projects").length, 2);
-  assert.equal(getProjectCardsBetweenHeadings(html, "Personal Projects").length, 1);
+  assert.doesNotMatch(html, />\s*Personal Projects\s*</);
+  assert.equal(getProjectCardsBetweenHeadings(html, "Featured projects", "University projects").length, 4);
+  assert.equal(getProjectCardsBetweenHeadings(html, "University projects", "In development").length, 2);
+  assert.equal(getProjectCardsBetweenHeadings(html, "In development").length, 1);
+  assert.deepEqual(
+    [...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(([, id]) => id),
+    expectedSectionIds,
+  );
   assert.match(html, />\s*Personal Portfolio\s*</);
   assert.ok(/<h1\b[^>]*>\s*Featured projects\s*<\/h1>/.test(html));
   assert.equal(/<h1\b[^>]*>\s*All projects\s*<\/h1>/.test(html), false);
-  assert.match(html, /id="featured-projects"/);
-  assert.match(html, /id="in-development"/);
-  assert.match(html, /id="university-projects"/);
-  assert.match(html, /id="personal-projects"/);
-  for (const href of ["#featured-projects", "#in-development", "#university-projects", "#personal-projects"]) {
+  for (const sectionIds of [
+    ...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g),
+  ].map(([, nav]) =>
+    [...nav.matchAll(/data-nav-section="([^"]+)"/g)].map(([, id]) => id),
+  ).filter((ids) => ids.length)) {
+    assert.deepEqual(sectionIds, expectedSectionIds);
+  }
+  for (const href of ["#featured-projects", "#university-projects", "#in-development"]) {
     assert.equal([...html.matchAll(new RegExp(`href="${escapeRegExp(href)}"`, "g"))].length, 2);
     assert.match(html, new RegExp(`data-nav-section="${escapeRegExp(href.slice(1))}"`));
   }
-  const personalCard = getProjectCardsBetweenHeadings(html, "Personal Projects")[0][0];
-  assert.match(personalCard, /Bilingual developer portfolio built with Astro/);
-  assert.match(personalCard, /href="\/AstroPortfolio\/en\/projects\/astroportfolio\/"/);
+  assert.doesNotMatch(html, /(?:id|href|data-nav-section)="personal-projects"/);
+  const featuredCards = getProjectCardsBetweenHeadings(html, "Featured projects", "University projects");
+  const personalPortfolioCard =
+    featuredCards.find(([card]) => card.includes("/en/projects/astroportfolio/"))?.[0] ?? "";
+  assert.notEqual(personalPortfolioCard, "");
+  assert.match(personalPortfolioCard, /Bilingual developer portfolio built with Astro/);
+  assert.match(personalPortfolioCard, /href="\/AstroPortfolio\/en\/projects\/astroportfolio\/"/);
   for (const snippet of [
     "Published / Evolving",
     "Bilingual developer portfolio built with Astro",
   ]) {
-    assert.match(personalCard, new RegExp(escapeRegExp(snippet)));
+    assert.match(personalPortfolioCard, new RegExp(escapeRegExp(snippet)));
   }
   assert.equal([...html.matchAll(/href="\/AstroPortfolio\/en\/#projects"/g)].length, 1);
   assert.match(html, /href="\/AstroPortfolio\/en\/#top"/);
@@ -743,7 +773,7 @@ test("catalog keeps one divider before featured projects and later group separat
       ([, attributes]) => attributes.match(/\bclass="([^"]*)"/)?.[1] ?? "",
     );
 
-    assert.equal(sectionClasses.length, 4, `Expected four project groups in ${locale}`);
+    assert.equal(sectionClasses.length, 3, `Expected three project groups in ${locale}`);
 
     for (const [index, className] of sectionClasses.entries()) {
       assert.match(

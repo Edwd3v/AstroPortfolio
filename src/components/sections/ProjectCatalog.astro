@@ -17,16 +17,16 @@ const { locale } = Astro.props as Props;
 const copy = localizedSite[locale].projectCatalog;
 const homeLabel = localizedSite[locale].labels.goHome;
 const projects = localizedProjects[locale];
+// Keep this catalog-only so the homepage's featured list remains unchanged.
+const featuredProjects = [
+  ...projects.featured,
+  ...projects.personal.filter(({ id }) => id === "astroportfolio"),
+];
 const groups = [
   {
     id: projectCatalogSectionIds.featured,
     title: copy.featuredTitle,
-    items: projects.featured,
-  },
-  {
-    id: projectCatalogSectionIds.inDevelopment,
-    title: copy.inDevelopmentTitle,
-    items: projects.inDevelopment,
+    items: featuredProjects,
   },
   {
     id: projectCatalogSectionIds.academic,
@@ -34,9 +34,9 @@ const groups = [
     items: projects.academic,
   },
   {
-    id: projectCatalogSectionIds.personal,
-    title: copy.personalTitle,
-    items: projects.personal,
+    id: projectCatalogSectionIds.inDevelopment,
+    title: copy.inDevelopmentTitle,
+    items: projects.inDevelopment,
   },
 ];
 ---

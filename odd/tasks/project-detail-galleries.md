@@ -38,10 +38,17 @@ Do not create the Smart Parking work-unit commit until the owner has reviewed th
 
 Clicking any gallery image must open that exact image in the existing full-size dialog; keep the bottom-right expand button working. Use a keyboard-operable native control for the image action and apply the behavior to every localized project detail gallery.
 
+### S7. Reorder project catalog sections
+
+> "Ahora has esta reorganizacion en projets: 3. Dejaría los proyectos en desarrollo en la parte final, ¿sí? Entonces el orden sería Future Projects, University Projects y Personal Projects. Y en Development al final, al final de la página."
+
+In the project catalog, keep the existing localized titles and show exactly three groups in this order: Featured projects, University projects, and In development. Include Personal Portfolio in Featured projects and do not render a separate Personal Projects group. Keep the homepage's existing featured-project list unchanged.
+
 ## Tasks
 
-- T1 — S1, S3-S6 — direct inline — owner approved the refreshed preview and explicitly requested the work-unit commit — commit: pending.
+- T1 — S1, S3-S6 — direct inline — owner-approved and committed — commits: a97fee3 (S1, S3-S5); 342e8a7 (S6).
 - T2 — S2 — direct inline — pending owner approval of a static architecture-flow diagram instead of a screenshot carousel — commit: pending.
+- T3 — S7 — direct inline — complete — commit: feat(projects): reorder catalog groups.
 
 ## Log
 
@@ -78,3 +85,13 @@ L15. On 2026-12-16, the user requested that clicking a gallery image open it ful
 L16. Test-first evidence for S6: the new gallery-image click and native-button assertions failed before implementation (the clicked image did not open and the slide had no keyboard-operable button); after adding an indexed button to each slide and routing its click through the existing dialog, `node --test tests/project-gallery.test.mjs` passed all 9 tests. Verification: `npm run test:ci` passed (84 tests and its build); `npm run typecheck` passed (42 files, zero diagnostics); `npm run build` passed (19 pages); `git diff --check` passed. The existing preview server at `http://127.0.0.1:4321/AstroPortfolio` serves both Smart Parking detail routes (HTTP 200), with all five image triggers in each locale. RDD assessment: medium, `under_budget`, no review due. The new behavior awaits owner visual review before commit.
 
 L17. On 2026-12-16, the user approved the image-click behavior and explicitly requested its commit (verbatim): "Perfecto, esta funcionando muy bien. Has el commit".
+
+L18. Committed S6 as `342e8a7` (`fix(gallery): open images in full-size dialog`). The post-commit assessment against `a97fee3` returned medium risk, `under_budget`, with no review due.
+
+L19. On 2026-12-16, the user requested that the project catalog place University Projects and Personal Projects before Development and referred to the first group as "Future Projects" (verbatim): "Ahora has esta reorganizacion en projets: 3. Dejaría los proyectos en desarrollo en la parte final, ¿sí? Entonces el orden sería Future Projects, University Projects y Personal Projects. Y en Development al final, al final de la página."
+
+L20. On 2026-12-16, the user clarified the catalog order and specified that Personal Portfolio should be in Featured projects (verbatim): "SOLO CAMBIEMOS EL ORDES: 1. "Featured projects", 2. "University projects", 3. "In development" Y "Personal Portfolio" LO DEJAREMOS EN EL GRUPO DE "Featured projects""
+
+L21. Completed S7 on 2026-12-16. The catalog now renders Featured projects (including Personal Portfolio), University projects, then In development; the separate Personal Projects group is removed from the catalog, and its mobile/desktop section navigation follows the same order. The homepage featured list and all project data remain unchanged. Test-first evidence: the focused catalog tests initially failed against the previous rendering; after updating the catalog and its order/group assertions, `node --test tests/project-cards.test.mjs` passed 15/15. `npm run build` passed (19 pages), `npm run typecheck` passed (42 files, zero errors/warnings/hints), `npm run test:ci` passed (84 tests), and `git diff --check` passed. No commit was requested.
+
+L22. On 2026-12-16, the user authorized committing the catalog reorder (verbatim): "Listo, has el commit de lo modificado."
