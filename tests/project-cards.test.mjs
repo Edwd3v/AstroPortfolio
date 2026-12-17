@@ -161,6 +161,7 @@ const expectedCards = {
       description: "Portafolio web bilingüe desarrollado con Astro",
       status: "Publicado / En evolución",
       href: "/AstroPortfolio/es/proyectos/astroportfolio/",
+      repository: "https://github.com/Edwd3v/AstroPortfolio",
       image: "projects/astroportfolio.svg",
       catalogImage: "projects/astroportfolio-cover.png",
       gallerySources: ["projects/astroportfolio-cover.png"],
@@ -170,6 +171,7 @@ const expectedCards = {
       description: "Proyecto universitario que compara BFS, DFS y Dijkstra",
       status: "Universitario / Simulación",
       href: "/AstroPortfolio/es/proyectos/logiexpress/",
+      repository: "https://github.com/Edwd3v/logiexpress",
       image: "projects/logiexpress-01-planner.png",
       catalogImage: "projects/logiexpress-cover.png",
       gallerySources: [
@@ -186,6 +188,7 @@ const expectedCards = {
       description: "Simulador académico de concurrencia para coordinar solicitudes",
       status: "Universitario / Concurrencia",
       href: "/AstroPortfolio/es/proyectos/simulador-estacionamiento/",
+      repository: "https://github.com/miguelbel00/smart-parking-simulator",
       image: "projects/smart-parking.svg",
       catalogImage: "projects/smart-parking-cover.svg",
       gallerySources: [
@@ -266,6 +269,7 @@ const expectedCards = {
       description: "Bilingual developer portfolio built with Astro",
       status: "Published / Evolving",
       href: "/AstroPortfolio/en/projects/astroportfolio/",
+      repository: "https://github.com/Edwd3v/AstroPortfolio",
       image: "projects/astroportfolio.svg",
       catalogImage: "projects/astroportfolio-cover.png",
       gallerySources: ["projects/astroportfolio-cover.png"],
@@ -275,6 +279,7 @@ const expectedCards = {
       description: "University project comparing BFS, DFS, and Dijkstra",
       status: "University / Simulation",
       href: "/AstroPortfolio/en/projects/logiexpress/",
+      repository: "https://github.com/Edwd3v/logiexpress",
       image: "projects/logiexpress-01-planner.png",
       catalogImage: "projects/logiexpress-cover.png",
       gallerySources: [
@@ -291,6 +296,7 @@ const expectedCards = {
       description: "Academic concurrency simulator for coordinating vehicle requests",
       status: "University / Concurrency",
       href: "/AstroPortfolio/en/projects/smart-parking-simulator/",
+      repository: "https://github.com/miguelbel00/smart-parking-simulator",
       image: "projects/smart-parking.svg",
       catalogImage: "projects/smart-parking-cover.svg",
       gallerySources: [
@@ -435,13 +441,7 @@ test("localized project detail pages render single-column narratives and navigab
           ? "Navegación de la galería"
           : "Gallery controls";
       const githubLabel =
-        project.href.includes("/astroportfolio/")
-          ? locale === "es"
-            ? "Repositorio del proyecto"
-            : "Project repository"
-          : locale === "es"
-            ? "Perfil de GitHub"
-            : "GitHub profile";
+        locale === "es" ? "Repositorio del proyecto" : "Project repository";
 
       assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${escapeRegExp(project.title)}\\s*</h1>`));
       assert.ok(html.includes(workflowTitle));
@@ -583,10 +583,67 @@ test("localized project detail pages render single-column narratives and navigab
       assert.ok(narrative, `Expected a narrative column for ${project.title}`);
       assert.ok(narrative.indexOf(problemTitle) < narrative.indexOf(workflowTitle));
       assert.doesNotMatch(narrative, /grid-cols-2/);
-      assert.match(html, /href="https:\/\/github\.com\/Edwd3v(?:\/AstroPortfolio)?"/);
-      assert.ok(html.includes(githubLabel));
-      if (project.href.includes("/astroportfolio/")) {
-        assert.match(html, /href="https:\/\/github\.com\/Edwd3v\/AstroPortfolio"/);
+      const projectLinksSection = html.match(
+        /<section\b(?=[^>]*aria-labelledby="project-detail-links")[^>]*>[\s\S]*?<\/section>/,
+      )?.[0];
+      if (project.repository) {
+        assert.ok(projectLinksSection, `Expected project links for ${project.title}`);
+        const repositoryPattern = escapeRegExp(project.repository);
+        const githubLink = projectLinksSection.match(
+          new RegExp(
+            `<a\\b(?=[^>]*href="${repositoryPattern}")[^>]*>[\\s\\S]*?<\\/a>`,
+          ),
+        )?.[0];
+        assert.ok(githubLink, `Expected the public repository link for ${project.title}`);
+        assert.match(
+          githubLink,
+          new RegExp(`aria-label="${escapeRegExp(githubLabel)}"`),
+        );
+        assert.match(githubLink, /<svg\b/);
+        assert.match(githubLink, /data-project-social-link/);
+        assert.match(githubLink, /h-12 w-12[^"]*rounded-xl/);
+        assert.match(githubLink, /text-text\/85/);
+        assert.doesNotMatch(githubLink, /text-accent/);
+      } else {
+        assert.equal(
+          projectLinksSection,
+          undefined,
+          `Expected no links section without a public GitHub repository for ${project.title}`,
+        );
+      }
+      if (
+        project.image === "projects/logiexpress-01-planner.png" ||
+        project.image === "projects/smart-parking.svg"
+      ) {
+        const youtubeHref =
+          project.image === "projects/logiexpress-01-planner.png"
+            ? "https://www.youtube.com/watch?v=ZCQAbfALaRQ"
+            : "https://www.youtube.com/watch?v=R58AUI7AD0k&t=2s";
+        const youtubeHrefPattern = escapeRegExp(youtubeHref).replace(
+          "&",
+          "(?:&amp;|&)",
+        );
+        const youtubeLink = [
+          ...projectLinksSection.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g),
+        ].find(([, attributes]) =>
+          new RegExp(`href="${youtubeHrefPattern}"`).test(attributes),
+        );
+        const youtubeLabel =
+          locale === "es"
+            ? "Ver video explicativo en YouTube"
+            : "Watch the project overview on YouTube";
+
+        assert.ok(youtubeLink, `Expected a YouTube video link for ${project.title}`);
+        assert.match(
+          youtubeLink[1],
+          new RegExp(`aria-label="${escapeRegExp(youtubeLabel)}"`),
+        );
+        assert.match(youtubeLink[1], /data-project-social-link/);
+        assert.match(youtubeLink[1], /h-12 w-12[^"]*rounded-xl/);
+        assert.match(youtubeLink[1], /text-text\/85/);
+        assert.doesNotMatch(youtubeLink[1], /text-accent/);
+        assert.match(youtubeLink[2], /<svg\b/);
+        assert.doesNotMatch(youtubeLink[2], /Ver video|Watch the project overview/);
       }
       assert.match(html, new RegExp(`aria-label="${escapeRegExp(backLabel)}"`));
       assert.match(html, /class="[^"]*h-10 w-10[^"]*rounded-md[^"]*"/);

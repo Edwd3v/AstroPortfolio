@@ -37,6 +37,7 @@ export type Project = {
   links?: {
     label: string;
     href: string;
+    icon?: "github" | "youtube";
   }[];
 };
 
@@ -403,6 +404,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         ],
         tech: ["Python", "FastAPI", "React", "BFS", "DFS", "Dijkstra"],
         status: "Universitario / Simulación",
+        repository: "https://github.com/Edwd3v/logiexpress",
         image: {
           src: "projects/logiexpress-01-planner.png",
           alt: "Planificador de rutas LogiExpress con el resumen de la red logística simulada.",
@@ -443,6 +445,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
             fit: "contain",
           },
         ],
+        links: [
+          {
+            label: "Ver video explicativo en YouTube",
+            href: "https://www.youtube.com/watch?v=ZCQAbfALaRQ",
+            icon: "youtube",
+          },
+        ],
       },
       {
         id: "smart-parking-simulator",
@@ -463,6 +472,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         ],
         tech: ["Python", "Tkinter", "multiprocessing", "IPC"],
         status: "Universitario / Concurrencia",
+        repository: "https://github.com/miguelbel00/smart-parking-simulator",
         image: {
           src: "projects/smart-parking.svg",
           alt: "Ilustración conceptual de espacios de estacionamiento y solicitudes simuladas, sin placas ni datos reales.",
@@ -499,6 +509,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
             alt: "Registro cronológico de eventos que muestra solicitudes creadas, vehículos en espera, entradas y salidas.",
             caption: "Secuencia temporal de eventos del ciclo de vida de los vehículos.",
             fit: "contain",
+          },
+        ],
+        links: [
+          {
+            label: "Ver video explicativo en YouTube",
+            href: "https://www.youtube.com/watch?v=R58AUI7AD0k&t=2s",
+            icon: "youtube",
           },
         ],
       },
@@ -844,6 +861,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         ],
         tech: ["Python", "FastAPI", "React", "BFS", "DFS", "Dijkstra"],
         status: "University / Simulation",
+        repository: "https://github.com/Edwd3v/logiexpress",
         image: {
           src: "projects/logiexpress-01-planner.png",
           alt: "LogiExpress route planner summarizing the simulated logistics network.",
@@ -884,6 +902,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
             fit: "contain",
           },
         ],
+        links: [
+          {
+            label: "Watch the project overview on YouTube",
+            href: "https://www.youtube.com/watch?v=ZCQAbfALaRQ",
+            icon: "youtube",
+          },
+        ],
       },
       {
         id: "smart-parking-simulator",
@@ -904,6 +929,7 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
         ],
         tech: ["Python", "Tkinter", "multiprocessing", "IPC"],
         status: "University / Concurrency",
+        repository: "https://github.com/miguelbel00/smart-parking-simulator",
         image: {
           src: "projects/smart-parking.svg",
           alt: "Conceptual illustration of parking spaces and simulated requests, with no real plates or data.",
@@ -940,6 +966,13 @@ export const localizedProjects: Record<ProjectLocale, ProjectCollection> = {
             alt: "Chronological event log showing created requests, waiting vehicles, arrivals, and exits.",
             caption: "Timeline of vehicle lifecycle events.",
             fit: "contain",
+          },
+        ],
+        links: [
+          {
+            label: "Watch the project overview on YouTube",
+            href: "https://www.youtube.com/watch?v=R58AUI7AD0k&t=2s",
+            icon: "youtube",
           },
         ],
       },

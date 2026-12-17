@@ -209,20 +209,20 @@ test("copy-email icon reuses the decode on hover without removing copy feedback"
 test("social contact icons reuse the decode on hover and keyboard focus", () => {
   const html = readHtml("es");
   const css = readBuiltCss();
-  const contactSource = readFileSync(
-    resolve(root, "src/components/sections/Contact.astro"),
+  const globalStyles = readFileSync(
+    resolve(root, "src/styles/global.css"),
     "utf8",
   );
 
   assert.match(html, /data-contact-social-link/);
-  assert.match(css, /data-contact-social-link[^}]*copy-email-icon-decode/);
   assert.match(
-    contactSource,
-    /\[data-contact-social-link\]:hover\s+svg,\s*\[data-contact-social-link\]:focus-visible\s+svg\s*\{\s*animation:\s*copy-email-icon-decode 180ms/,
+    globalStyles,
+    /\[data-contact-social-link\]:hover\s+svg,\s*\[data-contact-social-link\]:focus-visible\s+svg,\s*\[data-project-social-link\]:hover\s+svg,\s*\[data-project-social-link\]:focus-visible\s+svg\s*\{\s*animation:\s*copy-email-icon-decode 180ms/,
   );
+  assert.match(css, /data-project-social-link[^}]*copy-email-icon-decode/);
   assert.match(
-    contactSource,
-    /@media \(prefers-reduced-motion: reduce\)[\s\S]*\[data-contact-social-link\]\s+svg/,
+    globalStyles,
+    /@media \(prefers-reduced-motion: reduce\)[\s\S]*\[data-contact-social-link\]\s+svg,\s*\[data-project-social-link\]\s+svg/,
   );
 });
 
